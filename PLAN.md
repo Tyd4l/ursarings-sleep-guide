@@ -210,8 +210,12 @@ Art direction approved. Your handpicked art is in use:
 - The very big Mago Berry is unused.
 - Amber Canyon has no Snorlax scene yet; it falls back to the Snorlax sticker.
 
+**Published:** [github.com/Tyd4l/ursarings-sleep-guide](https://github.com/Tyd4l/ursarings-sleep-guide), with release **v0.1.1** containing the installer, blockmap and `latest.yml`.
+- v0.1.0 was split into two releases by electron-builder's uploader. The release workflow now builds with `--publish never` and creates each release once with `gh release create`.
+
 **Open:**
-1. Create the public GitHub repository `ursarings-sleep-guide`, empty: the address is already set in `package.json`.
-2. Push.
-3. Push the tag `v0.1.0` to publish the first release.
-4. Rename the local folder to `Ursaring's Sleep Guide` while no session has it open.
+1. Delete the two broken v0.1.0 releases on GitHub. Nobody installed them.
+2. Install v0.1.1 on your PCs and test it.
+3. Rename the local folder to `Ursaring's Sleep Guide` while no session has it open.
+
+**Next:** step 1, the engine.
