@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dev-dist/
+.cache/
+*.local
+.DS_Store
+Thumbs.db
+
+# Built from vendor/nerolis-lab-common/src by `npm run build:vendor`
+vendor/nerolis-lab-common/dist/
+
+# Design scratch pages (art-direction previews); decisions are recorded in PLAN.md
+design/
+
+# Local preview servers for Claude's browser pane
+.claude/launch.json

@@ -1,0 +1,54 @@
+// Copies Neroli's Lab's shared `common` package (game data + calculation utilities)
+// into vendor/nerolis-lab-common/src at a pinned commit.
+//
+//   npm run sync:data              re-sync at the commit pinned in SOURCE.json
+//   npm run sync:data -- --latest  move the pin to the newest commit on main, then sync
+//
+// Neroli's Lab is Apache-2.0: its LICENSE and NOTICE are copied alongside the code.
+// Review the git diff of vendor/ after every sync before committing.
+
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const vendorDir = join(root, 'vendor', 'nerolis-lab-common');
+const sourceFile = join(vendorDir, 'SOURCE.json');
+const cacheDir = join(root, '.cache', 'nerolis-lab');
+const REPO = 'https://github.com/nerolis-lab/nerolis-lab.git';
+
+const git = (...args) => execFileSync('git', args, { cwd: cacheDir, encoding: 'utf8' }).trim();
+
+const source = existsSync(sourceFile) ? JSON.parse(readFileSync(sourceFile, 'utf8')) : {};
+const latest = process.argv.includes('--latest') || !source.commit;
+
+if (!existsSync(join(cacheDir, '.git'))) {
+  mkdirSync(dirname(cacheDir), { recursive: true });
+  execFileSync('git', ['clone', '--quiet', '--filter=blob:none', '--no-checkout', REPO, cacheDir], { stdio: 'inherit' });
+  git('sparse-checkout', 'set', 'common');
+}
+git('fetch', '--quiet', 'origin', 'main');
+const commit = latest ? git('rev-parse', 'origin/main') : source.commit;
+git('checkout', '--quiet', '--force', commit);
+const committedAt = git('show', '-s', '--format=%cI', commit);
+
+// Fresh copy of the sources, without tests and snapshots.
+const srcFrom = join(cacheDir, 'common', 'src');
+const srcTo = join(vendorDir, 'src');
+rmSync(srcTo, { recursive: true, force: true });
+cpSync(srcFrom, srcTo, {
+  recursive: true,
+  filter: (path) => {
+    const rel = relative(srcFrom, path);
+    return !rel.endsWith('.test.ts') && !rel.split(sep).includes('__snapshots__');
+  },
+});
+for (const file of ['LICENSE', 'NOTICE']) cpSync(join(cacheDir, file), join(vendorDir, file));
+
+writeFileSync(
+  sourceFile,
+  JSON.stringify({ repository: 'https://github.com/nerolis-lab/nerolis-lab', path: 'common/src', commit, committedAt }, null, 2) + '\n',
+);
+console.log(`Neroli's Lab common synced at ${commit.slice(0, 10)} (${committedAt}).`);
+console.log('Next: npm run build:vendor && npm test, then review `git diff vendor/`.');

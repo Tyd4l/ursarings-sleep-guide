@@ -1,0 +1,89 @@
+@import './themes.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(120% 60% at 50% -10%, var(--bg-glow), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: 'Nunito Variable', 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  transition: background-color 0.3s;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+/* The shared "sticker" treatment for every bear host and scene art. */
+.sticker {
+  filter: drop-shadow(2px 0 0 var(--text)) drop-shadow(-2px 0 0 var(--text)) drop-shadow(0 2px 0 var(--text))
+    drop-shadow(0 -2px 0 var(--text)) drop-shadow(0 6px 8px rgb(0 0 0 / 0.45));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.spec-berry { background: color-mix(in srgb, var(--spec-berry) 22%, transparent); color: var(--spec-berry); }
+.spec-ingredient { background: color-mix(in srgb, var(--spec-ingredient) 22%, transparent); color: var(--spec-ingredient); }
+.spec-skill { background: color-mix(in srgb, var(--spec-skill) 22%, transparent); color: var(--spec-skill); }
+.spec-all { background: color-mix(in srgb, var(--spec-all) 22%, transparent); color: var(--spec-all); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

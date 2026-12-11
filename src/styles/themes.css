@@ -1,0 +1,88 @@
+/* "The Hibernation Den": always night-time, tinted by one bear line per theme. */
+
+:root,
+[data-theme='bewear'] {
+  --bg: #19151d;
+  --bg-glow: #3a2134;
+  --surface: #251d2b;
+  --surface-2: #31263a;
+  --line: #413248;
+  --text: #fff0f5;
+  --muted: #c3aebb;
+  --accent: #f29ab8;
+  --accent-ink: #2b1a24;
+  --accent-2: #3b3036;
+}
+
+[data-theme='ursaking'] {
+  --bg: #1a140f;
+  --bg-glow: #3d2c17;
+  --surface: #261d15;
+  --surface-2: #33271c;
+  --line: #463627;
+  --text: #f6ead2;
+  --muted: #c4b195;
+  --accent: #e0a23a;
+  --accent-ink: #2a1d14;
+  --accent-2: #8a5a36;
+}
+
+[data-theme='beartic'] {
+  --bg: #0e1b28;
+  --bg-glow: #1e3e5c;
+  --surface: #15283a;
+  --surface-2: #1d3449;
+  --line: #29445c;
+  --text: #eaf6ff;
+  --muted: #a5bfd3;
+  --accent: #9fd3f0;
+  --accent-ink: #0f2233;
+  --accent-2: #d9eef9;
+}
+
+[data-theme='pangoro'] {
+  --bg: #141614;
+  --bg-glow: #263222;
+  --surface: #1e211e;
+  --surface-2: #282c28;
+  --line: #363c36;
+  --text: #f1f1ea;
+  --muted: #b3b8ad;
+  --accent: #7fb86a;
+  --accent-ink: #152012;
+  --accent-2: #e8e8df;
+}
+
+[data-theme='urshifu'] {
+  --bg: #17181c;
+  --bg-glow: #24304a;
+  --surface: #212328;
+  --surface-2: #2b2e34;
+  --line: #3a3e46;
+  --text: #eceef2;
+  --muted: #aeb3bd;
+  --accent: #4a8fd9;
+  --accent-ink: #0f1a29;
+  --accent-2: #d9534f;
+}
+
+[data-theme='snorlax'] {
+  --bg: #0e2120;
+  --bg-glow: #1d4441;
+  --surface: #15302e;
+  --surface-2: #1c3b39;
+  --line: #28504d;
+  --text: #f1e3c6;
+  --muted: #b0c2b5;
+  --accent: #5fb3a8;
+  --accent-ink: #0c2321;
+  --accent-2: #f1e3c6;
+}
+
+/* Specialty colours, shared by every theme (close to the game's own). */
+:root {
+  --spec-berry: #8fd16a;
+  --spec-ingredient: #f2c14e;
+  --spec-skill: #7fb2f0;
+  --spec-all: #c79bf2;
+}
