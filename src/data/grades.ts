@@ -10,3 +10,12 @@ export const GRADES: readonly { key: Grade; label: string; band: string; meaning
 ];
 
 export const gradeLabel = (g: Grade) => GRADES.find((x) => x.key === g)?.label ?? g;
+
+/** Percentile (0–100) → grade. */
+export function gradeFor(percentile: number): Grade {
+  if (percentile >= 98) return 'bloodmoon';
+  if (percentile >= 90) return 'full';
+  if (percentile >= 75) return 'gibbous';
+  if (percentile >= 40) return 'half';
+  return 'new';
+}

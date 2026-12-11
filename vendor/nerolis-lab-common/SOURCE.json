@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/nerolis-lab/nerolis-lab",
-  "path": "common/src",
   "commit": "d3753f148c0d40366e332b2ae51fdef855818b96",
-  "committedAt": "2026-12-06T20:24:40-05:00"
+  "committedAt": "2026-12-06T20:24:40-05:00",
+  "path": "common/src"
 }

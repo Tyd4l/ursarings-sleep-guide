@@ -38,7 +38,8 @@ git push --follow-tags     # GitHub Actions builds the installer and publishes t
 
 ## Where things come from
 
-- **Game data and formulas:** [Neroli's Lab](https://github.com/nerolis-lab/nerolis-lab), Apache-2.0. Their `common/src` is copied unmodified, minus tests, into `vendor/nerolis-lab-common/`, with their LICENSE and NOTICE.
+- **Game data, formulas and the production simulator:** [Neroli's Lab](https://github.com/nerolis-lab/nerolis-lab), Apache-2.0. Their `common/src` is copied unmodified, minus tests, into `vendor/nerolis-lab-common/`. The backend files their single-Pokémon simulator needs are copied unmodified into `vendor/nerolis-lab-sim/src/`. Both keep their LICENSE and NOTICE.
+- **Grading:** our own (`src/engine/rating.ts`). Each catch is ranked against thousands of random catches of its species, simulated the same way.
 - **Species sprites and bear hosts:** [PokéAPI](https://pokeapi.co) HOME renders.
 - **Berry and ingredient icons, event costumes, Stufful/Bewear/Snorlax scenes:** Pokémon Sleep art, in `Handpicked Artworks/`.
 

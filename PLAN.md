@@ -45,19 +45,21 @@
 ```
 vendor/nerolis-lab-common/   Neroli's Lab's common/src (unmodified, minus tests), pinned in SOURCE.json,
                              built to one ES module + type declarations (dist/, not committed)
-scripts/sync-nerolis-lab.mjs re-copies it at the pinned (or latest) commit
-scripts/build-vendor.mjs     builds it (runs automatically before dev, test and build)
+vendor/nerolis-lab-sim/      the 27 files of their backend that their single-Pokémon production simulator
+                             needs (unmodified), plus our one-file entry point (index.ts)
+scripts/sync-nerolis-lab.mjs re-copies both at the pinned (or latest) commit
+scripts/build-vendor.mjs     builds both (runs automatically before dev, test and build)
 scripts/build-sprites.mjs    PokéAPI renders + Handpicked Artworks → public/ (webp)
 public/                      sprites, icons, bear hosts, Sleep scenes, app icons
 electron/                    desktop shell: main.ts (window, data file, export/import, updater), preload.ts
 src/platform/                the app's door to the desktop shell (falls back to the browser for development)
 src/data/                    game.ts (the app's only door to game data), assets.ts, grades.ts
-src/engine/                  (step 1) help interval, chances, carry limit, strength,
-                             production per day, rating sampler, team scoring
+src/engine/                  production.ts (a Pokémon's average day, via their simulator), rating.ts (grade
+                             against random catches), types.ts; team scoring in step 3
 src/stores/                  Pinia stores: app data (the saved file), settings (theme); den and weekly plan later
 src/views/                   Appraise, Den, Team, Dex, Settings
 src/styles/                  themes.css (six bear themes), base.css (sticker treatment, chips)
-tests/                       data and image checks
+tests/                       data and image checks; engine tests with pinned reference days (__snapshots__)
 .github/workflows/release.yml  builds the installer and publishes a GitHub Release for each version tag
 ```
 
@@ -79,7 +81,7 @@ Pokémon Sleep doesn't publish its formulas. The community has worked them out, 
 
 **Checked on 2026-12-11:** Neroli's Lab lists **253 Pokémon Sleep entries**: species, regional forms, Pumpkaboo and Gourgeist sizes, and event costumes. It also has 18 berries and 20 ingredients, Snackable Nuts included. Snom and Frosmoth, released on 2026-12-09, aren't in it yet. Until a new species reaches Neroli's Lab, it can be added by hand in `overrides.json`.
 
-**What the engine models, per Pokémon, per day**
+**What the engine models, per Pokémon, per day.** Since step 1, the engine runs Neroli's Lab's own single-Pokémon simulator, which models all of the following. It steps through the day in 5-minute ticks, with energy decay, three meals, help timing, the inventory filling up, overnight sneaky snacking, and skill triggers (one stored overnight). Energy skills, Metronome and Disguise go through its Monte Carlo layer. They mark this simulator as legacy, to be replaced in their "Sleep API 2.0": if a future sync loses it, we keep our pinned copy.
 
 - **Help interval:** base frequency, level, nature, Helping Speed S/M, the team's Helping Bonus, and energy.
 - **Ingredient and skill chance:** base percentages, nature (±20%), and Ingredient Finder or Skill Trigger S/M (+18% / +36%).
@@ -95,7 +97,12 @@ Pokémon Sleep doesn't publish its formulas. The community has worked them out, 
 - **Main skills are rebalanced every few updates** (3.3.0, 3.4.0, 3.7.0, 3.10.0), and new species keep arriving (Snom and Frosmoth on 2026-12-09). So data is never typed by hand: run `npm run sync:data`, review the diff, and release a new version.
 - **Befriending Badges** (2.7.0) guarantee gold subskills on encounters. They don't change the rating math.
 
-**Still to research during the build:** the favorite-berry multiplier, Expert mode's exact bonus and penalty values and its weekly bonus types, each island's current favorite berries, and the odds of each subskill appearing.
+**Research status:**
+- **Answered by Neroli's Lab's data:**
+  - the favorite-berry multiplier (`BASE_FAVORED_BERRY_MULTIPLIER`);
+  - Expert mode's bonuses (`EXPERT_MODE_*`, `EXPERT_ISLANDS`);
+  - each island's fixed favorite berries (`ISLANDS`; Greengrass Isle's change weekly).
+- **Still unknown:** how often each subskill rolls. The grading uses an assumption for now (section 4).
 
 ---
 
@@ -103,10 +110,24 @@ Pokémon Sleep doesn't publish its formulas. The community has worked them out, 
 
 Rather than hand-picked weights, the appraiser ranks a catch against every way that species could have turned out:
 
-1. Simulate about 10,000 random catches of the same species (random nature, subskills and ingredient picks) at a target level (Lv 60 by default, adjustable).
-2. Score each one for its specialty: berry strength for Berry specialists, ingredient value for Ingredient specialists, and skill triggers for Skill specialists. Pokémon that contribute in two ways get a blended score.
-3. Turn your catch's score into a percentile, such as "beats 87% of possible Ursaring".
-4. Compare it with the current best of the same line in your Den, and suggest **Keep**, **Replace** or **Release/Candy**.
+1. Simulate 3,000 random catches of the same species at a target level: Lv 60 by default, or the catch's own level if higher. Each gets a random nature, five random subskills and random ingredient picks. Energy skills, Metronome and Disguise get 1,500 catches, because their simulation is slower. The random numbers are seeded, so a grade never changes between runs.
+2. Project your catch to the same level:
+   - Skill Level Up subskills raise the skill level as their slots unlock.
+   - Ingredient slots not yet unlocked are averaged over everything they could roll.
+3. Score each catch for its specialty:
+   - Berry specialists: berry strength per day.
+   - Ingredient specialists: ingredient value per day, using Neroli's Lab's per-ingredient values.
+   - Skill specialists: skill triggers per day × the skill's effect at its level.
+   - "All" specialists (Darkrai, Mew): the average of the three.
+
+   All three scores are kept, so the result can show each one.
+4. Turn your catch's score into a percentile, such as "beats 87% of possible Ursaring", and a moon-phase grade.
+5. *(Step 2)* Compare it with the current best of the same line in your Den, and suggest **Keep**, **Replace** or **Release/Candy**.
+
+**Assumptions to revisit:**
+- **Subskill odds:** white subskills are taken as 4× and silver as 2× as likely as gold (`SUBSKILL_ROLL_WEIGHTS`).
+- **Team effects:** Helping Bonus and Energy Recovery Bonus count only for the Pokémon itself; their value to the team comes in step 3.
+- **Day:** asleep 21:30–06:00, no team bonuses.
 
 A percentile is also forgiving: if the formulas are slightly off, every simulated catch is off by the same amount, so the ranking barely moves.
 
@@ -179,7 +200,7 @@ Bears hibernate, so the app is the den where your sleepy crew rests.
 | Phase | Builds | Done when |
 |---|---|---|
 | **0. Foundations** | Node.js install, git repo, Vite + Vue + TypeScript, data sync and sprite scripts, theme tokens, desktop shell (window, data file, export/import, auto-update), desktop layout, installer, release workflow | The app installs from a GitHub Release, runs offline, lists every species, and updates itself when a newer release is out |
-| **1. Engine** | Production model and rating sampler, with tests | Output per day matches Neroli's Lab within about 2% for about 10 reference Pokémon |
+| **1. Engine** | Production model and rating sampler, with tests | The engine reproduces Neroli's Lab's simulator exactly, with a direct comparison test. Reference days for 11 builds are pinned, every species simulates, and grades are stable and sensible. *Done 2026-12-11.* |
 | **2. Appraise + Den (MVP)** | The core catch flow | A real catch is appraised in under 30 seconds, saved and compared. At this point the ad-filled guide can go. |
 | **3. Weekly Team** | Island, berries and dish type in; suggested team out | On a real week, the planner suggests a team you agree with |
 | **4. Bear polish** | Themes, mascots, your Pokémon Sleep art and icons, animations | It looks like the den |
@@ -200,10 +221,8 @@ Bears hibernate, so the app is the den where your sleepy crew rests.
 - **Data:** a data file in `%APPDATA%`, saved automatically and atomically, with Export/Import. The settings survived a restart.
 - **Shell:** the window remembers its size and position. Links open in your browser, and a strict content policy means no remote code.
 - **Releases:** the installer builds locally: `ursarings-sleep-guide-setup-0.1.0.exe`, about 120 MB. Updates download only the changed parts. A release workflow publishes it on each `v*` tag.
-- **Not yet verified:**
-  - Running the installer.
-  - Export/Import through the real file dialogs.
-  - An update from one release to the next. That needs the GitHub repository and two releases.
+- **Verified by you (2026-12-11):** installing v0.1.1, and Export/Import through the real file dialogs.
+- **Not yet verified:** an update from one release to the next.
 
 Art direction approved. Your handpicked art is in use:
 - The purple Halloween costumes are kept as alternates in `sprites/pokemon/alt/`.
@@ -213,9 +232,17 @@ Art direction approved. Your handpicked art is in use:
 **Published:** [github.com/Tyd4l/ursarings-sleep-guide](https://github.com/Tyd4l/ursarings-sleep-guide), with release **v0.1.1** containing the installer, blockmap and `latest.yml`.
 - v0.1.0 was split into two releases by electron-builder's uploader. The release workflow now builds with `--publish never` and creates each release once with `gh release create`.
 
-**Open:**
-1. Delete the two broken v0.1.0 releases on GitHub. Nobody installed them.
-2. Install v0.1.1 on your PCs and test it.
-3. Rename the local folder to `Ursaring's Sleep Guide` while no session has it open.
+The broken v0.1.0 releases have been deleted.
 
-**Next:** step 1, the engine.
+**Step 1 (2026-12-11): the engine.**
+- **Production:** `src/engine/production.ts` runs Neroli's Lab's simulator, vendored as 27 of their files in `vendor/nerolis-lab-sim`.
+  - A direct comparison test confirms our translation gives identical results.
+  - 11 reference builds are pinned in a snapshot, covering every specialty and the energy, Metronome, Disguise and Ingredient Magnet skills.
+  - Every one of the 253 species simulates.
+- **Grading:** `src/engine/rating.ts` takes about 1 s per appraisal, or about 1.5 s for the Monte Carlo skills.
+- **Dex:** each species now shows "A day at Lv 10 / 30 / 60" for a plain catch, straight from the engine.
+- **Fixed along the way:** Minun and Toxtricity (Low Key) crashed the older simulator. Their skill's partner-only energy effect is now left out when simulating them alone.
+
+**Open:** rename the local folder to `Ursaring's Sleep Guide` while no session has it open.
+
+**Next:** step 2, Appraise + Den. The grading should run in a background worker, so the window never freezes.

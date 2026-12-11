@@ -2,6 +2,7 @@
 import { computed, nextTick, ref } from 'vue';
 import { berryIconUrl, ingredientIconUrl, spriteUrl } from '@/data/assets';
 import { SPECIALTIES, SPECIES, berryLabel, formatInterval, specialtyLabel, type Pokemon, type PokemonSpecialty } from '@/data/game';
+import { project, type Production } from '@/engine';
 
 const query = ref('');
 const specialty = ref<PokemonSpecialty | null>(null);
@@ -39,6 +40,25 @@ const levels = [
   { key: 'ingredient30', label: 'Lv 30' },
   { key: 'ingredient60', label: 'Lv 60' },
 ] as const;
+
+/** A plain catch's average day (neutral nature, no subskills), from the engine. */
+const dayLevels = [10, 30, 60] as const;
+const dayLevel = ref<(typeof dayLevels)[number]>(60);
+const day = computed<Production | { error: string } | null>(() => {
+  const p = selected.value;
+  if (!p) return null;
+  try {
+    return project(
+      { species: p.name, level: 1, nature: 'Bashful', subskills: [], ingredients: [null, null, null], skillLevel: 1 },
+      dayLevel.value,
+      // Only energy skills, Metronome and Disguise use these; 30 keeps clicks snappy.
+      { monteCarloIterations: 30 },
+    );
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+});
+const fmt = (x: number, digits = 1) => x.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: 0 });
 
 async function onKey(e: KeyboardEvent) {
   if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -128,6 +148,41 @@ async function onKey(e: KeyboardEvent) {
           {{ set.ingredient.longName }} <b>×{{ set.amount }}</b>
         </span>
       </div>
+
+      <div class="day-head">
+        <h3>A day at</h3>
+        <div class="seg" role="group" aria-label="Level">
+          <button v-for="l in dayLevels" :key="l" :class="{ on: dayLevel === l }" @click="dayLevel = l">Lv {{ l }}</button>
+        </div>
+      </div>
+      <p v-if="day && 'error' in day" class="muted small">Couldn't simulate this one: {{ day.error }}</p>
+      <template v-else-if="day">
+        <dl class="stats day">
+          <div><dt>Helps every</dt><dd>{{ formatInterval(day.helpInterval) }}</dd></div>
+          <div><dt>Helps per day</dt><dd>{{ fmt(day.helpsPerDay) }}</dd></div>
+          <div>
+            <dt>Berries per day</dt>
+            <dd :title="`${fmt(day.berry.perDay)} × ${day.berry.strengthEach} strength each`">
+              {{ fmt(day.berry.perDay) }} <span class="sub">· {{ fmt(day.berry.strengthPerDay, 0) }} strength</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Skill per day</dt>
+            <dd>{{ fmt(day.skill.triggersPerDay, 2) }} <span class="sub">triggers</span></dd>
+          </div>
+        </dl>
+        <div class="ings">
+          <span class="lv">Per day</span>
+          <span v-for="i in day.ingredients.filter((x) => x.perDay >= 0.05)" :key="i.longName" class="ing" :title="i.longName">
+            <img :src="ingredientIconUrl(i.longName)" alt="" width="28" height="28" />
+            {{ i.longName }} <b>{{ fmt(i.perDay) }}</b>
+          </span>
+        </div>
+        <p class="muted small note">
+          A plain catch: neutral nature, no subskills, skill Lv 1, ingredients averaged over what it can roll. Asleep 21:30–06:00, no team
+          bonuses.
+        </p>
+      </template>
 
       <template v-if="line.length > 1">
         <h3>Evolution line</h3>
@@ -384,5 +439,46 @@ h3 {
 .arrow {
   color: var(--muted);
   font-size: 22px;
+}
+.day-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 8px;
+}
+.day-head h3 {
+  margin: 0;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.seg button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.stats.day {
+  margin: 0 0 10px;
+}
+.sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.note {
+  margin: 10px 0 0;
+}
+.small {
+  font-size: 12px;
 }
 </style>

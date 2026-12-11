@@ -8,7 +8,9 @@
     "types": ["vite/client"],
     "paths": {
       "@/*": ["./src/*"],
-      "sleepapi-common": ["./vendor/nerolis-lab-common/dist/index.d.ts"]
+      "sleepapi-common": ["./vendor/nerolis-lab-common/dist/index.d.ts"],
+      "nerolis-lab-sim": ["./vendor/nerolis-lab-sim/dist/index.d.ts"],
+      "@src/*": ["./vendor/nerolis-lab-sim/dist/src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.vue"]

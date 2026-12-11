@@ -1,0 +1,224 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`production > pins the day of ABSOL at Lv 60 1`] = `
+{
+  "berriesPerDay": 53.43,
+  "berryStrengthPerDay": 7106.19,
+  "carryLimit": 39,
+  "helpInterval": 2177,
+  "helpsPerDay": 65,
+  "ingredients": [
+    "Soothing Cacao 53.993",
+  ],
+  "skill": "Charge Strength M Lv 2: 2.393/day × 1251 strength",
+  "sneakySnackHelps": 0,
+}
+`;
+
+exports[`production > pins the day of BEWEAR at Lv 60 1`] = `
+{
+  "berriesPerDay": 41.481,
+  "berryStrengthPerDay": 4811.816,
+  "carryLimit": 43,
+  "helpInterval": 2123,
+  "helpsPerDay": 67,
+  "ingredients": [
+    "Bean Sausage 49.508",
+    "Greengrass Corn 74.262",
+  ],
+  "skill": "Charge Strength S Lv 3: 1.296/day × 981.5 strength",
+  "sneakySnackHelps": 0,
+}
+`;
+
+exports[`production > pins the day of BLASTOISE at Lv 45 1`] = `
+{
+  "berriesPerDay": 40.6,
+  "berryStrengthPerDay": 3735.2,
+  "carryLimit": 33,
+  "helpInterval": 2553,
+  "helpsPerDay": 56,
+  "ingredients": [
+    "Moomoo Milk 16.243",
+    "Soothing Cacao 23.943",
+    "Fancy Apple 0.843",
+    "Greengrass Soybeans 0.843",
+    "Honey 0.843",
+    "Bean Sausage 0.843",
+    "Warming Ginger 0.843",
+    "Snoozy Tomato 0.843",
+    "Fancy Egg 0.843",
+    "Pure Oil 0.843",
+    "Soft Potato 0.843",
+    "Fiery Herb 0.843",
+    "Greengrass Corn 0.843",
+    "Rousing Coffee 0.843",
+    "Glossy Avocado 0.843",
+    "Tasty Mushroom 0.843",
+    "Large Leek 0.843",
+    "Plump Pumpkin 0.843",
+    "Slowpoke Tail 0.843",
+    "Snackable Nuts 0.843",
+  ],
+  "skill": "Ingredient Magnet S Lv 3: 1.533/day × 11 ingredients",
+  "sneakySnackHelps": 0,
+}
+`;
+
+exports[`production > pins the day of CHARIZARD at Lv 60 1`] = `
+{
+  "berriesPerDay": 45.749,
+  "berryStrengthPerDay": 5306.846,
+  "carryLimit": 41,
+  "helpInterval": 2116,
+  "helpsPerDay": 67,
+  "ingredients": [
+    "Bean Sausage 50.368",
+    "Warming Ginger 50.368",
+    "Fancy Apple 0.782",
+    "Moomoo Milk 0.782",
+    "Greengrass Soybeans 0.782",
+    "Honey 0.782",
+    "Snoozy Tomato 0.782",
+    "Fancy Egg 0.782",
+    "Pure Oil 0.782",
+    "Soft Potato 0.782",
+    "Fiery Herb 0.782",
+    "Greengrass Corn 0.782",
+    "Soothing Cacao 0.782",
+    "Rousing Coffee 0.782",
+    "Glossy Avocado 0.782",
+    "Tasty Mushroom 0.782",
+    "Large Leek 0.782",
+    "Plump Pumpkin 0.782",
+    "Slowpoke Tail 0.782",
+    "Snackable Nuts 0.782",
+  ],
+  "skill": "Ingredient Magnet S Lv 3: 1.421/day × 11 ingredients",
+  "sneakySnackHelps": 0,
+}
+`;
+
+exports[`production > pins the day of DARKRAI at Lv 60 1`] = `
+{
+  "berriesPerDay": 167.039,
+  "berryStrengthPerDay": 22216.208,
+  "carryLimit": 28,
+  "helpInterval": 1979,
+  "helpsPerDay": 67,
+  "ingredients": [
+    "Bean Sausage 44.369",
+  ],
+  "skill": "Bad Dreams (Charge Strength M) Lv 1: 2.275/day × 2640 strength",
+  "sneakySnackHelps": 9,
+}
+`;
+
+exports[`production > pins the day of MIMIKYU at Lv 50 1`] = `
+{
+  "berriesPerDay": 112.199,
+  "berryStrengthPerDay": 9761.345,
+  "carryLimit": 19,
+  "helpInterval": 2084,
+  "helpsPerDay": 68,
+  "ingredients": [
+    "Fancy Apple 15.526",
+  ],
+  "skill": "Disguise (Berry Burst) Lv 3: 3.92/day × 15 berries",
+  "sneakySnackHelps": 0,
+}
+`;
+
+exports[`production > pins the day of PIKACHU at Lv 30 1`] = `
+{
+  "berriesPerDay": 186.18,
+  "berryStrengthPerDay": 10053.739,
+  "carryLimit": 22,
+  "helpInterval": 1968,
+  "helpsPerDay": 72,
+  "ingredients": [
+    "Fancy Apple 14.903",
+  ],
+  "skill": "Charge Strength S Lv 1: 1.532/day × 400 strength",
+  "sneakySnackHelps": 12,
+}
+`;
+
+exports[`production > pins the day of PIKACHU_HALLOWEEN at Lv 25 1`] = `
+{
+  "berriesPerDay": 143.837,
+  "berryStrengthPerDay": 7048.034,
+  "carryLimit": 24,
+  "helpInterval": 2380,
+  "helpsPerDay": 60,
+  "ingredients": [
+    "Fancy Apple 11.415",
+  ],
+  "skill": "Charge Strength S Lv 1: 1.619/day × 500 strength",
+  "sneakySnackHelps": 7,
+}
+`;
+
+exports[`production > pins the day of PUMPKABOO_SMALL at Lv 30 1`] = `
+{
+  "berriesPerDay": 25.275,
+  "berryStrengthPerDay": 1390.105,
+  "carryLimit": 7,
+  "helpInterval": 4643,
+  "helpsPerDay": 31,
+  "ingredients": [
+    "Plump Pumpkin 18.986",
+  ],
+  "skill": "Charge Strength S Lv 1: 1.13/day × 400 strength",
+  "sneakySnackHelps": 3,
+}
+`;
+
+exports[`production > pins the day of TOGEKISS at Lv 60 1`] = `
+{
+  "berriesPerDay": 68.892,
+  "berryStrengthPerDay": 7715.94,
+  "carryLimit": 26,
+  "helpInterval": 2178,
+  "helpsPerDay": 73,
+  "ingredients": [
+    "Fancy Egg 22.201",
+    "Fancy Apple 0.37",
+    "Moomoo Milk 0.37",
+    "Greengrass Soybeans 0.37",
+    "Honey 0.37",
+    "Bean Sausage 0.37",
+    "Warming Ginger 0.37",
+    "Snoozy Tomato 0.37",
+    "Pure Oil 0.37",
+    "Soft Potato 0.37",
+    "Fiery Herb 0.37",
+    "Greengrass Corn 0.37",
+    "Soothing Cacao 0.37",
+    "Rousing Coffee 0.37",
+    "Glossy Avocado 0.37",
+    "Tasty Mushroom 0.37",
+    "Large Leek 0.37",
+    "Plump Pumpkin 0.37",
+    "Slowpoke Tail 0.37",
+    "Snackable Nuts 0.37",
+  ],
+  "skill": "Metronome Lv 4: 5.46/day × 1 trigger",
+  "sneakySnackHelps": 0,
+}
+`;
+
+exports[`production > pins the day of WIGGLYTUFF at Lv 30 1`] = `
+{
+  "berriesPerDay": 50.967,
+  "berryStrengthPerDay": 2803.185,
+  "carryLimit": 32,
+  "helpInterval": 2590,
+  "helpsPerDay": 63,
+  "ingredients": [
+    "Honey 18.05",
+  ],
+  "skill": "Energy For Everyone S Lv 3: 3.63/day × 9 energy",
+  "sneakySnackHelps": 0,
+}
+`;

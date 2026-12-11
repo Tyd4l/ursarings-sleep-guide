@@ -20,8 +20,9 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      // Neroli's Lab shared code, built by `npm run build:vendor`.
+      // Neroli's Lab shared code and production simulator, built by `npm run build:vendor`.
       'sleepapi-common': fileURLToPath(new URL('./vendor/nerolis-lab-common/dist/index.js', import.meta.url)),
+      'nerolis-lab-sim': fileURLToPath(new URL('./vendor/nerolis-lab-sim/dist/index.js', import.meta.url)),
     },
   },
   plugins: [vue(), contentSecurityPolicy()],
