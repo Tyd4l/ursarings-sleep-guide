@@ -68,7 +68,7 @@ export const unlockedSubskillSlots = (level: number) => SUBSKILL_UNLOCK_LEVELS.f
 export const unlockedIngredientSlots = (level: number) => INGREDIENT_UNLOCK_LEVELS.filter((l) => level >= l).length;
 
 /** Main skill levels added by the Skill Level Up subskills unlocked at this level. */
-function skillLevelBonus(subskillNames: string[], level: number) {
+export function skillLevelBonus(subskillNames: string[], level: number) {
   return subskillNames.slice(0, unlockedSubskillSlots(level)).reduce((sum, name) => {
     if (name === subskills.SKILL_LEVEL_UP_M.name) return sum + subskills.SKILL_LEVEL_UP_M.amount;
     if (name === subskills.SKILL_LEVEL_UP_S.name) return sum + subskills.SKILL_LEVEL_UP_S.amount;

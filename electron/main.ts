@@ -10,6 +10,9 @@ import { loadWindowState, trackWindowState } from './window-state';
 const DEV_URL = process.env.VITE_DEV_SERVER_URL;
 const TITLE_BAR_HEIGHT = 48;
 
+// For test runs: keep their data file (and window state) away from the real one.
+if (process.env.USG_DATA_DIR) app.setPath('userData', process.env.USG_DATA_DIR);
+
 let win: BrowserWindow | null = null;
 
 if (!app.requestSingleInstanceLock()) {

@@ -23,6 +23,9 @@ export const isClockTime = (t: unknown): t is string => typeof t === 'string' &&
 const minutesOf = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 /** Minutes asleep from bedtime to wake-up (crossing midnight if needed). */
 export const sleepMinutes = (bedtime: string, wakeup: string) => (minutesOf(wakeup) - minutesOf(bedtime) + 24 * 60) % (24 * 60);
+/** Levels catches can be graded at. 60 unlocks all three ingredients and three subskills. */
+export const GRADE_LEVELS = [30, 50, 60, 70] as const;
+
 /** The simulator needs at least an hour of sleep, and some time awake. */
 export const MIN_SLEEP_MINUTES = 60;
 export const MAX_SLEEP_MINUTES = 23 * 60;
@@ -56,6 +59,17 @@ export const useSettings = defineStore('settings', () => {
   /** Everything the engine needs besides the Pokémon: used by every calculation in the app. */
   const context = computed<ProductionContext>(() => ({ ...DEFAULT_CONTEXT, ...sleep.value }));
 
+  /** The level catches are graded at (a catch above it is graded at its own level). */
+  const gradeLevel = computed<number>({
+    get: () => {
+      const l = appData.doc.settings.gradeLevel;
+      return typeof l === 'number' && (GRADE_LEVELS as readonly number[]).includes(l) ? l : 60;
+    },
+    set: (l) => {
+      appData.doc.settings.gradeLevel = l;
+    },
+  });
+
   // Apply the theme to the page, then paint the window's title bar to match it.
   watch(
     theme,
@@ -71,5 +85,5 @@ export const useSettings = defineStore('settings', () => {
     { immediate: true },
   );
 
-  return { theme, sleep, context };
+  return { theme, sleep, context, gradeLevel };
 });

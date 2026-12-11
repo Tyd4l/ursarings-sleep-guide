@@ -11,7 +11,7 @@ export interface AppDocument {
   format: typeof DATA_FORMAT;
   version: number;
   savedAt: string | null;
-  settings: { theme?: string; sleep?: { bedtime?: string; wakeup?: string } };
+  settings: { theme?: string; sleep?: { bedtime?: string; wakeup?: string }; gradeLevel?: number };
   /** Saved Pokémon (from step 2). */
   den: unknown[];
 }

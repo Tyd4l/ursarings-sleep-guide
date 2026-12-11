@@ -251,6 +251,34 @@ The broken v0.1.0 releases have been deleted.
 - The measured subskill odds.
 - Your sleep schedule (03:00–10:00) as the default, editable in Settings. It's stored in the data file, so it travels with Export/Import.
 
+You tested the update from 0.1.1 to 0.2.0: it worked, so the desktop setup is fully checked. The leftover `v0.1.0` tag is deleted.
+
+**Step 2 (2026-12-11): Appraise + the Den.**
+- **Appraise:**
+  - **Species:** type a name or Pokédex number, then Enter.
+  - **Level and skill level:** typed in or stepped with +/−.
+  - **Nature:** a 5 × 5 table of stat raised × stat lowered, roughly coloured for the species' specialty.
+  - **Subskills:** five slots with their unlock levels. A palette grouped gold/blue/white fills the next empty slot.
+  - **Ingredients:** only the species' real options. Slots not unlocked yet are averaged.
+  - **Extras:** optional nickname and notes.
+  - **The result:**
+    - The grade and percentile, the three scores, and what lifts or holds back the catch (each trait's measured effect).
+    - A day at the grading level.
+    - The verdict against the Den.
+- **Verdict** against the Den's Pokémon of the same evolution line:
+  - Rules: **Keep** (first of its line), **Upgrade**, **About even** (within 2 points), **Keep as your skill build**, or **Candy material**.
+  - Grades are percentiles within each species, so they compare across a line's stages.
+  - Roles: a second keeper only for the species' own specialty or its skill, never for an output the species isn't built for.
+- **The Den:**
+  - Pokémon grouped by line, a 👑 on each line's best and a badge on its best skill build.
+  - Search, a specialty filter, Edit (back into Appraise) and Remove.
+  - Entries live in the data file, so Export/Import carries them.
+- **Grading:**
+  - It runs in a background worker. In the packaged app, a catch is graded in about 0.8 s and the window never freezes.
+  - Each entry keeps a grade snapshot. When the game data, your sleep schedule or the new **Settings → Grading** level (30 / 50 / 60 / 70) changes, the Den re-grades in the background.
+- **Tests:** 45, including the verdict rules, the explanations and validation of builds read from files.
+- **Test runs** can use `USG_DATA_DIR` to keep their data file away from your real one.
+
 **Open:** rename the local folder to `Ursaring's Sleep Guide` while no session has it open.
 
-**Next:** step 2, Appraise + Den. The grading should run in a background worker, so the window never freezes.
+**Next:** step 3, the weekly team planner.

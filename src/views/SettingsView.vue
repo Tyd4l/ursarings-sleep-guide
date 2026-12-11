@@ -5,7 +5,7 @@ import { DATA_SOURCE, SPECIES } from '@/data/game';
 import { DEFAULT_CONTEXT } from '@/engine/types';
 import { platform, type AppInfo } from '@/platform';
 import { useAppData } from '@/stores/appData';
-import { MAX_SLEEP_MINUTES, MIN_SLEEP_MINUTES, THEMES, isClockTime, sleepMinutes, useSettings } from '@/stores/settings';
+import { GRADE_LEVELS, MAX_SLEEP_MINUTES, MIN_SLEEP_MINUTES, THEMES, isClockTime, sleepMinutes, useSettings } from '@/stores/settings';
 import { useUpdates } from '@/stores/updates';
 
 const settings = useSettings();
@@ -140,6 +140,26 @@ const updateText = computed(() => {
       >
         Back to {{ DEFAULT_CONTEXT.bedtime }}–{{ DEFAULT_CONTEXT.wakeup }}
       </button>
+    </section>
+
+    <section class="card grading">
+      <h2>Grading</h2>
+      <p class="muted">
+        Catches are compared at this level (a catch above it, at its own). Lv 60 unlocks all three ingredients and three subskills.
+        Changing it re-grades the Den in the background.
+      </p>
+      <div class="seg" role="radiogroup" aria-label="Grading level">
+        <button
+          v-for="l in GRADE_LEVELS"
+          :key="l"
+          role="radio"
+          :aria-checked="settings.gradeLevel === l"
+          :class="{ on: settings.gradeLevel === l }"
+          @click="settings.gradeLevel = l"
+        >
+          Lv {{ l }}
+        </button>
+      </div>
     </section>
 
     <section class="card data">
@@ -295,6 +315,23 @@ h2 {
   font-size: 18px;
   color: var(--text);
   padding: 6px 0;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 16px;
+  font-weight: 800;
+}
+.seg button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 p {
   margin: 0 0 10px;
