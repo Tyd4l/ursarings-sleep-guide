@@ -1,13 +1,22 @@
 import { fileURLToPath, URL } from 'node:url';
 import vue from '@vitejs/plugin-vue';
-import { VitePWA } from 'vite-plugin-pwa';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
-// GitHub Pages serves the app from /<repo-name>/; the deploy workflow sets BASE_PATH.
-const base = process.env.BASE_PATH ?? '/';
+/** In the built app, only the app's own files may load: no remote code, ever. */
+const contentSecurityPolicy = (): Plugin => ({
+  name: 'content-security-policy',
+  apply: 'build',
+  transformIndexHtml: (html) =>
+    html.replace(
+      '<meta charset="utf-8" />',
+      `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'" />`,
+    ),
+});
 
 export default defineConfig({
-  base,
+  // Relative paths: the desktop app loads dist/index.html straight from disk.
+  base: './',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -15,36 +24,14 @@ export default defineConfig({
       'sleepapi-common': fileURLToPath(new URL('./vendor/nerolis-lab-common/dist/index.js', import.meta.url)),
     },
   },
-  plugins: [
-    vue(),
-    VitePWA({
-      strategies: 'injectManifest',
-      srcDir: 'sw',
-      filename: 'sw.ts',
-      registerType: 'autoUpdate',
-      includeAssets: ['icons/favicon-64.png', 'icons/apple-touch-icon.png'],
-      manifest: {
-        name: "Ursaking's Sleep Guide",
-        short_name: 'Sleep Guide',
-        description: 'Appraise catches, keep the best of each line, plan the weekly team.',
-        theme_color: '#141a2e',
-        background_color: '#141a2e',
-        display: 'standalone',
-        orientation: 'portrait',
-        start_url: '.',
-        scope: '.',
-        icons: [
-          { src: 'icons/app-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icons/app-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icons/app-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-        ],
-      },
-      injectManifest: {
-        // Precache everything, sprites included, so the whole app works in airplane mode.
-        globPatterns: ['**/*.{js,css,html,webp,png,svg,woff2}'],
-      },
-    }),
-  ],
+  plugins: [vue(), contentSecurityPolicy()],
+  build: {
+    target: 'esnext', // Electron's Chromium is always current
+  },
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',

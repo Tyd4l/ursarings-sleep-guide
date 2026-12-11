@@ -18,31 +18,34 @@ const weeklyRandom = computed(() => !island.value?.berries.length);
       <p>Pick the island, Snorlax's favorite berries and the dish type: team suggestions arrive in step 3.</p>
     </HostBanner>
 
-    <section class="card snorlax">
-      <div class="islands" role="tablist" aria-label="Island">
-        <button
-          v-for="i in BASE_ISLANDS"
-          :key="i.shortName"
-          role="tab"
-          :aria-selected="i.shortName === selected"
-          :class="{ on: i.shortName === selected }"
-          @click="selected = i.shortName"
-        >
-          {{ i.name }}
-        </button>
+    <section class="card week">
+      <div class="side">
+        <h3>Island</h3>
+        <div class="islands" role="tablist" aria-label="Island">
+          <button
+            v-for="i in BASE_ISLANDS"
+            :key="i.shortName"
+            role="tab"
+            :aria-selected="i.shortName === selected"
+            :class="{ on: i.shortName === selected }"
+            @click="selected = i.shortName"
+          >
+            {{ i.name }}
+          </button>
+        </div>
+
+        <h3>Favorite berries</h3>
+        <p v-if="weeklyRandom" class="muted">Snorlax picks three new favorites every week here. You'll choose them in step 3.</p>
+        <ul v-else class="berries">
+          <li v-for="b in island?.berries" :key="b.name">
+            <img :src="berryIconUrl(b.name)" alt="" width="40" height="40" />
+            <span>{{ berryLabel(b) }}</span>
+          </li>
+        </ul>
       </div>
 
       <img v-if="scene" class="scene" :src="scene" :alt="`Snorlax on ${island?.name}`" />
       <img v-else class="scene sticker fallback" :src="bearUrl('snorlax')" alt="Snorlax" />
-
-      <h3>Favorite berries</h3>
-      <p v-if="weeklyRandom" class="muted">Snorlax picks three new favorites every week here. You'll choose them in step 3.</p>
-      <ul v-else class="berries">
-        <li v-for="b in island?.berries" :key="b.name">
-          <img :src="berryIconUrl(b.name)" :alt="''" width="40" height="40" />
-          <span>{{ berryLabel(b) }}</span>
-        </li>
-      </ul>
     </section>
   </div>
 </template>
@@ -51,27 +54,36 @@ const weeklyRandom = computed(() => !island.value?.berries.length);
 .stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 20px;
 }
-.snorlax {
-  padding: 14px 14px 18px;
+.week {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  gap: 28px;
+  padding: 22px;
+  align-items: start;
+}
+h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
 }
 .islands {
   display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
 }
 .islands button {
-  flex: none;
   border: 1px solid var(--line);
   background: var(--surface-2);
   border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 13px;
+  padding: 7px 14px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--muted);
+}
+.islands button:hover {
+  color: var(--text);
 }
 .islands button.on {
   background: var(--accent);
@@ -80,23 +92,17 @@ const weeklyRandom = computed(() => !island.value?.berries.length);
 }
 .scene {
   width: 100%;
-  max-width: 360px;
   aspect-ratio: 1;
   object-fit: cover;
-  margin: 12px auto 16px;
-  border-radius: 18px;
+  border-radius: 20px;
   border: 3px solid var(--text);
-  box-shadow: 0 8px 20px rgb(0 0 0 / 0.4);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.4);
 }
 .scene.fallback {
   object-fit: contain;
   border: 0;
   box-shadow: none;
-  padding: 20px;
-}
-h3 {
-  font-size: 16px;
-  margin-bottom: 6px;
+  padding: 30px;
 }
 p {
   margin: 0;
@@ -116,7 +122,7 @@ p {
   gap: 6px;
   background: var(--surface-2);
   border-radius: 999px;
-  padding: 3px 12px 3px 4px;
+  padding: 3px 14px 3px 4px;
   font-size: 14px;
   font-weight: 700;
 }

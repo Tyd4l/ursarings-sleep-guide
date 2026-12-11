@@ -5,7 +5,7 @@ export const GRADES: readonly { key: Grade; label: string; band: string; meaning
   { key: 'new', label: 'New Moon', band: 'below 40%', meaning: 'Candy fodder' },
   { key: 'half', label: 'Half Moon', band: '40–75%', meaning: 'Placeholder' },
   { key: 'gibbous', label: 'Gibbous', band: '75–90%', meaning: 'Solid keeper' },
-  { key: 'full', label: 'Full Ring', band: '90–98%', meaning: 'Ursaking-tier' },
+  { key: 'full', label: 'Full Ring', band: '90–98%', meaning: 'Ursaring-tier' },
   { key: 'bloodmoon', label: 'Bloodmoon', band: 'top 2%', meaning: 'As good as it gets' },
 ];
 

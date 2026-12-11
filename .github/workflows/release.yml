@@ -1,0 +1,28 @@
+name: Release
+
+# Push a version tag (made by `npm version patch|minor|major`, then `git push --follow-tags`)
+# to build the Windows installer and publish it as a GitHub Release. Installed copies of the
+# app find it there and update themselves.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Build installer and publish the release
+        run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

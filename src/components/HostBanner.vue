@@ -19,7 +19,7 @@ defineProps<{ src: string; alt: string }>();
   align-items: center;
   gap: 8px;
   min-height: 150px;
-  padding: 18px 130px 18px 18px;
+  padding: 20px 160px 20px 22px;
   overflow: hidden;
   background: linear-gradient(135deg, var(--surface-2), var(--surface));
 }

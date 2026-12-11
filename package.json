@@ -1,39 +1,53 @@
 {
-  "name": "ursakings-sleep-guide",
+  "name": "ursarings-sleep-guide",
+  "productName": "Ursaring's Sleep Guide",
   "private": true,
   "version": "0.1.0",
   "description": "A personal, ad-free Pokémon Sleep companion: appraise catches, keep the best of each line, plan the weekly team.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tyd4l/ursarings-sleep-guide.git"
+  },
+  "author": "Tydal",
   "type": "module",
+  "main": "dist-electron/main.cjs",
   "scripts": {
     "sync:data": "node scripts/sync-nerolis-lab.mjs",
     "build:vendor": "node scripts/build-vendor.mjs",
+    "build:electron": "node scripts/build-electron.mjs",
     "sprites": "node scripts/build-sprites.mjs",
-    "dev": "npm run build:vendor && vite",
-    "build": "npm run build:vendor && vue-tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "dev": "npm run build:vendor && npm run build:electron && node scripts/dev.mjs",
+    "dev:web": "npm run build:vendor && vite",
+    "typecheck": "vue-tsc --noEmit && tsc -p tsconfig.electron.json",
+    "build": "npm run build:vendor && npm run typecheck && vite build && npm run build:electron",
+    "app": "npm run build && electron .",
+    "pack": "npm run build && electron-builder --win --dir --publish never",
+    "dist": "npm run build && electron-builder --win --publish never",
     "test": "npm run build:vendor && vitest run"
   },
-  "dependencies": {
-    "@fontsource-variable/nunito": "^5.3.1",
-    "dexie": "^4.4.7",
-    "pinia": "^4.1.0",
-    "uuid": "^14.0.3",
-    "vue": "^3.5.47",
-    "vue-router": "^5.7.0"
-  },
   "devDependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/tsconfig": "^0.9.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
+    "pinia": "^4.1.0",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
+    "uuid": "^14.0.3",
     "vite": "^8.4.2",
-    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.1",
-    "workbox-core": "^7.4.1",
-    "workbox-precaching": "^7.4.1",
-    "workbox-routing": "^7.4.1"
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.0",
+    "vue-tsc": "^3.4.1"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "electron-winstaller": false
   }
 }

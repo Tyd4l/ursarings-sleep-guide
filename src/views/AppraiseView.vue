@@ -6,10 +6,13 @@ import { GRADES } from '@/data/grades';
 </script>
 
 <template>
-  <div class="stack">
+  <div class="layout">
     <HostBanner :src="bearUrl('pangoro')" alt="Pangoro">
       <h2>Show me the new recruit.</h2>
-      <p>Appraising a fresh catch arrives in step 2. Pangoro will size it up against every way it could have rolled.</p>
+      <p>
+        Appraising a fresh catch arrives in step 2: enter what the game shows on its summary screen, and Pangoro sizes it up against
+        every way it could have rolled, then against the best of its line in your Den.
+      </p>
     </HostBanner>
 
     <section class="card grades">
@@ -30,19 +33,20 @@ import { GRADES } from '@/data/grades';
 </template>
 
 <style scoped>
-.stack {
+.layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
 }
 .grades {
-  padding: 18px;
+  padding: 20px;
 }
 .grades h3 {
   font-size: 17px;
 }
 .grades > p {
-  margin: 4px 0 12px;
+  margin: 4px 0 14px;
   font-size: 14px;
 }
 ul {
@@ -50,7 +54,7 @@ ul {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 li {
   display: flex;

@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import { berryIconUrl, ingredientIconUrl, spriteUrl } from '@/data/assets';
-import { SPECIALTIES, SPECIES, berryLabel, formatInterval, specialtyLabel, type PokemonSpecialty } from '@/data/game';
+import { SPECIALTIES, SPECIES, berryLabel, formatInterval, specialtyLabel, type Pokemon, type PokemonSpecialty } from '@/data/game';
 
 const query = ref('');
 const specialty = ref<PokemonSpecialty | null>(null);
-const open = ref<string | null>(null);
+const selectedName = ref(SPECIES[0]?.name ?? '');
+const listEl = ref<HTMLElement | null>(null);
 
+const byName = new Map(SPECIES.map((p) => [p.name, p]));
 const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 const list = computed(() => {
@@ -14,8 +16,22 @@ const list = computed(() => {
   return SPECIES.filter(
     (p) =>
       (!specialty.value || p.specialty === specialty.value) &&
-      (!q || normalize(p.displayName).includes(q) || String(p.pokedexNumber) === q),
+      (!q || normalize(p.displayName).includes(q) || String(p.pokedexNumber) === q.replace(/^#?0*/, '')),
   );
+});
+const selected = computed(() => byName.get(selectedName.value));
+
+/** The whole evolution line, from its first stage, in order. */
+const line = computed(() => {
+  let root = selected.value;
+  while (root?.evolvesFrom && byName.has(root.evolvesFrom)) root = byName.get(root.evolvesFrom);
+  const out: Pokemon[][] = [];
+  let stage = root ? [root] : [];
+  while (stage.length) {
+    out.push(stage);
+    stage = stage.flatMap((p) => p.evolvesInto.map((n) => byName.get(n)).filter((x): x is Pokemon => Boolean(x)));
+  }
+  return out;
 });
 
 const levels = [
@@ -23,71 +39,121 @@ const levels = [
   { key: 'ingredient30', label: 'Lv 30' },
   { key: 'ingredient60', label: 'Lv 60' },
 ] as const;
+
+async function onKey(e: KeyboardEvent) {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  e.preventDefault();
+  const i = list.value.findIndex((p) => p.name === selectedName.value);
+  const next = list.value[Math.min(list.value.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))];
+  if (!next) return;
+  selectedName.value = next.name;
+  await nextTick();
+  listEl.value?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus();
+}
 </script>
 
 <template>
-  <div>
-    <div class="filters">
-      <label class="search">
-        <span class="visually-hidden">Search species</span>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path fill="currentColor" d="M10.5 3a7.5 7.5 0 0 1 6 12l4.3 4.3-1.5 1.5-4.3-4.3A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" />
-        </svg>
-        <input v-model="query" type="search" placeholder="Name or Pokédex number" autocomplete="off" />
-      </label>
-      <div class="chips" role="group" aria-label="Specialty">
-        <button :class="{ on: specialty === null }" @click="specialty = null">Any</button>
-        <button
-          v-for="s in SPECIALTIES"
-          :key="s.key"
-          :class="['spec', `spec-${s.key}`, { on: specialty === s.key }]"
-          @click="specialty = specialty === s.key ? null : s.key"
-        >
-          {{ s.label }}
-        </button>
+  <div class="dex">
+    <section class="browse">
+      <div class="filters">
+        <label class="search">
+          <span class="visually-hidden">Search species</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="currentColor" d="M10.5 3a7.5 7.5 0 0 1 6 12l4.3 4.3-1.5 1.5-4.3-4.3A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" />
+          </svg>
+          <input v-model="query" type="search" placeholder="Name or Pokédex number" autocomplete="off" />
+        </label>
+        <div class="chips" role="group" aria-label="Specialty">
+          <button :class="{ on: specialty === null }" @click="specialty = null">Any</button>
+          <button
+            v-for="s in SPECIALTIES"
+            :key="s.key"
+            :class="['spec', `spec-${s.key}`, { on: specialty === s.key }]"
+            @click="specialty = specialty === s.key ? null : s.key"
+          >
+            {{ s.label }}
+          </button>
+        </div>
+        <p class="count muted">{{ list.length }} of {{ SPECIES.length }} species and forms</p>
       </div>
-      <p class="count muted">{{ list.length }} of {{ SPECIES.length }} species and forms</p>
-    </div>
 
-    <ul class="dex">
-      <li v-for="p in list" :key="p.name" class="card" :class="{ expanded: open === p.name }">
-        <button class="row" :aria-expanded="open === p.name" @click="open = open === p.name ? null : p.name">
-          <img class="sprite" :src="spriteUrl(p.name)" alt="" width="56" height="56" loading="lazy" />
+      <ul ref="listEl" class="list" role="listbox" aria-label="Species" @keydown="onKey">
+        <li
+          v-for="p in list"
+          :key="p.name"
+          role="option"
+          tabindex="0"
+          :aria-selected="p.name === selectedName"
+          :class="{ on: p.name === selectedName }"
+          @click="selectedName = p.name"
+          @keydown.enter="selectedName = p.name"
+        >
+          <img class="sprite" :src="spriteUrl(p.name)" alt="" width="44" height="44" loading="lazy" />
           <span class="who">
             <strong>{{ p.displayName }}</strong>
-            <span class="muted">#{{ String(p.pokedexNumber).padStart(3, '0') }} · {{ p.skill.name }}</span>
+            <span class="muted">#{{ String(p.pokedexNumber).padStart(3, '0') }}</span>
           </span>
           <span :class="['chip', `spec-${p.specialty}`]">{{ specialtyLabel(p.specialty) }}</span>
-          <img class="berry" :src="berryIconUrl(p.berry.name)" :alt="berryLabel(p.berry)" :title="berryLabel(p.berry)" width="30" height="30" loading="lazy" />
-        </button>
+          <img class="berry" :src="berryIconUrl(p.berry.name)" :alt="berryLabel(p.berry)" :title="berryLabel(p.berry)" width="28" height="28" loading="lazy" />
+        </li>
+      </ul>
+    </section>
 
-        <div v-if="open === p.name" class="details">
-          <dl>
-            <div><dt>Base help interval</dt><dd>{{ formatInterval(p.frequency) }}</dd></div>
-            <div><dt>Carry limit</dt><dd>{{ p.carrySize }}</dd></div>
-            <div><dt>Ingredient chance</dt><dd>{{ p.ingredientPercentage }}%</dd></div>
-            <div><dt>Skill chance</dt><dd>{{ p.skillPercentage }}%</dd></div>
-          </dl>
-          <div v-for="lv in levels" :key="lv.key" class="ings">
-            <span class="lv">{{ lv.label }}</span>
-            <span v-for="set in p[lv.key].filter((s) => s.amount > 0)" :key="set.ingredient.name" class="ing" :title="set.ingredient.longName">
-              <img :src="ingredientIconUrl(set.ingredient.longName)" :alt="set.ingredient.longName" width="26" height="26" loading="lazy" />
-              ×{{ set.amount }}
-            </span>
+    <article v-if="selected" class="detail card" aria-live="polite">
+      <header>
+        <img class="big sticker" :src="spriteUrl(selected.name)" :alt="selected.displayName" width="150" height="150" />
+        <div>
+          <p class="muted num">#{{ String(selected.pokedexNumber).padStart(3, '0') }}</p>
+          <h2>{{ selected.displayName }}</h2>
+          <div class="tags">
+            <span :class="['chip', `spec-${selected.specialty}`]">{{ specialtyLabel(selected.specialty) }}</span>
+            <span class="tag"><img :src="berryIconUrl(selected.berry.name)" alt="" width="22" height="22" />{{ berryLabel(selected.berry) }}</span>
           </div>
-          <p v-if="p.evolvesFrom || p.evolvesInto.length" class="muted evo">
-            <template v-if="p.evolvesFrom">Evolves from {{ SPECIES.find((x) => x.name === p.evolvesFrom)?.displayName ?? p.evolvesFrom }}. </template>
-            <template v-if="p.evolvesInto.length">
-              Evolves into {{ p.evolvesInto.map((n) => SPECIES.find((x) => x.name === n)?.displayName ?? n).join(' or ') }}.
-            </template>
-          </p>
+          <p class="skill"><span class="muted">Main skill</span> {{ selected.skill.name }}</p>
         </div>
-      </li>
-    </ul>
+      </header>
+
+      <dl class="stats">
+        <div><dt>Base help interval</dt><dd>{{ formatInterval(selected.frequency) }}</dd></div>
+        <div><dt>Carry limit</dt><dd>{{ selected.carrySize }}</dd></div>
+        <div><dt>Ingredient chance</dt><dd>{{ selected.ingredientPercentage }}%</dd></div>
+        <div><dt>Skill chance</dt><dd>{{ selected.skillPercentage }}%</dd></div>
+      </dl>
+
+      <h3>Ingredients</h3>
+      <div v-for="lv in levels" :key="lv.key" class="ings">
+        <span class="lv">{{ lv.label }}</span>
+        <span v-for="set in selected[lv.key].filter((s) => s.amount > 0)" :key="set.ingredient.name" class="ing">
+          <img :src="ingredientIconUrl(set.ingredient.longName)" alt="" width="28" height="28" />
+          {{ set.ingredient.longName }} <b>×{{ set.amount }}</b>
+        </span>
+      </div>
+
+      <template v-if="line.length > 1">
+        <h3>Evolution line</h3>
+        <div class="line">
+          <template v-for="(stage, i) in line" :key="i">
+            <span v-if="i" class="arrow" aria-hidden="true">›</span>
+            <div class="stage">
+              <button v-for="p in stage" :key="p.name" :class="{ on: p.name === selected.name }" @click="selectedName = p.name">
+                <img :src="spriteUrl(p.name)" alt="" width="48" height="48" />
+                <span>{{ p.displayName }}</span>
+              </button>
+            </div>
+          </template>
+        </div>
+      </template>
+    </article>
   </div>
 </template>
 
 <style scoped>
+.dex {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: start;
+}
 .filters {
   display: grid;
   gap: 10px;
@@ -111,7 +177,7 @@ const levels = [
   border: 0;
   outline: 0;
   background: transparent;
-  padding: 11px 0;
+  padding: 10px 0;
   color: var(--text);
 }
 .chips {
@@ -138,30 +204,36 @@ const levels = [
   margin: 0;
   font-size: 13px;
 }
-.dex {
+.list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 4px;
 }
-.dex li {
-  border-radius: 16px;
-  overflow: hidden;
-}
-.row {
-  width: 100%;
+.list li {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 12px 6px 6px;
-  border: 0;
-  background: none;
-  text-align: left;
+  padding: 4px 12px 4px 4px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  outline: none;
+}
+.list li:hover {
+  background: var(--surface);
+}
+.list li.on {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+.list li:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
 }
 .sprite {
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
   flex: none;
 }
@@ -169,31 +241,78 @@ const levels = [
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
+  gap: 8px;
 }
 .who strong {
-  font-size: 16px;
-}
-.who .muted {
-  font-size: 12px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.who .muted {
+  font-size: 12px;
+}
 .berry {
   flex: none;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
 }
-.details {
-  padding: 4px 14px 14px;
-  border-top: 1px solid var(--line);
+.detail {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 48px - 32px);
+  overflow-y: auto;
+  padding: 22px 24px 24px;
 }
-dl {
+.detail header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.big {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  flex: none;
+}
+.num {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.detail h2 {
+  font-size: 26px;
+  margin: 2px 0 8px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.skill {
+  margin: 10px 0 0;
+  font-weight: 700;
+}
+.skill .muted {
+  font-weight: 600;
+  margin-right: 6px;
+}
+.stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px 16px;
-  margin: 10px 0 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
 }
 dt {
   font-size: 12px;
@@ -202,6 +321,11 @@ dt {
 dd {
   margin: 0;
   font-weight: 800;
+  font-size: 17px;
+}
+h3 {
+  font-size: 15px;
+  margin: 18px 0 8px;
 }
 .ings {
   display: flex;
@@ -211,7 +335,7 @@ dd {
   margin-top: 6px;
 }
 .lv {
-  width: 46px;
+  width: 50px;
   font-size: 12px;
   font-weight: 800;
   color: var(--muted);
@@ -219,15 +343,46 @@ dd {
 .ing {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   background: var(--surface-2);
   border-radius: 999px;
-  padding: 2px 9px 2px 3px;
+  padding: 2px 12px 2px 3px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
-.evo {
-  margin: 10px 0 0;
+.line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stage button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px 3px 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-weight: 700;
   font-size: 13px;
+}
+.stage button.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.stage img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.arrow {
+  color: var(--muted);
+  font-size: 22px;
 }
 </style>

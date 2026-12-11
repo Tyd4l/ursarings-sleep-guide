@@ -1,19 +1,40 @@
-# Ursaking's Sleep Guide
+# Ursaring's Sleep Guide
 
-A personal, ad-free Pokémon Sleep companion: appraise new catches, keep the best of each evolution line, and plan the weekly team. It installs on an Android phone as an offline web app. See [PLAN.md](PLAN.md) for the roadmap.
+A personal, ad-free Pokémon Sleep companion for Windows: appraise new catches, keep the best of each evolution line, and plan the weekly team. See [PLAN.md](PLAN.md) for the roadmap.
 
-## Commands
+## Install on a PC
+
+1. Open the repository's **Releases** page and download `ursarings-sleep-guide-setup-<version>.exe`.
+2. Run it. The app isn't code-signed, so the first time Windows SmartScreen says "Windows protected your PC": choose **More info → Run anyway**.
+3. It installs for your user account only (no admin rights) and adds a Start-menu shortcut.
+
+Installed copies check the Releases page at startup and every six hours, download new versions in the background, and offer **Restart to update**.
+
+**Moving your data:** everything is saved in `%APPDATA%\Ursaring's Sleep Guide\usg-data.json`. In the app, **Settings → Export…** writes a copy anywhere you like; on the other PC, **Settings → Import…** loads it, after keeping a backup of what was there.
+
+## Commands (development)
 
 | Command | What it does |
 |---|---|
 | `npm install` | Install dependencies (Node.js 26+) |
-| `npm run dev` | Local dev server with hot reload |
+| `npm run dev` | The app in its desktop window, with live reload |
+| `npm run dev:web` | The screens alone in a browser at http://localhost:5173 (data kept in browser storage) |
 | `npm test` | Data and image checks |
-| `npm run build` | Type-check and build the installable app into `dist/` |
+| `npm run build` | Type-check everything and build `dist/` and `dist-electron/` |
+| `npm run app` | Build, then run the real app |
+| `npm run pack` | Build an unpacked app in `release/win-unpacked/` |
+| `npm run dist` | Build the installer in `release/` (no upload) |
 | `npm run sync:data` | Re-copy Neroli's Lab's code at the commit pinned in `vendor/nerolis-lab-common/SOURCE.json` (`-- --latest` moves the pin to their newest commit) |
 | `npm run sprites` | Fetch PokéAPI sprites and process `Handpicked Artworks/` into `public/` (`-- --force` rebuilds everything) |
 
-**After a game update:** run `npm run sync:data -- --latest`, then `npm run sprites` (for new species) and `npm test`. Review `git diff vendor/`, then commit. Pushing to `main` deploys to GitHub Pages.
+## Releasing a new version
+
+```
+npm version minor          # or patch / major: bumps package.json and makes a v* git tag
+git push --follow-tags     # GitHub Actions builds the installer and publishes the release
+```
+
+**After a game update:** run `npm run sync:data -- --latest`, `npm run sprites` (for new species) and `npm test`. Review `git diff vendor/`, commit, then release as above.
 
 ## Where things come from
 

@@ -12,8 +12,10 @@ import { bearUrl, sleepArtUrl } from '@/data/assets';
 
     <section class="card empty">
       <img class="sticker" :src="sleepArtUrl('stufful', 'atop-belly-sleep')" alt="Stufful asleep on Snorlax's belly" />
-      <h3>Your den is empty</h3>
-      <p class="muted">Catches you keep from Appraise will rest here, starting in step 2.</p>
+      <div>
+        <h3>Your den is empty</h3>
+        <p class="muted">Catches you keep from Appraise will rest here, starting in step 2. They're saved in this PC's data file, and Settings can export them to your other PCs.</p>
+      </div>
     </section>
   </div>
 </template>
@@ -22,24 +24,25 @@ import { bearUrl, sleepArtUrl } from '@/data/assets';
 .stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 20px;
 }
 .empty {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  padding: 24px 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 32px;
 }
 .empty img {
-  width: min(260px, 70vw);
+  width: 260px;
   height: auto;
-  margin-bottom: 12px;
+  flex: none;
 }
 .empty h3 {
-  font-size: 18px;
+  font-size: 20px;
 }
 .empty p {
-  margin: 6px 0 0;
-  font-size: 14px;
+  margin: 8px 0 0;
+  font-size: 15px;
+  max-width: 460px;
 }
 </style>

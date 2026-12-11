@@ -14,11 +14,9 @@ html {
 
 body {
   margin: 0;
-  min-height: 100dvh;
-  background:
-    radial-gradient(120% 60% at 50% -10%, var(--bg-glow), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
+  height: 100vh;
+  overflow: hidden; /* the content area scrolls, not the window */
+  background: var(--bg);
   color: var(--text);
   font-family: 'Nunito Variable', 'Segoe UI', system-ui, sans-serif;
   font-size: 16px;
@@ -56,6 +54,35 @@ img {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 20px;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-weight: 700;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+  border: 3px solid var(--bg);
 }
 
 .muted {

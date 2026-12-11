@@ -1,8 +1,16 @@
-# Ursaking's Sleep Guide — Build Plan
+# Ursaring's Sleep Guide — Build Plan
 
 *Drafted 2026-12-11, updated the same day with your answers. A personal, ad-free Pokémon Sleep companion: appraise new catches, keep the best of each evolution line, and plan the weekly team. For personal use only; never sold.*
 
-**Decided:** runs on Android (Chrome); app text in English, matching the game's English names; Claude builds and you test on the phone; hosted on GitHub Pages, like Tineful; grading and layout are our own, not a copy of RaenonX.
+**Decided:**
+- **Platform:** a Windows desktop app that runs locally.
+- **Distribution:** installed on your other PCs from the GitHub repository's Releases page, and it updates itself from there.
+- **Data:** your data is a file on each PC, with export/import to move it between machines.
+- **Language:** app text in English, matching the game's English names.
+- **Roles:** Claude builds and you test.
+- **Content:** grading and layout are our own, not a copy of RaenonX.
+
+*(Revised 2026-12-11: the first draft targeted an Android web app.)*
 
 ---
 
@@ -23,13 +31,14 @@
 
 | Choice | Pick | Why |
 |---|---|---|
-| App type | Installable web app (PWA) | On Android, Chrome installs it as a real app: it gets an icon in the app drawer, opens without the browser bar and works offline. There's no app store. If you ever want an actual APK file, the same app can be wrapped later (Trusted Web Activity or Capacitor). |
+| App type | Windows desktop app built with **Electron** | Electron puts our Vue app in a native window with a Start-menu entry and taskbar icon. It runs fully offline, since everything ships inside the app. It needs no new tools on your PC beyond Node.js, and the whole project stays in TypeScript. The cost is a larger installer, about 120 MB, though updates download only the changed parts. **Tauri** would make it about 10 MB, but needs Rust and Visual Studio's C++ tools (several GB) on this PC, plus a signing key to manage. That doesn't seem worth it for a personal tool. |
 | Language and framework | TypeScript, Vue 3, Vite | Neroli's Lab, the main reference, is TypeScript and Vue, so its math ports almost line for line. |
-| Offline and install | `vite-plugin-pwa` | Service worker and manifest. |
-| Storage | IndexedDB on the phone (via Dexie) | Your Den never leaves the device. JSON export and import cover backups and moving to a new phone. |
+| Installer | `electron-builder`, one-click NSIS installer | Installs per user, with no admin rights needed, and adds a Start-menu shortcut. The app isn't code-signed (a certificate costs money), so on each PC's first install Windows SmartScreen asks you to confirm: **More info → Run anyway**. |
+| Updates | `electron-updater` reading GitHub Releases | At startup the app checks the repo's latest release, downloads it in the background and offers **Restart to update**. |
+| Storage | One JSON data file per PC, in `%APPDATA%\Ursaring's Sleep Guide\` | It holds settings now and the Den from step 2. Saves are atomic (write, then swap), so a crash can't corrupt it. **Export…** writes a copy anywhere you like (USB stick, cloud folder); **Import…** loads one on another PC. Updates and uninstalls leave it alone. |
 | Tests | Vitest | The production math is checked against reference numbers. |
-| Hosting | GitHub Pages, deployed by a GitHub Actions workflow on every push | You already know it from Tineful, and it gives the HTTPS a PWA needs to install. On a free GitHub account the repo must be public, and the site always is. That's fine here, because your Den lives only on your phone: the public part is code, game data and sprites, like any community tool. Cloudflare Pages would only matter if you later want the site itself behind a login. |
-| Tooling | Node.js LTS (installed in Phase 0) | It isn't on this PC yet. It's needed to build the app. |
+| Online repository | GitHub, public, with Releases built by GitHub Actions | Pushing a version tag (for example `v0.2.0`) builds the Windows installer on GitHub's machines and publishes it as a release. Your other PCs install from that page, and installed copies update from it. On a free account the repo is public. That's fine: your data never leaves your PCs, and the public part is code, game data and sprites, like any community tool. |
+| Tooling | Node.js LTS | Installed in Phase 0. |
 
 **Project layout** (as built in step 0)
 
@@ -40,15 +49,16 @@ scripts/sync-nerolis-lab.mjs re-copies it at the pinned (or latest) commit
 scripts/build-vendor.mjs     builds it (runs automatically before dev, test and build)
 scripts/build-sprites.mjs    PokéAPI renders + Handpicked Artworks → public/ (webp)
 public/                      sprites, icons, bear hosts, Sleep scenes, app icons
+electron/                    desktop shell: main.ts (window, data file, export/import, updater), preload.ts
+src/platform/                the app's door to the desktop shell (falls back to the browser for development)
 src/data/                    game.ts (the app's only door to game data), assets.ts, grades.ts
 src/engine/                  (step 1) help interval, chances, carry limit, strength,
                              production per day, rating sampler, team scoring
-src/db/                      (step 2) Dexie schema, backup export/import
-src/stores/                  Pinia stores: settings (theme); den and weekly plan later
+src/stores/                  Pinia stores: app data (the saved file), settings (theme); den and weekly plan later
 src/views/                   Appraise, Den, Team, Dex, Settings
 src/styles/                  themes.css (six bear themes), base.css (sticker treatment, chips)
-sw/sw.ts                     service worker: precaches the whole app for offline use
 tests/                       data and image checks
+.github/workflows/release.yml  builds the installer and publishes a GitHub Release for each version tag
 ```
 
 Rather than converting Neroli's Lab's data to JSON, the app imports their code directly. That gives us their data *and* their tested formulas, and updates are a re-copy plus a diff review. Their `ISLANDS`, `EXPERT_ISLANDS`, `BASE_FAVORED_BERRY_MULTIPLIER` and `EXPERT_MODE_*` exports cover most of the "still to research" list in section 3.
@@ -82,7 +92,7 @@ Pokémon Sleep doesn't publish its formulas. The community has worked them out, 
 **Recent changes the plan has to handle**
 
 - **Expert mode** (announced in 2.9.0, June 2025). Snorlax has one main favorite berry and two sub-favorites. Helpers gathering the main favorite get bonuses, helpers matching none get penalties, and a random Snorlax bonus is added each week. It exists for Greengrass Isle (Expert) and, since 2026-08-10, Cyan Beach (Expert).
-- **Main skills are rebalanced every few updates** (3.3.0, 3.4.0, 3.7.0, 3.10.0), and new species keep arriving (Snom and Frosmoth on 2026-12-09). So data is never typed by hand: run `npm run sync-data`, review the diff, redeploy.
+- **Main skills are rebalanced every few updates** (3.3.0, 3.4.0, 3.7.0, 3.10.0), and new species keep arriving (Snom and Frosmoth on 2026-12-09). So data is never typed by hand: run `npm run sync:data`, review the diff, and release a new version.
 - **Befriending Badges** (2.7.0) guarantee gold subskills on encounters. They don't change the rating math.
 
 **Still to research during the build:** the favorite-berry multiplier, Expert mode's exact bonus and penalty values and its weekly bonus types, each island's current favorite berries, and the odds of each subskill appearing.
@@ -107,7 +117,7 @@ A percentile is also forgiving: if the formulas are slightly off, every simulate
 | 🌑 New Moon | below 40% | Candy fodder |
 | 🌓 Half Moon | 40–75% | Placeholder |
 | 🌔 Gibbous | 75–90% | Solid keeper |
-| 🌕 Full Ring | 90–98% | Ursaking-tier |
+| 🌕 Full Ring | 90–98% | Ursaring-tier |
 | 🔴 Bloodmoon | top 2% | As good as it gets |
 
 ---
@@ -125,13 +135,13 @@ A percentile is also forgiving: if the formulas are slightly off, every simulate
 
 The result card shows the grade, the percentile, the output per day, what lifts the catch and what holds it back (for example "held back by: −Speed nature"), and the verdict against your Den. Buttons: **Save to Den** and **Discard**.
 
-**The Den** (host: Ursaring and Ursaking). Your Pokémon grouped by evolution line, with a crown on the best of each line. A line can deserve two keepers, such as one berry build and one ingredient build. You can update levels as you train, add notes, and filter by specialty or berry type.
+**The Den** (host: Ursaring and Ursaluna). Your Pokémon grouped by evolution line, with a crown on the best of each line. A line can deserve two keepers, such as one berry build and one ingredient build. You can update levels as you train, add notes, and filter by specialty or berry type.
 
 **Weekly Team** (host: Urshifu, with a Snorlax header). Pick the island (Expert included), then this week's favorite berries (filled in automatically for islands where they're fixed), then the dish type. You get a ranked list and a suggested 5, each with a reason, for example "main-favorite berry, top curry ingredient builder". You can lock members, swap one and see what changes.
 
 **Dex** (host: Beartic). Species pages, natures, subskills and islands.
 
-**Backup** (host: Bewear, whose hug never lets go). Export and import JSON. Clearing Chrome's site data or changing phones would otherwise erase the Den.
+**Backup** (host: Bewear, whose hug never lets go), in Settings. **Export…** and **Import…** move the data file between PCs or into a backup folder.
 
 ---
 
@@ -141,7 +151,7 @@ Bears hibernate, so the app is the den where your sleepy crew rests.
 
 - **Base:** deep night blue, warm brown and cream, with a rounded, friendly typeface (for example Nunito, bundled for offline use).
 - **Six switchable themes, one per line:**
-  - Ursaking: amber and moonlight.
+  - Ursaluna: amber and moonlight.
   - Beartic: frost.
   - Bewear: pink and black.
   - Pangoro: ink and bamboo green.
@@ -149,7 +159,7 @@ Bears hibernate, so the app is the den where your sleepy crew rests.
   - Snorlax: teal and cream.
 - **Baby forms** in empty and loading states, for example a sleeping Teddiursa for "Your den is empty" and a snoring Munchlax while loading.
 
-**Art direction (proposed, awaiting your OK).** Compare the styles in `design/sprite-styles.html`.
+**Art direction (approved).**
 
 1. **Every species in data screens uses PokéAPI's HOME renders.** These are 512 px renders of the 3D models, the closest match to Pokémon Sleep's own soft 3D art. All 253 entries are covered, and so are Snom and Frosmoth. Mimikyu is listed as `mimikyu-disguised`, Pumpkaboo's "medium" is `average` and "jumbo" is `super`. The 6 event costumes (Pikachu Halloween/Holiday/Captain, Eevee Halloween/Holiday, Spheal Holiday) aren't in PokéAPI, so they show the base sprite with a small costume badge unless you supply them. A list never mixes two styles.
 2. **The bear hosts use HOME renders too, with one shared "sticker" treatment:** a cream outline and a soft shadow on the theme card. PokéAPI has every bear: all six lines, Bloodmoon Ursaluna and both Urshifu styles. So the cast is complete from day one, and it looks like one set.
@@ -168,27 +178,40 @@ Bears hibernate, so the app is the den where your sleepy crew rests.
 
 | Phase | Builds | Done when |
 |---|---|---|
-| **0. Foundations** | Node.js install, git repo, Vite + Vue + TypeScript + PWA scaffold, data sync script and schema, sprite fetch script, theme tokens, navigation shell, GitHub Pages deploy | The app installs on your phone, works in airplane mode and lists every species |
+| **0. Foundations** | Node.js install, git repo, Vite + Vue + TypeScript, data sync and sprite scripts, theme tokens, desktop shell (window, data file, export/import, auto-update), desktop layout, installer, release workflow | The app installs from a GitHub Release, runs offline, lists every species, and updates itself when a newer release is out |
 | **1. Engine** | Production model and rating sampler, with tests | Output per day matches Neroli's Lab within about 2% for about 10 reference Pokémon |
 | **2. Appraise + Den (MVP)** | The core catch flow | A real catch is appraised in under 30 seconds, saved and compared. At this point the ad-filled guide can go. |
 | **3. Weekly Team** | Island, berries and dish type in; suggested team out | On a real week, the planner suggests a team you agree with |
 | **4. Bear polish** | Themes, mascots, your Pokémon Sleep art and icons, animations | It looks like the den |
-| **5. Extras (optional)** | Recipe planner, screenshot import (a photo of the summary screen fills in the form), Android APK, more Expert mode detail | As wanted |
+| **5. Extras (optional)** | Recipe planner, screenshot import (a screenshot of the in-game summary screen fills in the form), more Expert mode detail | As wanted |
 
-**Maintenance after each game update:** `npm run sync-data`, check the diff, run the tests and redeploy.
+**Maintenance after each game update:** `npm run sync:data -- --latest`, check the diff, run the tests, then release a new version (`npm version minor`, then push the tag).
 
 ---
 
 ## 8. Status
 
-**Step 0 (2026-12-11):** built and verified locally.
-- All 253 species and forms, with sprites; 18 berry and 20 ingredient icons; the six themes; the Dex with search, specialty filter and details.
-- Placeholder Appraise, Den and Team screens with their hosts; the island picker shows each island's fixed favorite berries.
-- Works offline after the first load (checked with the server stopped).
+**Step 0 (2026-12-11):** built and verified locally as a Windows desktop app.
+- **Content:**
+  - All 253 species and forms, with sprites; 18 berry and 20 ingredient icons.
+  - The six themes, including a matching window title bar.
+  - The Dex as a list with a detail panel: stats, ingredients by level, evolution line, arrow-key browsing.
+  - Placeholder Appraise, Den and Team screens with their hosts. The island picker shows each island's fixed favorite berries.
+- **Data:** a data file in `%APPDATA%`, saved automatically and atomically, with Export/Import. The settings survived a restart.
+- **Shell:** the window remembers its size and position. Links open in your browser, and a strict content policy means no remote code.
+- **Releases:** the installer builds locally: `ursarings-sleep-guide-setup-0.1.0.exe`, about 120 MB. Updates download only the changed parts. A release workflow publishes it on each `v*` tag.
+- **Not yet verified:**
+  - Running the installer.
+  - Export/Import through the real file dialogs.
+  - An update from one release to the next. That needs the GitHub repository and two releases.
 
 Art direction approved. Your handpicked art is in use:
 - The purple Halloween costumes are kept as alternates in `sprites/pokemon/alt/`.
 - The very big Mago Berry is unused.
 - Amber Canyon has no Snorlax scene yet; it falls back to the Snorlax sticker.
 
-**Open:** create the GitHub repo and turn on Pages ("GitHub Actions" as the source); the first push then deploys.
+**Open:**
+1. Create the public GitHub repository `ursarings-sleep-guide`, empty: the address is already set in `package.json`.
+2. Push.
+3. Push the tag `v0.1.0` to publish the first release.
+4. Rename the local folder to `Ursaring's Sleep Guide` while no session has it open.

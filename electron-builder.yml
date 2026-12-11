@@ -1,0 +1,33 @@
+# Windows installer for Ursaring's Sleep Guide (electron-builder).
+#   npm run pack    unpacked app in release/win-unpacked (quick local test)
+#   npm run dist    local installer in release/ (no upload)
+#   GitHub Actions (.github/workflows/release.yml) builds and publishes a Release for each v* tag.
+appId: app.ursarings-sleep-guide
+productName: Ursaring's Sleep Guide
+copyright: A personal, non-commercial fan tool
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: public/icons/app-512.png
+nsis:
+  # One click, per user, no admin rights; updates install the same way.
+  oneClick: true
+  perMachine: false
+  artifactName: ursarings-sleep-guide-setup-${version}.${ext}
+  shortcutName: Ursaring's Sleep Guide
+  uninstallDisplayName: Ursaring's Sleep Guide
+  # The data file in %APPDATA% survives uninstalls and updates.
+  deleteAppDataOnUninstall: false
+publish:
+  # The repository is read from the git remote; installed copies update from its Releases.
+  - provider: github
+    releaseType: release
