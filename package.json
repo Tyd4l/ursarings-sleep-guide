@@ -2,7 +2,7 @@
   "name": "ursarings-sleep-guide",
   "productName": "Ursaring's Sleep Guide",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "A personal, ad-free Pokémon Sleep companion: appraise catches, keep the best of each line, plan the weekly team.",
   "repository": {
     "type": "git",
