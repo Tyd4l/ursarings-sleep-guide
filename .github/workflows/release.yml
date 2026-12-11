@@ -22,7 +22,19 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - name: Build installer and publish the release
-        run: npx electron-builder --win --publish always
+      # electron-builder only builds: its own uploader can race and split one version into two
+      # releases (it did for v0.1.0). The GitHub CLI then creates the release once, with every file.
+      - name: Build the installer
+        run: npx electron-builder --win --publish never
+      - name: Publish the release
+        shell: bash
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            release/ursarings-sleep-guide-setup-*.exe \
+            release/ursarings-sleep-guide-setup-*.exe.blockmap \
+            release/latest.yml \
+            --title "Ursaring's Sleep Guide ${GITHUB_REF_NAME#v}" \
+            --generate-notes \
+            --verify-tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
