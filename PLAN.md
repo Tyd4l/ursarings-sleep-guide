@@ -110,7 +110,7 @@ Pokémon Sleep doesn't publish its formulas. The community has worked them out, 
 
 Rather than hand-picked weights, the appraiser ranks a catch against every way that species could have turned out:
 
-1. Simulate 3,000 random catches of the same species at a target level: Lv 60 by default, or the catch's own level if higher. Each gets a random nature, five random subskills and random ingredient picks. Energy skills, Metronome and Disguise get 1,500 catches, because their simulation is slower. The random numbers are seeded, so a grade never changes between runs.
+1. Simulate 3,000 random catches of the same species at a target level: Lv 60 by default, or the catch's own level if higher. Each gets a random nature, five subskills rolled the way the game does, and random ingredient picks. Energy skills, Metronome and Disguise get 1,500 catches, because their simulation is slower. The random numbers are seeded, so a grade never changes between runs.
 2. Project your catch to the same level:
    - Skill Level Up subskills raise the skill level as their slots unlock.
    - Ingredient slots not yet unlocked are averaged over everything they could roll.
@@ -124,10 +124,13 @@ Rather than hand-picked weights, the appraiser ranks a catch against every way t
 4. Turn your catch's score into a percentile, such as "beats 87% of possible Ursaring", and a moon-phase grade.
 5. *(Step 2)* Compare it with the current best of the same line in your Den, and suggest **Keep**, **Replace** or **Release/Candy**.
 
-**Assumptions to revisit:**
-- **Subskill odds:** white subskills are taken as 4× and silver as 2× as likely as gold (`SUBSKILL_ROLL_WEIGHTS`).
+**Settled:**
+- **Subskill odds:** measured by the [RaenonX Pokémon Sleep Wiki](https://pks.raenonx.cc/en/docs/view/mechanics/subskill-probability), from 44,765 rolls (data by @powderrrrrrrrrrrrrrrrrrrrrrrrrrr and @noko17, credited in the app). `SUBSKILL_RARITY_ODDS` holds them.
+  - Each slot rolls its rarity first: 14% gold, 33% blue (Neroli's Lab's "silver"), 53% white.
+  - Then it rolls a subskill of that rarity that the Pokémon doesn't have yet.
+  - A fifth white after four whites becomes gold.
 - **Team effects:** Helping Bonus and Energy Recovery Bonus count only for the Pokémon itself; their value to the team comes in step 3.
-- **Day:** asleep 21:30–06:00, no team bonuses.
+- **Day:** your schedule, asleep 03:00–10:00 by default, adjustable under **Settings → Your sleep**. No team bonuses.
 
 A percentile is also forgiving: if the formulas are slightly off, every simulated catch is off by the same amount, so the ranking barely moves.
 
@@ -242,6 +245,11 @@ The broken v0.1.0 releases have been deleted.
 - **Grading:** `src/engine/rating.ts` takes about 1 s per appraisal, or about 1.5 s for the Monte Carlo skills.
 - **Dex:** each species now shows "A day at Lv 10 / 30 / 60" for a plain catch, straight from the engine.
 - **Fixed along the way:** Minun and Toxtricity (Low Key) crashed the older simulator. Their skill's partner-only energy effect is now left out when simulating them alone.
+
+**Release 0.2.0:**
+- The engine.
+- The measured subskill odds.
+- Your sleep schedule (03:00–10:00) as the default, editable in Settings. It's stored in the data file, so it travels with Export/Import.
 
 **Open:** rename the local folder to `Ursaring's Sleep Guide` while no session has it open.
 

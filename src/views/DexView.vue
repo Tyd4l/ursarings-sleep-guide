@@ -3,6 +3,9 @@ import { computed, nextTick, ref } from 'vue';
 import { berryIconUrl, ingredientIconUrl, spriteUrl } from '@/data/assets';
 import { SPECIALTIES, SPECIES, berryLabel, formatInterval, specialtyLabel, type Pokemon, type PokemonSpecialty } from '@/data/game';
 import { project, type Production } from '@/engine';
+import { useSettings } from '@/stores/settings';
+
+const settings = useSettings();
 
 const query = ref('');
 const specialty = ref<PokemonSpecialty | null>(null);
@@ -52,7 +55,7 @@ const day = computed<Production | { error: string } | null>(() => {
       { species: p.name, level: 1, nature: 'Bashful', subskills: [], ingredients: [null, null, null], skillLevel: 1 },
       dayLevel.value,
       // Only energy skills, Metronome and Disguise use these; 30 keeps clicks snappy.
-      { monteCarloIterations: 30 },
+      { context: settings.context, monteCarloIterations: 30 },
     );
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };
@@ -179,8 +182,8 @@ async function onKey(e: KeyboardEvent) {
           </span>
         </div>
         <p class="muted small note">
-          A plain catch: neutral nature, no subskills, skill Lv 1, ingredients averaged over what it can roll. Asleep 21:30–06:00, no team
-          bonuses.
+          A plain catch: neutral nature, no subskills, skill Lv 1, ingredients averaged over what it can roll. Asleep
+          {{ settings.sleep.bedtime }}–{{ settings.sleep.wakeup }} (change it in Settings), no team bonuses.
         </p>
       </template>
 

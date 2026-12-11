@@ -6,10 +6,16 @@ import { getSpecies, ingredientOptions, project, simulate, skillLevelAt, unlocke
 import { DEFAULT_CONTEXT, metricValue, type Metric, type PokemonBuild, type Production, type ProductionContext } from './types';
 
 /**
- * ASSUMPTION: how often subskills roll. The game doesn't publish odds; each subskill only has a
- * rarity. White subskills are taken as 4× and silver as 2× as likely as gold. Tune here.
+ * How the game rolls subskills, per RaenonX Pokémon Sleep Wiki, "Subskill - Probability
+ * Distribution" (https://pks.raenonx.cc/en/docs/view/mechanics/subskill-probability): 44,765
+ * initial Pikachu rolls as of 2024-08-24, data collection and parsing by
+ * @powderrrrrrrrrrrrrrrrrrrrrrrrrrr and @noko17.
+ * - Each slot rolls its rarity first (these odds), then a subskill of that rarity, uniformly
+ *   among those the Pokémon doesn't already have. The odds don't change as a pool shrinks.
+ * - A fifth white after four whites becomes gold (there are only four white subskills).
+ * Neroli's Lab calls the game's blue subskills "silver".
  */
-export const SUBSKILL_ROLL_WEIGHTS: Record<Subskill['rarity'], number> = { white: 4, silver: 2, gold: 1 };
+export const SUBSKILL_RARITY_ODDS: Record<Subskill['rarity'], number> = { gold: 0.14, silver: 0.33, white: 0.53 };
 
 /** Subskills that never change production (they only affect EXP and dream shards). */
 const NO_PRODUCTION_EFFECT = new Set([
@@ -68,20 +74,19 @@ export function seededRandom(seed: number) {
   };
 }
 
-/** Five different subskills, drawn by rarity weight. */
-function rollSubskills(random: () => number): string[] {
-  const pool = [...subskills.SUBSKILLS];
+/** Five different subskills, rolled the way the game does (see SUBSKILL_RARITY_ODDS). */
+export function rollSubskills(random: () => number): string[] {
+  const pools: Record<Subskill['rarity'], Subskill[]> = { gold: [], silver: [], white: [] };
+  for (const s of subskills.SUBSKILLS) pools[s.rarity].push(s);
   const picked: string[] = [];
-  while (picked.length < 5 && pool.length) {
-    const total = pool.reduce((s, x) => s + SUBSKILL_ROLL_WEIGHTS[x.rarity], 0);
-    let r = random() * total;
-    let i = 0;
-    for (; i < pool.length - 1; i++) {
-      r -= SUBSKILL_ROLL_WEIGHTS[pool[i]!.rarity];
-      if (r < 0) break;
-    }
-    picked.push(pool[i]!.name);
-    pool.splice(i, 1);
+  for (let slot = 0; slot < 5; slot++) {
+    const r = random();
+    let rarity: Subskill['rarity'] =
+      r < SUBSKILL_RARITY_ODDS.gold ? 'gold' : r < SUBSKILL_RARITY_ODDS.gold + SUBSKILL_RARITY_ODDS.silver ? 'silver' : 'white';
+    if (pools[rarity].length === 0) rarity = 'gold'; // only white can run out: a fifth white becomes gold
+    const pool = pools[rarity];
+    const [chosen] = pool.splice(Math.floor(random() * pool.length), 1);
+    picked.push(chosen!.name);
   }
   return picked;
 }

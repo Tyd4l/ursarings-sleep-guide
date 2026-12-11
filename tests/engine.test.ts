@@ -1,7 +1,18 @@
 import { setupAndRunProductionSimulation } from 'nerolis-lab-sim';
 import { CarrySizeUtils, COMPLETE_POKEDEX, MEALS_IN_DAY, nature, subskill } from 'sleepapi-common';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getSpecies, project, rate, seededRandom, simulate, skillLevelAt, type PokemonBuild } from '../src/engine';
+import {
+  DEFAULT_CONTEXT,
+  getSpecies,
+  project,
+  rate,
+  rollSubskills,
+  seededRandom,
+  simulate,
+  skillLevelAt,
+  SUBSKILL_RARITY_ODDS,
+  type PokemonBuild,
+} from '../src/engine';
 
 // Energy skills, Metronome and Disguise use Monte Carlo inside the simulator: seed it so results repeat.
 beforeEach(() => {
@@ -43,8 +54,9 @@ describe('production', () => {
         camp: false,
         erb: 0,
         incense: false,
-        mainBedtime: { hour: 21, minute: 30, second: 0 },
-        mainWakeup: { hour: 6, minute: 0, second: 0 },
+        // The engine's default schedule: asleep 03:00–10:00.
+        mainBedtime: { hour: 3, minute: 0, second: 0 },
+        mainWakeup: { hour: 10, minute: 0, second: 0 },
       },
       monteCarloIterations: 500,
     });
@@ -56,6 +68,17 @@ describe('production', () => {
     expect(ours.berry.perDay).toBeCloseTo(direct.detailedProduce.produce.berries.reduce((s, b) => s + b.amount, 0), 9);
     const directIngredients = direct.detailedProduce.produce.ingredients.reduce((s, i) => s + i.amount, 0) * MEALS_IN_DAY;
     expect(ours.ingredientsPerDay).toBeCloseTo(directIngredients, 9);
+  });
+
+  it('follows the sleep schedule', () => {
+    expect(DEFAULT_CONTEXT.bedtime).toBe('03:00');
+    expect(DEFAULT_CONTEXT.wakeup).toBe('10:00');
+    const late = simulate(bewear); // asleep 03:00–10:00 (7 h)
+    const early = simulate(bewear, { context: { ...DEFAULT_CONTEXT, bedtime: '22:00', wakeup: '07:00' } }); // 9 h
+    expect(late.dayHelps + late.nightHelps).toBe(late.helpsPerDay);
+    // More sleep restores more energy, so the longer sleeper helps more often over the day.
+    expect(early.averageEnergy).toBeGreaterThan(late.averageEnergy);
+    expect(early.nightHelps).toBeGreaterThan(late.nightHelps);
   });
 
   it('computes the help interval with the published formula', () => {
@@ -125,6 +148,33 @@ describe('production', () => {
       expect(day.berry.perDay + day.ingredientsPerDay, p.name).toBeGreaterThan(0);
       expect(Number.isFinite(day.skill.triggersPerDay), p.name).toBe(true);
     }
+  });
+});
+
+describe('subskill rolls', () => {
+  const rarityOf = new Map(subskill.SUBSKILLS.map((s) => [s.name, s.rarity]));
+
+  it('roll each slot with the measured rarity odds, never twice the same subskill', () => {
+    const random = seededRandom(7);
+    const counts = { gold: 0, silver: 0, white: 0 };
+    const n = 20000;
+    for (let i = 0; i < n; i++) {
+      const rolled = rollSubskills(random);
+      expect(new Set(rolled).size).toBe(5);
+      counts[rarityOf.get(rolled[0]!)!]++;
+    }
+    // First slot: the pools are full, so the odds show directly (±1.5 points).
+    expect(Math.abs(counts.gold / n - SUBSKILL_RARITY_ODDS.gold)).toBeLessThan(0.015);
+    expect(Math.abs(counts.silver / n - SUBSKILL_RARITY_ODDS.silver)).toBeLessThan(0.015);
+    expect(Math.abs(counts.white / n - SUBSKILL_RARITY_ODDS.white)).toBeLessThan(0.015);
+  });
+
+  it('turn a fifth white into gold', () => {
+    // Every rarity roll lands on white (0.99); the subskill picks are 0.
+    const alwaysWhite = () => 0.99;
+    const rolled = rollSubskills(alwaysWhite);
+    expect(rolled.slice(0, 4).map((s) => rarityOf.get(s))).toEqual(['white', 'white', 'white', 'white']);
+    expect(rarityOf.get(rolled[4]!)).toBe('gold');
   });
 });
 

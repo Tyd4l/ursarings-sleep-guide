@@ -1,13 +1,37 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { bearUrl, sleepArtUrl } from '@/data/assets';
 import { DATA_SOURCE, SPECIES } from '@/data/game';
+import { DEFAULT_CONTEXT } from '@/engine/types';
 import { platform, type AppInfo } from '@/platform';
 import { useAppData } from '@/stores/appData';
-import { THEMES, useSettings } from '@/stores/settings';
+import { MAX_SLEEP_MINUTES, MIN_SLEEP_MINUTES, THEMES, isClockTime, sleepMinutes, useSettings } from '@/stores/settings';
 import { useUpdates } from '@/stores/updates';
 
 const settings = useSettings();
+
+// Sleep schedule: edited in local fields, applied as soon as it's a valid schedule.
+const bedtime = ref(settings.sleep.bedtime);
+const wakeup = ref(settings.sleep.wakeup);
+const sleepProblem = computed(() => {
+  if (!isClockTime(bedtime.value) || !isClockTime(wakeup.value)) return 'Enter both times.';
+  const m = sleepMinutes(bedtime.value, wakeup.value);
+  if (m < MIN_SLEEP_MINUTES) return 'Sleep at least an hour.';
+  if (m > MAX_SLEEP_MINUTES) return 'Leave at least an hour awake.';
+  return null;
+});
+const sleepLength = computed(() => {
+  if (!isClockTime(bedtime.value) || !isClockTime(wakeup.value)) return '';
+  const m = sleepMinutes(bedtime.value, wakeup.value);
+  return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+});
+watch([bedtime, wakeup], () => {
+  if (!sleepProblem.value) settings.sleep = { bedtime: bedtime.value, wakeup: wakeup.value };
+});
+function resetSleep() {
+  bedtime.value = DEFAULT_CONTEXT.bedtime;
+  wakeup.value = DEFAULT_CONTEXT.wakeup;
+}
 const appData = useAppData();
 const updates = useUpdates();
 const info = ref<AppInfo | null>(null);
@@ -89,6 +113,35 @@ const updateText = computed(() => {
       </div>
     </section>
 
+    <section class="card sleep">
+      <h2>Your sleep</h2>
+      <p class="muted">
+        Every calculation uses it: which helps happen by day or at night, when meals are, and how much energy sleep restores.
+      </p>
+      <div class="times">
+        <label>
+          <span>Bedtime</span>
+          <input v-model="bedtime" type="time" required />
+        </label>
+        <label>
+          <span>Wake-up</span>
+          <input v-model="wakeup" type="time" required />
+        </label>
+        <div class="length">
+          <span>Asleep</span>
+          <strong>{{ sleepLength || '–' }}</strong>
+        </div>
+      </div>
+      <p v-if="sleepProblem" class="message error">{{ sleepProblem }} Calculations keep using {{ settings.sleep.bedtime }}–{{ settings.sleep.wakeup }}.</p>
+      <button
+        v-else-if="bedtime !== DEFAULT_CONTEXT.bedtime || wakeup !== DEFAULT_CONTEXT.wakeup"
+        class="btn"
+        @click="resetSleep"
+      >
+        Back to {{ DEFAULT_CONTEXT.bedtime }}–{{ DEFAULT_CONTEXT.wakeup }}
+      </button>
+    </section>
+
     <section class="card data">
       <img class="host sticker" :src="sleepArtUrl('bewear', 'log-hugging-sleep')" alt="Bewear hugging a log" />
       <h2>Your data</h2>
@@ -126,6 +179,11 @@ const updateText = computed(() => {
         <a :href="DATA_SOURCE.repository" target="_blank" rel="noopener">Neroli's Lab</a>
         (Apache-2.0), snapshot {{ DATA_SOURCE.commit }} of {{ DATA_SOURCE.committedAt }}. Sprites from
         <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>; berry, ingredient and scene art from Pokémon Sleep.
+      </p>
+      <p>
+        Subskill roll odds from the
+        <a href="https://pks.raenonx.cc/en/docs/view/mechanics/subskill-probability" target="_blank" rel="noopener">RaenonX Pokémon Sleep Wiki</a>
+        (44,765 rolls; data by @powderrrrrrrrrrrrrrrrrrrrrrrrrrr and @noko17).
       </p>
       <p class="muted small">
         A personal, non-commercial fan tool. Pokémon and Pokémon Sleep are trademarks of Nintendo, Creatures Inc., GAME FREAK inc. and
@@ -205,6 +263,38 @@ h2 {
 }
 .about {
   grid-column: 1 / -1;
+}
+.times {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 6px 0 10px;
+}
+.times label,
+.length {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.times input {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color-scheme: dark;
+}
+.times input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.length strong {
+  font-size: 18px;
+  color: var(--text);
+  padding: 6px 0;
 }
 p {
   margin: 0 0 10px;

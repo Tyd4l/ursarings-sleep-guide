@@ -32,9 +32,10 @@ export interface ProductionContext {
   incense: boolean;
 }
 
+/** Defaults match the user's own schedule; Settings can change the sleep times. */
 export const DEFAULT_CONTEXT: ProductionContext = {
-  bedtime: '21:30',
-  wakeup: '06:00',
+  bedtime: '03:00',
+  wakeup: '10:00',
   camp: false,
   helpingBonus: 0,
   erb: 0,
