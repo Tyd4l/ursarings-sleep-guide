@@ -297,4 +297,25 @@ You tested the update from 0.1.1 to 0.2.0: it worked, so the desktop setup is fu
 
 **Open:** rename the local folder to `Ursaring's Sleep Guide` while no session has it open.
 
-**Next:** step 3, the weekly team planner.
+**Release 0.4.0:** Eureka Seeds, later ingredients, tidier slots. You updated without trouble.
+
+**After 0.4.0:** Appraise's ingredient chips use the game's short names ("Soybean ×7"), so a row of three fits on one line.
+
+**Step 3 (2026-12-11): the Weekly Team.**
+- **Engine:** Neroli's Lab's team simulator, vendored with the rest: 79 of their backend files now, plus `seedrandom` for their random numbers.
+  - It simulates up to five helpers together, day after day: energy, every skill's effect on teammates, Snorlax's favourite berries (×2, or ×2.4 with an Expert berry bonus), Expert mode (main favourite 10% faster and +1 skill level, non-favourites 15% slower) and cooking.
+  - `src/engine/team.ts` turns Den entries and the week into their inputs, the way their backend does. Members go in by id, so a team's result doesn't depend on order.
+  - A team of one agrees with the single-Pokémon simulator within a few percent.
+- **The week:** island (Expert ones included), favourite berries (fixed, or picked for Greengrass Isle, or main + two sub-favourites and the week's bonus on Expert islands), dish type, pot size and one recipe level for every recipe. All saved in the data file.
+- **The search** (`src/engine/planner.ts`):
+  1. Each Pokémon alone finds a core of four.
+  2. Each Pokémon added to that core shows what it adds to a real team, support and cooking included. The best 16 go on.
+  3. Members are swapped for those 16 while the team gets stronger. Teams are compared over 6 weeks.
+  4. The final team is reported over 50 weeks, with what each member adds (the team without it). The five closest alternatives to its weakest member are measured over 50 weeks too.
+  - About 2 s for 150 Pokémon. On a test Den of 8, it found the best of all 56 possible teams.
+- **The screen:** total strength a week split into berries, skills and the dish, the dishes cooked, and each member with its role, favourite-berry mark, support boost and what it adds. **Lock** keeps one in, **Leave out** drops one for the week, **Swap…** tries any Den Pokémon in its place, and **Close calls** tries the best alternatives.
+- **Tests:** 62.
+
+**Not modelled:** the island's research bonus (it scales every team alike), recipe levels one by one, and the ingredients already in your pot at the start of the week.
+
+**Next:** step 4, bear polish.

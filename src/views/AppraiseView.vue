@@ -170,11 +170,12 @@ async function discard() {
             v-for="(opt, i) in draft.options?.[slot] ?? []"
             :key="i"
             :class="['ing', { on: ingredients[slot] === i }]"
-            :title="opt.ingredient.longName"
+            :title="`${opt.ingredient.longName} ×${opt.amount}`"
             @click="ingredients[slot] = i"
           >
             <img :src="ingredientIconUrl(opt.ingredient.longName)" alt="" width="26" height="26" />
-            {{ opt.ingredient.longName }} ×{{ opt.amount }}
+            <!-- The short name ("Soybean", "Ginger") keeps a row of three on one line; the icon and tooltip say the rest. -->
+            {{ opt.ingredient.name }} ×{{ opt.amount }}
           </button>
         </div>
 
@@ -404,6 +405,9 @@ async function discard() {
   align-items: center;
   gap: 6px;
   margin-top: 6px;
+}
+.ing-row .ing {
+  white-space: nowrap;
 }
 .lv {
   width: 46px;

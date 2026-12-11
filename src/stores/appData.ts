@@ -11,7 +11,13 @@ export interface AppDocument {
   format: typeof DATA_FORMAT;
   version: number;
   savedAt: string | null;
-  settings: { theme?: string; sleep?: { bedtime?: string; wakeup?: string }; gradeLevel?: number };
+  settings: {
+    theme?: string;
+    sleep?: { bedtime?: string; wakeup?: string };
+    gradeLevel?: number;
+    /** The Weekly Team screen's choices (see stores/week.ts). */
+    week?: Record<string, unknown>;
+  };
   /** Saved Pokémon (from step 2). */
   den: unknown[];
 }

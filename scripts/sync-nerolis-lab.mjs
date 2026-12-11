@@ -1,7 +1,8 @@
 // Copies two parts of Neroli's Lab at a pinned commit:
 //   vendor/nerolis-lab-common/src  their shared `common` package (game data + calculation utilities)
 //   vendor/nerolis-lab-sim/src     the files of their backend that the single-Pokémon production
-//                                  simulator needs (found by following its imports), nothing else
+//                                  simulator and the team simulator need (found by following their
+//                                  imports), nothing else
 //
 //   npm run sync:data              re-sync at the commit pinned in SOURCE.json
 //   npm run sync:data -- --latest  move the pin to the newest commit on main, then sync
@@ -20,8 +21,15 @@ const simDir = join(root, 'vendor', 'nerolis-lab-sim');
 const sourceFile = join(vendorDir, 'SOURCE.json');
 const cacheDir = join(root, '.cache', 'nerolis-lab');
 const REPO = 'https://github.com/nerolis-lab/nerolis-lab.git';
-/** The simulator's entry point, relative to backend/src. */
-const SIM_ENTRY = 'services/simulation-service/simulation-service.ts';
+/** The simulators' entry points, relative to backend/src. */
+const SIM_ENTRIES = [
+  'services/simulation-service/simulation-service.ts', // one Pokémon (grading)
+  'services/simulation-service/team-simulator/team-simulator.ts', // a team of five (weekly planner)
+  'services/simulation-service/team-simulator/cooking-state/cooking-state.ts',
+  'utils/random-utils/pre-generated-random.ts',
+];
+/** npm packages the simulators may use besides sleepapi-common (bundled into the app). */
+const ALLOWED_PACKAGES = new Set(['sleepapi-common', 'seedrandom']);
 
 const git = (...args) => execFileSync('git', args, { cwd: cacheDir, encoding: 'utf8' }).trim();
 
@@ -51,18 +59,19 @@ cpSync(srcFrom, srcTo, {
 });
 for (const file of ['LICENSE', 'NOTICE']) cpSync(join(cacheDir, file), join(vendorDir, file));
 
-// The simulator: follow imports from its entry point through backend/src ('@src/…' and relative),
-// and copy exactly those files. Anything outside backend/src must be sleepapi-common.
+// The simulators: follow imports from their entry points through backend/src ('@src/…' and
+// relative), and copy exactly those files. Anything outside backend/src must be an allowed package.
 const backendSrc = join(cacheDir, 'backend', 'src');
 const needed = new Set();
 const external = new Set();
-const queue = [SIM_ENTRY];
+const queue = [...SIM_ENTRIES];
 while (queue.length) {
   const file = queue.pop();
   if (needed.has(file)) continue;
   const text = readFileSync(join(backendSrc, file), 'utf8');
   needed.add(file);
-  for (const [, spec] of text.matchAll(/from '([^']+)'/g)) {
+  // Import and export lines only (a comment can say "from 'x'" too).
+  for (const [, spec] of text.matchAll(/^(?!\s*(?:\/\/|\*)).*\bfrom '([^']+)'/gm)) {
     const target = spec.startsWith('@src/')
       ? spec.slice(5)
       : spec.startsWith('.')
@@ -72,7 +81,7 @@ while (queue.length) {
     else queue.push(target.replace(/\.js$/, '.ts'));
   }
 }
-if ([...external].some((x) => x !== 'sleepapi-common')) throw new Error(`Simulator needs unexpected packages: ${[...external]}`);
+if ([...external].some((x) => !ALLOWED_PACKAGES.has(x))) throw new Error(`Simulators need unexpected packages: ${[...external]}`);
 const simSrc = join(simDir, 'src');
 rmSync(simSrc, { recursive: true, force: true });
 for (const file of needed) {
@@ -85,7 +94,7 @@ const pin = { repository: 'https://github.com/nerolis-lab/nerolis-lab', commit, 
 writeFileSync(sourceFile, JSON.stringify({ ...pin, path: 'common/src' }, null, 2) + '\n');
 writeFileSync(
   join(simDir, 'SOURCE.json'),
-  JSON.stringify({ ...pin, path: 'backend/src', entry: SIM_ENTRY, files: needed.size }, null, 2) + '\n',
+  JSON.stringify({ ...pin, path: 'backend/src', entries: SIM_ENTRIES, files: needed.size }, null, 2) + '\n',
 );
 console.log(`Neroli's Lab synced at ${commit.slice(0, 10)} (${committedAt}): common + ${needed.size} simulator files.`);
 console.log('Next: npm run build:vendor && npm test, then review `git diff vendor/`.');
