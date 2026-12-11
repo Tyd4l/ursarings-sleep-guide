@@ -10,8 +10,9 @@ export interface PokemonBuild {
   subskills: string[];
   /**
    * Which option the Pokémon rolled at each ingredient slot (Lv 1 / 30 / 60), as an index into
-   * the species' option list. `null` means unknown (not unlocked yet): projections average over
-   * every option it could roll.
+   * the species' option list. `null` means unknown (entries saved before 0.4 left later slots
+   * blank): projections average over every option it could roll. EMPTY_SLOT (-1) is a Eureka Seed
+   * slot not filled yet (Mew, Darkrai…).
    */
   ingredients: [number | null, number | null, number | null];
   /** Main skill level as shown in the game (includes any unlocked Skill Level Up subskills). */

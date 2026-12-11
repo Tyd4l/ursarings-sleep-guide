@@ -1,20 +1,32 @@
 // A full appraisal (grade + what explains it), and the compact grade a Den entry keeps.
+import { seedAdvice, type SeedAdvice } from './eureka';
 import { explain, type Factor } from './explain';
-import { rate, type Rating, type RatingOptions } from './rating';
+import { getSpecies, isEureka } from './production';
+import { rateWith, ratingBasis, type Rating, type RatingOptions } from './rating';
 import type { Metric, PokemonBuild } from './types';
 
 /** Bump when the grading itself changes, so saved grades are recomputed. */
-export const RATING_VERSION = 2;
+export const RATING_VERSION = 3;
 
 export interface Appraisal {
   rating: Rating;
   factors: Factor[];
+  /** Eureka Seed species only: where the next seed is best spent. */
+  seeds?: SeedAdvice;
 }
 
-export function appraise(build: PokemonBuild, options: RatingOptions = {}): Appraisal {
+export interface AppraiseOptions extends RatingOptions {
+  /** Work out Eureka Seed advice (default true; the Den's background re-grading skips it). */
+  seedAdvice?: boolean;
+}
+
+export function appraise(build: PokemonBuild, options: AppraiseOptions = {}): Appraisal {
+  const basis = ratingBasis(build, options);
+  const wantSeeds = options.seedAdvice !== false && isEureka(getSpecies(build.species));
   return {
-    rating: rate(build, options),
+    rating: rateWith(basis, build),
     factors: explain(build, { targetLevel: options.targetLevel, context: options.context }),
+    seeds: wantSeeds ? seedAdvice(build, basis) : undefined,
   };
 }
 

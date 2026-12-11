@@ -39,9 +39,9 @@ const line = computed(() => {
 });
 
 const levels = [
-  { key: 'ingredient0', label: 'Lv 1' },
-  { key: 'ingredient30', label: 'Lv 30' },
-  { key: 'ingredient60', label: 'Lv 60' },
+  { key: 'ingredient0', label: 'Lv. 1' },
+  { key: 'ingredient30', label: 'Lv. 30' },
+  { key: 'ingredient60', label: 'Lv. 60' },
 ] as const;
 
 /** A plain catch's average day (neutral nature, no subskills), from the engine. */
@@ -155,7 +155,7 @@ async function onKey(e: KeyboardEvent) {
       <div class="day-head">
         <h3>A day at</h3>
         <div class="seg" role="group" aria-label="Level">
-          <button v-for="l in dayLevels" :key="l" :class="{ on: dayLevel === l }" @click="dayLevel = l">Lv {{ l }}</button>
+          <button v-for="l in dayLevels" :key="l" :class="{ on: dayLevel === l }" @click="dayLevel = l">Lv. {{ l }}</button>
         </div>
       </div>
       <p v-if="day && 'error' in day" class="muted small">Couldn't simulate this one: {{ day.error }}</p>
@@ -182,7 +182,7 @@ async function onKey(e: KeyboardEvent) {
           </span>
         </div>
         <p class="muted small note">
-          A plain catch: neutral nature, no subskills, skill Lv 1, ingredients averaged over what it can roll. Asleep
+          A plain catch: neutral nature, no subskills, skill Lv. 1, ingredients averaged over what it can roll. Asleep
           {{ settings.sleep.bedtime }}–{{ settings.sleep.wakeup }} (change it in Settings), no team bonuses.
         </p>
       </template>

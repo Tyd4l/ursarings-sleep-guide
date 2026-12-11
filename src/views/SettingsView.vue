@@ -145,7 +145,7 @@ const updateText = computed(() => {
     <section class="card grading">
       <h2>Grading</h2>
       <p class="muted">
-        Catches are compared at this level (a catch above it, at its own). Lv 60 unlocks all three ingredients and three subskills.
+        Catches are compared at this level (a catch above it, at its own). Lv. 60 unlocks all three ingredients and three subskills.
         Changing it re-grades the Den in the background.
       </p>
       <div class="seg" role="radiogroup" aria-label="Grading level">
@@ -157,7 +157,7 @@ const updateText = computed(() => {
           :class="{ on: settings.gradeLevel === l }"
           @click="settings.gradeLevel = l"
         >
-          Lv {{ l }}
+          Lv. {{ l }}
         </button>
       </div>
     </section>

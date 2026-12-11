@@ -42,6 +42,8 @@ button {
 
 img {
   display: block;
+  /* Sprites and icons are trimmed, so few are square: fit them in their box, never stretch. */
+  object-fit: contain;
 }
 
 /* The shared "sticker" treatment for every bear host and scene art. */

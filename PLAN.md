@@ -131,6 +131,12 @@ Rather than hand-picked weights, the appraiser ranks a catch against every way t
   - A fifth white after four whites becomes gold.
 - **Team effects:** Helping Bonus and Energy Recovery Bonus count only for the Pokémon itself; their value to the team comes in step 3.
 - **Day:** your schedule, asleep 03:00–10:00 by default, adjustable under **Settings → Your sleep**. No team bonuses.
+- **Eureka Seed species (Mew, Darkrai, and later mythicals):** they arrive with empty slots, and each Eureka Seed fills or re-rolls one, lower slots first, with a random pick from the species' pool (Serebii, Pokébip, WikiDex).
+  - They're recognised from Neroli's Lab's data (a "Locked" option in their later ingredient slots), so new ones need no code.
+  - An empty ingredient slot is left out of ingredient helps, as Neroli's Lab does.
+  - They're graded against 1,000 fully seeded ones: every subskill and ingredient equally likely (Pokébip says the draw is equiprobable).
+  - **Seed advice:** the expected grade after filling the next empty slot or re-rolling a filled one. A re-roll shows its pick before you confirm, so it counts the better of old and new.
+  - **Open:** no source lists the subskill pool, so it's assumed to be every subskill. `EUREKA_SUBSKILL_POOL` is the one list to change once the in-game pool is known.
 
 A percentile is also forgiving: if the formulas are slightly off, every simulated catch is off by the same amount, so the ranking barely moves.
 
@@ -278,6 +284,16 @@ You tested the update from 0.1.1 to 0.2.0: it worked, so the desktop setup is fu
   - Each entry keeps a grade snapshot. When the game data, your sleep schedule or the new **Settings → Grading** level (30 / 50 / 60 / 70) changes, the Den re-grades in the background.
 - **Tests:** 45, including the verdict rules, the explanations and validation of builds read from files.
 - **Test runs** can use `USG_DATA_DIR` to keep their data file away from your real one.
+
+**Release 0.3.0:** Appraise and the Den. You entered your whole roster.
+
+**After 0.3.0: your feedback.**
+- **Ingredients at Lv. 30 and 60** are entered on catch, like the subskills (the game shows them all from the start). They're required up to the grading level, so the grade no longer averages them. Entries saved earlier keep their averaged slots until edited.
+- **Eureka Seed species:** Appraise accepts empty slots, grades them against fully seeded ones, and shows where the next seed does the most. The Den shows how many slots are still empty. Grades are recomputed (rating version 3).
+- **Subskill slots** keep one height: names wrap to two lines at most, and the slots wrap to a second row in a narrow window.
+- **Sprites and icons** are no longer stretched to a square box.
+- **"Lv."** with a dot everywhere, as the game writes it.
+- **Tests:** 53.
 
 **Open:** rename the local folder to `Ursaring's Sleep Guide` while no session has it open.
 

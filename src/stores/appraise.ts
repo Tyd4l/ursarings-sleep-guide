@@ -3,8 +3,11 @@
 import { defineStore } from 'pinia';
 import { computed, ref, watch } from 'vue';
 import {
+  EMPTY_SLOT,
   getSpecies,
   ingredientOptions,
+  INGREDIENT_UNLOCK_LEVELS,
+  isEureka,
   SUBSKILL_UNLOCK_LEVELS,
   unlockedIngredientSlots,
   unlockedSubskillSlots,
@@ -34,14 +37,20 @@ export const useAppraise = defineStore('appraise', () => {
 
   const mon = computed(() => (species.value ? getSpecies(species.value) : null));
   const options = computed(() => (mon.value ? ingredientOptions(mon.value) : null));
+  /** Mew, Darkrai…: slots start empty and fill through Eureka Seeds. */
+  const eureka = computed(() => (mon.value ? isEureka(mon.value) : false));
   const gradeLevel = computed(() => Math.max(level.value || 1, settings.gradeLevel));
 
   function pickSpecies(name: string) {
     species.value = name;
-    const opts = ingredientOptions(getSpecies(name));
-    // Slots with a single option fill themselves; the others start unknown.
-    ingredients.value = [0, 1, 2].map((s) => (opts[s as 0 | 1 | 2].length === 1 ? 0 : null)) as [Slot, Slot, Slot];
-    skillLevel.value = Math.min(skillLevel.value, getSpecies(name).skill.maxLevel);
+    const p = getSpecies(name);
+    const opts = ingredientOptions(p);
+    // Slots with a single option fill themselves; the others start unknown (or, for Eureka Seed
+    // species, empty after the first).
+    ingredients.value = [0, 1, 2].map((s) =>
+      opts[s as 0 | 1 | 2].length === 1 ? 0 : s > 0 && isEureka(p) ? EMPTY_SLOT : null,
+    ) as [Slot, Slot, Slot];
+    skillLevel.value = Math.min(skillLevel.value, p.skill.maxLevel);
   }
 
   /** What's still missing before the catch can be graded, in screen order. */
@@ -50,18 +59,32 @@ export const useAppraise = defineStore('appraise', () => {
     if (!mon.value) return ['Pick the species.'];
     if (!Number.isInteger(level.value) || level.value < 1 || level.value > 100) out.push('Enter its level (1–100).');
     if (!nature.value) out.push('Pick its nature.');
-    // Every subskill that will be unlocked at the grading level matters.
-    const needed = unlockedSubskillSlots(gradeLevel.value);
-    for (let i = 0; i < needed; i++) {
-      if (!subskills.value[i]) {
-        out.push(`Pick its Lv ${SUBSKILL_UNLOCK_LEVELS[i]} subskill.`);
-        break;
+    if (eureka.value) {
+      // Seeds fill slots in order, and any slot may still be empty.
+      const firstEmpty = subskills.value.findIndex((s) => !s);
+      if (firstEmpty !== -1 && subskills.value.slice(firstEmpty).some(Boolean)) {
+        out.push(`Eureka Seeds fill subskills in order: fill the Lv. ${SUBSKILL_UNLOCK_LEVELS[firstEmpty]} slot first.`);
       }
-    }
-    for (let slot = 0; slot < unlockedIngredientSlots(level.value || 1); slot++) {
-      if (ingredients.value[slot] === null) {
-        out.push(`Pick its Lv ${[1, 30, 60][slot]} ingredient.`);
-        break;
+      if (ingredients.value[0] === null || ingredients.value[0] === EMPTY_SLOT) out.push('Pick its Lv. 1 ingredient.');
+      const emptyAt = ingredients.value.indexOf(EMPTY_SLOT);
+      if (emptyAt > 0 && ingredients.value.slice(emptyAt).some((i) => i !== EMPTY_SLOT)) {
+        out.push(`Eureka Seeds fill ingredients in order: fill the Lv. ${INGREDIENT_UNLOCK_LEVELS[emptyAt]} slot first.`);
+      }
+    } else {
+      // Every subskill and ingredient unlocked by the grading level matters: the game shows them
+      // all from the start, locked ones greyed out.
+      const needed = unlockedSubskillSlots(gradeLevel.value);
+      for (let i = 0; i < needed; i++) {
+        if (!subskills.value[i]) {
+          out.push(`Pick its Lv. ${SUBSKILL_UNLOCK_LEVELS[i]} subskill.`);
+          break;
+        }
+      }
+      for (let slot = 0; slot < unlockedIngredientSlots(gradeLevel.value); slot++) {
+        if (ingredients.value[slot] === null) {
+          out.push(`Pick its Lv. ${INGREDIENT_UNLOCK_LEVELS[slot]} ingredient.`);
+          break;
+        }
       }
     }
     if (!Number.isInteger(skillLevel.value) || skillLevel.value < 1 || skillLevel.value > mon.value.skill.maxLevel) {
@@ -150,7 +173,7 @@ export const useAppraise = defineStore('appraise', () => {
 
   return {
     species, level, nature, subskills, ingredients, skillLevel, nickname, notes, editingId,
-    mon, options, gradeLevel, missing, build, status, appraisal, appraisalKey, error,
+    mon, options, eureka, gradeLevel, missing, build, status, appraisal, appraisalKey, error,
     pickSpecies, reset, loadFrom,
   };
 });

@@ -32,7 +32,7 @@ export interface DenLine {
   entries: DenEntry[];
 }
 
-export const entryLabel = (e: DenEntry) => e.nickname?.trim() || `${getSpecies(e.build.species).displayName} Lv ${e.build.level}`;
+export const entryLabel = (e: DenEntry) => e.nickname?.trim() || `${getSpecies(e.build.species).displayName} Lv. ${e.build.level}`;
 
 export const useDen = defineStore('den', () => {
   const appData = useAppData();
@@ -47,6 +47,8 @@ export const useDen = defineStore('den', () => {
     () => `${RATING_VERSION}|${DATA_SOURCE.commit}|Lv${settings.gradeLevel}|${settings.sleep.bedtime}-${settings.sleep.wakeup}`,
   );
   const gradeOptions = computed(() => ({ targetLevel: settings.gradeLevel, context: settings.context }));
+  /** The Den keeps only the grade, so its background re-grading skips Eureka Seed advice. */
+  const backgroundOptions = computed(() => ({ ...gradeOptions.value, seedAdvice: false }));
 
   const find = (id: string) => appData.doc.den.find((e) => isDenEntry(e) && e.id === id) as DenEntry | undefined;
   const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -103,7 +105,7 @@ export const useDen = defineStore('den', () => {
       do {
         again = false;
         const key = gradeKey.value;
-        const options = gradeOptions.value;
+        const options = backgroundOptions.value;
         for (const e of [...entries.value]) {
           if (key !== gradeKey.value) break; // settings changed mid-pass: start over with the new ones
           if (e.grade?.key === key) continue;

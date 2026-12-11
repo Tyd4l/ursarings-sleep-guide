@@ -12,7 +12,7 @@ import { berryLabel, formatInterval } from '@/data/game';
 import { GRADES, gradeLabel } from '@/data/grades';
 import { lineRoot } from '@/data/lines';
 import { natureByName } from '@/data/traits';
-import { INGREDIENT_UNLOCK_LEVELS, snapshotOf, type Metric } from '@/engine';
+import { EMPTY_SLOT, INGREDIENT_UNLOCK_LEVELS, snapshotOf, type Metric, type SeedOption } from '@/engine';
 import { verdictFor, type Verdict } from '@/engine/verdict';
 import { useAppraise } from '@/stores/appraise';
 import { entryLabel, useDen } from '@/stores/den';
@@ -57,6 +57,7 @@ const METRIC_LABEL: Record<Metric, string> = { berry: 'Berry strength', ingredie
 const fmt = (x: number, digits = 1) => x.toLocaleString('en-US', { maximumFractionDigits: digits });
 const pct = (x: number) => `${x >= 99.95 ? '100' : x.toFixed(x >= 10 ? 0 : 1)}%`;
 const signed = (x: number) => `${x >= 0 ? '+' : '−'}${Math.abs(x * 100).toFixed(Math.abs(x) < 0.1 ? 1 : 0)}%`;
+const points = (x: number) => (x < 0.05 ? '±0' : `+${x.toFixed(x >= 10 ? 0 : 1)}`);
 
 const rating = computed(() => draft.appraisal?.rating ?? null);
 const lifts = computed(() => (draft.appraisal?.factors ?? []).filter((f) => f.effect > 0));
@@ -77,6 +78,17 @@ const verdict = computed<Verdict | null>(() => {
   return verdictFor(snapshotOf(rating.value, draft.appraisalKey ?? ''), others);
 });
 const ROLE_LABEL: Record<Metric, string> = { berry: 'berry', ingredient: 'ingredient', skill: 'skill' };
+
+// Eureka Seed advice (Mew, Darkrai…).
+const seeds = computed(() => draft.appraisal?.seeds ?? null);
+const bestSeed = computed(() => {
+  const top = seeds.value?.options[0];
+  return top && top.gain >= 0.05 ? top : null;
+});
+const seedLabel = (o: SeedOption) =>
+  o.action === 'fill'
+    ? `Fill the Lv. ${o.unlockLevel} ${o.target} slot`
+    : `Re-roll ${o.current ?? `the Lv. ${o.unlockLevel} ${o.target}`} (Lv. ${o.unlockLevel})`;
 
 async function save() {
   const b = draft.build;
@@ -125,31 +137,45 @@ async function discard() {
               <button aria-label="Skill level up" @click="step('skillLevel', 1, draft.mon.skill.maxLevel)">+</button>
             </span>
           </label>
-          <p class="muted small skill">{{ draft.mon.skill.name }}, max Lv {{ draft.mon.skill.maxLevel }}</p>
+          <p class="muted small skill">{{ draft.mon.skill.name }}, max Lv. {{ draft.mon.skill.maxLevel }}</p>
         </div>
+
+        <p v-if="draft.eureka" class="eureka-note">
+          <strong>🌱 {{ draft.mon.displayName }} grows through Eureka Seeds.</strong> Its slots start empty, and each seed fills or
+          re-rolls one, lower slots first. Enter what it has now and leave the rest empty: it's graded against fully seeded
+          {{ draft.mon.displayName }}, with advice on where your next seed does the most.
+        </p>
 
         <h3>Nature</h3>
         <NatureGrid v-model="nature" :specialty="draft.mon.specialty" />
 
-        <h3>Subskills <small class="muted">· solid slots count at the grading level (Lv {{ draft.gradeLevel }})</small></h3>
-        <SubskillSlots v-model="subskills" :level="level || 1" :grade-level="draft.gradeLevel" />
+        <h3>
+          Subskills
+          <small class="muted">· {{ draft.eureka ? 'the ones seeded so far' : 'solid slots count at the grading level' }} (Lv. {{ draft.gradeLevel }})</small>
+        </h3>
+        <SubskillSlots v-model="subskills" :level="level || 1" :grade-level="draft.gradeLevel" :empty-label="draft.eureka ? 'not seeded' : 'empty'" />
 
-        <h3>Ingredients</h3>
-        <div v-for="(unlock, slot) in INGREDIENT_UNLOCK_LEVELS" :key="unlock" class="ing-row">
-          <span class="lv">Lv {{ unlock }}</span>
-          <template v-if="(level || 1) >= unlock">
-            <button
-              v-for="(opt, i) in draft.options?.[slot] ?? []"
-              :key="i"
-              :class="['ing', { on: ingredients[slot] === i }]"
-              :title="opt.ingredient.longName"
-              @click="ingredients[slot] = i"
-            >
-              <img :src="ingredientIconUrl(opt.ingredient.longName)" alt="" width="26" height="26" />
-              {{ opt.ingredient.longName }} ×{{ opt.amount }}
-            </button>
-          </template>
-          <span v-else class="muted small">Not unlocked yet: graded as the average of its {{ draft.options?.[slot]?.length ?? 0 }} options</span>
+        <h3>Ingredients <small class="muted">· {{ draft.eureka ? 'the ones seeded so far' : 'all three show on the summary screen, locked ones greyed out' }}</small></h3>
+        <div
+          v-for="(unlock, slot) in INGREDIENT_UNLOCK_LEVELS"
+          :key="unlock"
+          :class="['ing-row', { later: (level || 1) < unlock, beyond: unlock > draft.gradeLevel }]"
+          :title="unlock > draft.gradeLevel ? `Unlocks at Lv. ${unlock}: beyond the grading level` : (level || 1) < unlock ? `Unlocks at Lv. ${unlock}` : undefined"
+        >
+          <span class="lv">Lv. {{ unlock }}</span>
+          <button v-if="draft.eureka && slot > 0" :class="['ing', 'none', { on: ingredients[slot] === EMPTY_SLOT }]" @click="ingredients[slot] = EMPTY_SLOT">
+            Not seeded
+          </button>
+          <button
+            v-for="(opt, i) in draft.options?.[slot] ?? []"
+            :key="i"
+            :class="['ing', { on: ingredients[slot] === i }]"
+            :title="opt.ingredient.longName"
+            @click="ingredients[slot] = i"
+          >
+            <img :src="ingredientIconUrl(opt.ingredient.longName)" alt="" width="26" height="26" />
+            {{ opt.ingredient.longName }} ×{{ opt.amount }}
+          </button>
         </div>
 
         <div class="row extras">
@@ -183,11 +209,11 @@ async function discard() {
         <header>
           <MoonGrade :grade="rating.grade" :size="72" />
           <div>
-            <p class="muted small">Graded at Lv {{ rating.targetLevel }}</p>
+            <p class="muted small">Graded at Lv. {{ rating.targetLevel }}</p>
             <h2>{{ gradeLabel(rating.grade) }}</h2>
             <p>
-              Beats <strong>{{ pct(rating.percentile) }}</strong> of possible {{ draft.mon?.displayName }}
-              <span class="muted">· {{ GRADES.find((g) => g.key === rating!.grade)?.meaning }}</span>
+              Beats <strong>{{ pct(rating.percentile) }}</strong> of {{ seeds ? 'fully seeded' : 'possible' }} {{ draft.mon?.displayName }}
+              <span v-if="!seeds" class="muted">· {{ GRADES.find((g) => g.key === rating!.grade)?.meaning }}</span>
             </p>
           </div>
           <span v-if="draft.status === 'grading'" class="spinner" aria-label="Updating" />
@@ -212,7 +238,7 @@ async function discard() {
           </div>
         </div>
 
-        <h4>A day at Lv {{ rating.targetLevel }}</h4>
+        <h4>A day at Lv. {{ rating.targetLevel }}</h4>
         <dl class="day">
           <div><dt>Helps every</dt><dd>{{ formatInterval(rating.production.helpInterval) }}</dd></div>
           <div><dt>Helps / day</dt><dd>{{ fmt(rating.production.helpsPerDay) }}</dd></div>
@@ -223,12 +249,42 @@ async function discard() {
               {{ fmt(rating.production.berry.perDay) }} <span class="sub">· {{ fmt(rating.production.berry.strengthPerDay, 0) }}</span>
             </dd>
           </div>
-          <div><dt>Skill / day</dt><dd>{{ fmt(rating.production.skill.triggersPerDay, 2) }} <span class="sub">Lv {{ rating.production.skill.level }}</span></dd></div>
+          <div><dt>Skill / day</dt><dd>{{ fmt(rating.production.skill.triggersPerDay, 2) }} <span class="sub">Lv. {{ rating.production.skill.level }}</span></dd></div>
         </dl>
         <div class="ings">
           <span v-for="i in rating.production.ingredients.filter((x) => x.perDay >= 0.05)" :key="i.longName" class="ing small" :title="i.longName">
             <img :src="ingredientIconUrl(i.longName)" alt="" width="22" height="22" />{{ fmt(i.perDay) }}
           </span>
+        </div>
+
+        <div v-if="seeds" class="seeds">
+          <h4>Your next Eureka Seed</h4>
+          <p v-if="bestSeed">
+            Best use: <strong>{{ seedLabel(bestSeed) }}</strong>, from {{ pct(seeds.score) }} to {{ pct(bestSeed.expected) }} on average.
+          </p>
+          <p v-else>No seed changes anything at Lv. {{ rating.targetLevel }}: it's worth more as 40 candies.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Seed</th>
+                <th class="fig">Gain</th>
+                <th class="fig" title="Share of the picks it can draw that beat what it has now">Helps</th>
+                <th>Best pick</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="o in seeds.options" :key="`${o.action}${o.target}${o.slot}`" :class="{ dim: o.beyondGrade || o.gain < 0.05 }">
+                <td>{{ seedLabel(o) }}<span v-if="o.beyondGrade" class="muted"> · counts from Lv. {{ o.unlockLevel }}</span></td>
+                <td class="fig">{{ points(o.gain) }}</td>
+                <td class="fig">{{ pct(o.chanceBetter * 100) }}</td>
+                <td>{{ o.bestPick }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="muted small">
+            Gains are in grade points, averaged over every pick a seed can draw, each equally likely. A re-roll shows its pick
+            before you confirm, so re-rolls assume you'd keep the better one. A seed can also become 40 candies.
+          </p>
         </div>
 
         <div v-if="verdict" :class="['verdict', verdict.kind]">
@@ -373,6 +429,61 @@ async function discard() {
 .ing.small {
   padding: 1px 9px 1px 2px;
   font-size: 12.5px;
+}
+.ing.none {
+  padding: 5px 12px;
+  color: var(--muted);
+}
+/* Slots not unlocked yet: picked like the others, shown dimmer (the game greys them out). */
+.ing-row.later .ing.on {
+  opacity: 0.7;
+}
+.ing-row.beyond .lv {
+  opacity: 0.6;
+}
+.eureka-note {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  background: color-mix(in srgb, var(--spec-berry) 12%, var(--surface-2));
+  border-left: 4px solid var(--spec-berry);
+}
+.seeds table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.seeds th {
+  text-align: left;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 0 6px 4px 0;
+}
+.seeds td {
+  padding: 4px 6px 4px 0;
+  border-top: 1px solid var(--line);
+}
+.seeds th.fig {
+  text-align: right;
+}
+.seeds td.fig {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 800;
+}
+.seeds tr.dim td {
+  color: var(--muted);
+  font-weight: 600;
+}
+.seeds p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+}
+.seeds p.small {
+  margin: 8px 0 0;
+  font-size: 11.5px;
 }
 .extras .text input {
   background: var(--surface-2);

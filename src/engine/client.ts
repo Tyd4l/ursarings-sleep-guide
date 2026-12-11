@@ -2,14 +2,13 @@
 //   interactive: the Appraise screen. A new request cancels the one in progress (latest wins).
 //   background:  Den re-grading. Requests queue up and run one after another.
 // If workers can't start, appraisals run on the main thread instead (slower, but correct).
-import { appraise, type Appraisal } from './appraisal';
-import type { RatingOptions } from './rating';
+import { appraise, type Appraisal, type AppraiseOptions } from './appraisal';
 import type { PokemonBuild } from './types';
 
 export interface WorkerRequest {
   id: number;
   build: PokemonBuild;
-  options: RatingOptions;
+  options: AppraiseOptions;
 }
 export type WorkerResponse = { id: number; appraisal: Appraisal } | { id: number; error: string };
 
@@ -31,7 +30,7 @@ class GradingWorker {
 
   constructor(private readonly latestWins: boolean) {}
 
-  run(build: PokemonBuild, options: RatingOptions): Promise<Appraisal> {
+  run(build: PokemonBuild, options: AppraiseOptions): Promise<Appraisal> {
     // Plain copies: reactive proxies can't cross into a worker.
     const request: WorkerRequest = { id: nextId++, build: JSON.parse(JSON.stringify(build)), options: JSON.parse(JSON.stringify(options)) };
     if (workersUnavailable) return Promise.resolve().then(() => appraise(request.build, request.options));

@@ -9,7 +9,7 @@ import {
   Metronome,
   SkillCopy,
   berryPowerForLevel,
-  limitSubSkillsToLevel,
+  ingredient as ingredientData,
   nature as natures,
   subskill as subskills,
   type IngredientSet,
@@ -19,6 +19,12 @@ import { DEFAULT_CONTEXT, type IngredientOutput, type PokemonBuild, type Product
 
 export const SUBSKILL_UNLOCK_LEVELS = [10, 25, 50, 70, 80] as const;
 export const INGREDIENT_UNLOCK_LEVELS = [1, 30, 60] as const;
+
+/**
+ * An ingredient slot a Eureka Seed hasn't filled yet (see isEureka). The simulator treats it the
+ * way Neroli's Lab does: as a slot that isn't unlocked, so the filled slots share every ingredient help.
+ */
+export const EMPTY_SLOT = -1;
 
 const SPECIES = new Map(COMPLETE_POKEDEX.map((p) => [p.name, p]));
 const NATURES = new Map(natures.NATURES.map((n) => [n.name, n]));
@@ -56,6 +62,16 @@ export function getNature(name: string) {
   const n = NATURES.get(name);
   if (!n) throw new Error(`Unknown nature ${name}`);
   return n;
+}
+
+/**
+ * Mythical Pokémon such as Mew and Darkrai arrive with empty slots and grow through Eureka Seeds:
+ * each seed fills (or re-rolls) one ingredient or subskill slot of the player's choosing, lower
+ * slots first, with a random pick from the species' pool. Neroli's Lab marks these species with a
+ * "Locked" option in their later ingredient slots, so new ones are recognised from the data.
+ */
+export function isEureka(p: Pokemon): boolean {
+  return [...p.ingredient30, ...p.ingredient60].some((s) => s.ingredient.name === ingredientData.LOCKED_INGREDIENT.name);
 }
 
 /** The options a species can roll at each ingredient slot (Lv 1, 30, 60). */
@@ -100,13 +116,18 @@ export function simulate(build: PokemonBuild, options: SimulationOptions = {}): 
   const pokemon = solo(getSpecies(build.species));
   const nature = getNature(build.nature);
   const level = Math.max(1, Math.round(build.level));
-  const activeSubskills = limitSubSkillsToLevel(new Set(build.subskills), level);
+  // By slot, so an empty Eureka slot never shifts a later subskill into an earlier unlock.
+  const activeSubskills = new Set(build.subskills.slice(0, unlockedSubskillSlots(level)).filter(Boolean));
 
   const options3 = ingredientOptions(pokemon);
   const ingredientList: IngredientSet[] = [];
   for (let slot = 0; slot < unlockedIngredientSlots(level); slot++) {
     const index = build.ingredients[slot];
     if (index === null || index === undefined) throw new Error(`Ingredient slot ${slot + 1} is unknown at level ${level}`);
+    if (index === EMPTY_SLOT && slot > 0) {
+      ingredientList.push({ amount: 0, ingredient: ingredientData.LOCKED_INGREDIENT });
+      continue;
+    }
     const set = options3[slot]?.[index];
     if (!set) throw new Error(`${pokemon.name} has no ingredient option ${index} at slot ${slot + 1}`);
     ingredientList.push(set);

@@ -8,7 +8,7 @@ import { bearUrl, berryIconUrl, sleepArtUrl, spriteUrl } from '@/data/assets';
 import { SPECIALTIES, berryLabel, type PokemonSpecialty } from '@/data/game';
 import { gradeLabel } from '@/data/grades';
 import { natureByName, statLabel } from '@/data/traits';
-import { getSpecies, SUBSKILL_UNLOCK_LEVELS, type Metric } from '@/engine';
+import { EMPTY_SLOT, getSpecies, isEureka, SUBSKILL_UNLOCK_LEVELS, type Metric, type PokemonBuild } from '@/engine';
 import { lineHonours } from '@/engine/verdict';
 import { entryLabel, useDen, type DenEntry } from '@/stores/den';
 import { useSettings } from '@/stores/settings';
@@ -37,6 +37,9 @@ const shown = computed(() => {
 
 const honours = (entries: DenEntry[]) => lineHonours(entries.map((e) => ({ id: e.id, label: entryLabel(e), grade: e.grade })));
 const ROLE: Record<Metric, string> = { berry: 'Best berry build', ingredient: 'Best ingredient build', skill: 'Best skill build' };
+/** Eureka Seed species: how many slots a seed can still fill. */
+const emptySlots = (b: PokemonBuild) =>
+  isEureka(getSpecies(b.species)) ? SUBSKILL_UNLOCK_LEVELS.length - b.subskills.length + b.ingredients.filter((i) => i === EMPTY_SLOT).length : 0;
 const pct = (x: number) => `${x >= 99.95 ? '100' : x.toFixed(x >= 10 ? 0 : 1)}%`;
 const natureText = (name: string) => {
   const n = natureByName(name);
@@ -103,7 +106,7 @@ function remove(e: DenEntry) {
               <strong>
                 <span v-if="honours(line.entries).crown === e.id" class="crown-icon" title="Best of the line">👑</span>
                 {{ e.nickname || getSpecies(e.build.species).displayName }}
-                <span class="muted lvl">Lv {{ e.build.level }}</span>
+                <span class="muted lvl">Lv. {{ e.build.level }}</span>
               </strong>
               <span class="muted small">
                 <template v-if="e.nickname">{{ getSpecies(e.build.species).displayName }} · </template>{{ natureText(e.build.nature) }}
@@ -118,6 +121,9 @@ function remove(e: DenEntry) {
                 />
               </span>
               <span v-for="role in honours(line.entries).roles.get(e.id) ?? []" :key="role" class="role">{{ ROLE[role] }}</span>
+              <span v-if="emptySlots(e.build)" class="seed" title="Slots a Eureka Seed can still fill (Edit shows where one does the most)">
+                🌱 {{ emptySlots(e.build) }} empty {{ emptySlots(e.build) === 1 ? 'slot' : 'slots' }}
+              </span>
               <span v-if="e.notes" class="notes muted small">{{ e.notes }}</span>
             </div>
             <img class="berry" :src="berryIconUrl(getSpecies(e.build.species).berry.name)" :alt="berryLabel(getSpecies(e.build.species).berry)" width="26" height="26" />
@@ -258,6 +264,12 @@ function remove(e: DenEntry) {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+}
+.seed {
+  justify-self: start;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--spec-berry);
 }
 .role {
   justify-self: start;
