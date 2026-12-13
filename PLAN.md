@@ -325,7 +325,8 @@ You tested the update from 0.1.1 to 0.2.0: it worked, so the desktop setup is fu
 - **Data digest** (`vendor/data-digest.json`, `npm run digest`): every number the app uses as readable JSON, so a sync's diff shows exactly what moved. `scripts/data-report.mjs` turns two digests into the report: species added, removed or renamed, changed stats, ingredient options, skills, recipes, constants, and missing art.
 - **Rename protection** (`src/data/migrate.ts`): Den entries keep their ingredients by name, and rename tables carry species, subskill, nature and ingredient names across. It runs on every load and import.
 - **Dependabot:** monthly grouped pull requests for Electron, the build tools and the GitHub Actions.
-- **A weekly Claude routine** reviews the sync pull request and comments; releases stay with you.
+- **A weekly Claude routine** ([weekly data review](https://claude.ai/code/routines/trig_01VYrCfezMwvEJcej9uaUp6L), Mondays 09:00 Paris time, Sonnet 5.5) reviews the sync pull request and comments; releases stay with you.
+- **Release 0.5.1** ships the rename protection before any data sync is merged.
 - **Fixed:** the Weekly Team screen now shows each Expert island's own rules (Cyan Beach: main favourite 20% faster with 5 more carry, others 35% slower).
 - **Tests:** 70.
 

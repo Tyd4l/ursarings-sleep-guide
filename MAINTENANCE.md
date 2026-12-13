@@ -11,11 +11,15 @@ weekly Claude routine.
 | When | What | Who |
 |---|---|---|
 | Mondays 05:00 UTC | **Sync game data** workflow (`.github/workflows/sync.yml`): takes Neroli's Lab's latest, rebuilds, fetches sprites for anything new, runs the tests, and opens or updates the pull request **"Sync game data: Neroli's Lab …"** with a report. If nothing the app uses changed, it does nothing. | GitHub Actions |
-| After that | Review the pull request (below), push any fixes to its branch, and comment with a summary. | The weekly Claude routine |
+| Mondays 09:00 Paris time | Review the pull request (below), push any fixes to its branch, and comment with a summary. | The weekly Claude routine |
 | When ready | Merge the pull request and release a patch version (below). The installed app updates itself, and the Den re-grades against the new data on its own. | Tydal, or Claude when Tydal says so |
 | Monthly | **Dependabot** opens update pull requests for Electron, the build tools and the GitHub Actions. The **Check** workflow tests and builds each one. | Dependabot, then a review |
 
 The sync can also be started by hand: GitHub → Actions → Sync game data → Run workflow.
+
+Each sync rebuilds the branch `sync/nerolis-lab` from `main`. Merge a reviewed sync within the week:
+the next Monday's sync replaces the branch, review fixes included (the routine then reviews the new
+one from scratch).
 
 ## Reviewing a sync pull request
 
@@ -81,7 +85,10 @@ installer, its `.blockmap` and `latest.yml`. New features are minor versions (0.
 
 ## The weekly Claude routine
 
-It reviews; it doesn't release.
+A cloud scheduled task on Tydal's Claude account:
+[Ursaring's Sleep Guide: weekly data review](https://claude.ai/code/routines/trig_01VYrCfezMwvEJcej9uaUp6L),
+Mondays at 09:00 Paris time, Sonnet 5.5, no connectors. Its runs and their summaries are listed on
+that page. It reviews; it doesn't release.
 
 - **May:** review the open sync pull request as above, push fixes to its branch (renames, sprites,
   snapshot updates the report explains, translation-layer fixes), review Dependabot pull requests,
