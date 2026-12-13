@@ -29,7 +29,7 @@ export function explain(
 ): Factor[] {
   const context = options.context ?? DEFAULT_CONTEXT;
   const targetLevel = Math.max(build.level, options.targetLevel ?? 60);
-  const sim = { context, monteCarloIterations: options.monteCarloIterations ?? 60 };
+  const sim = { context, monteCarloIterations: options.monteCarloIterations ?? 60, quality: 'full' as const };
   const focus = focusFor(getSpecies(build.species).specialty);
   const base = project(build, targetLevel, sim);
   const baseSkill = skillLevelAt(build, 1);

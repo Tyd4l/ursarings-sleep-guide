@@ -186,7 +186,7 @@ export function ratingBasis(build: PokemonBuild, options: RatingOptions = {}): R
     const key = `${nature.frequency}|${nature.ingredient}|${nature.skill}|${nature.energy}|${effective}|${ingredients}|${candidate.skillLevel}`;
     let result = cache.get(key);
     if (!result) {
-      const p = simulate(candidate, { context, monteCarloIterations: sampleIterations });
+      const p = simulate(candidate, { context, monteCarloIterations: sampleIterations, quality: 'quick' });
       result = { berry: metricValue(p, 'berry'), ingredient: metricValue(p, 'ingredient'), skill: metricValue(p, 'skill') };
       cache.set(key, result);
     }
@@ -212,7 +212,7 @@ export function scoreWith(basis: RatingBasis, production: Production): number {
 }
 
 export function rateWith(basis: RatingBasis, build: PokemonBuild): Rating {
-  const production = project(build, basis.targetLevel, { context: basis.context, monteCarloIterations: 500 });
+  const production = project(build, basis.targetLevel, { context: basis.context, monteCarloIterations: 500, quality: 'full' });
   const metrics = {} as Record<Metric, MetricRating>;
   for (const m of METRICS) {
     const sorted = basis.sorted[m];

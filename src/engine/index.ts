@@ -1,7 +1,12 @@
 // The calculation engine: a Pokémon's average day, and its grade against its species.
 export * from './types';
 export {
+  currentProductionEngine,
   EMPTY_SLOT,
+  PRODUCTION_ENGINE,
+  useProductionEngine,
+  type ProductionEngine,
+  type SimulationOptions,
   getNature,
   getSpecies,
   ingredientOptions,

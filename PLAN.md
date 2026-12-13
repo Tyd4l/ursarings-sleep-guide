@@ -330,4 +330,6 @@ You tested the update from 0.1.1 to 0.2.0: it worked, so the desktop setup is fu
 - **Fixed:** the Weekly Team screen now shows each Expert island's own rules (Cyan Beach: main favourite 20% faster with 5 more carry, others 35% slower).
 - **Tests:** 70.
 
+**Replacement engine (2026-12-13):** Neroli's Lab's team simulator with a team of one (`src/engine/engines/team-of-one.ts`) is built and switched off (`PRODUCTION_ENGINE = 'single'` in `src/engine/production.ts`). `tests/engines.test.ts` compares it with the single-Pokémon simulator on every test run, the weekly sync included. MAINTENANCE.md lists the switch-over steps. Tests: 88.
+
 **Next:** step 4, bear polish.

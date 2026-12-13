@@ -43,8 +43,10 @@ The pull request's text has the change report (`scripts/data-report.mjs`), and t
    - A changed **snapshot** in `tests/engine.test.ts` means a reference Pokémon's day moved. If the
      report explains it (a skill or a Pokémon changed), accept it with `npx vitest run -u`. If it
      moved and nothing in the report explains it, find out why before accepting.
+   - A failure in `tests/engines.test.ts`: the replacement engine drifted from the one in use (see
+     "If the single-Pokémon simulator disappears" below). Fix `src/engine/engines/team-of-one.ts`.
    - Any other failure, or a **type error**: Neroli's Lab changed something our translation layer
-     (`src/engine/production.ts`, `team.ts`) relies on. Fix our side.
+     (`src/engine/engines/`, `production.ts`, `team.ts`) relies on. Fix our side.
    - **Never edit files under `vendor/` by hand**: every sync copies them again. Our own code
      adapts to theirs.
 5. **New mechanics.**
@@ -99,17 +101,38 @@ that page. It reviews; it doesn't release.
 
 ## If the single-Pokémon simulator disappears
 
-Grading runs Neroli's Lab's older single-Pokémon simulator (`setupAndRunProductionSimulation`),
-which they've marked for replacement; the Weekly Team runs their newer team simulator. If a sync
-removes the older one, `scripts/sync-nerolis-lab.mjs` fails on its missing entry point and the sync
-pull request shows the error. Then:
+Grading, the Den and the Dex run Neroli's Lab's older single-Pokémon simulator
+(`setupAndRunProductionSimulation`), which they've marked for removal in their "Sleep API 2.0".
+A replacement is built and waiting: their newer team simulator with a team of one
+(`src/engine/engines/team-of-one.ts`). The switch is `PRODUCTION_ENGINE` in
+`src/engine/production.ts`, set to `'single'` for now.
 
-1. Keep the current pin (don't merge the failing sync). The app keeps working with the copy it has.
-2. Move grading onto the team simulator with a team of one (`simulateTeam` in `src/engine/team.ts`
-   already does this; it agrees with the older simulator within a few percent). The grading code
-   only calls `simulate()` in `src/engine/production.ts`, so that's the one function to rewrite.
-3. Accept the moved snapshots, bump `RATING_VERSION` (grades change slightly), drop the old entry
-   point from `SIM_ENTRIES` in the sync script, and sync again.
+**Kept ready:** `tests/engines.test.ts` compares the two on every test run, the weekly sync
+included. It checks the 11 reference Pokémon (`tests/fixtures/references.ts`) and five grades, and
+it runs a whole appraisal on the replacement. If a sync makes them drift apart, the sync pull
+request shows it. Fix the translation in `team-of-one.ts` then, while the old one still works to
+compare against.
+
+**What to expect from the switch** (measured 2026-12-13): identical help intervals, helps and
+berries within a few percent, skill triggers 4–16% higher (the newer simulator counts them
+differently), and bigger differences for skills like Extra Helpful and Disguise. Grades mostly move
+by 1–3 points, and up to about 13 for some skill specialists. A grade takes about half as long.
+
+**When a sync removes it** (`scripts/sync-nerolis-lab.mjs` fails on the missing entry point, so the
+sync pull request shows an error):
+
+1. Don't merge the failing sync. The app keeps working with the copy it has.
+2. On `main`, switch over:
+   - `src/engine/production.ts`: set `PRODUCTION_ENGINE` to `'team'`, and remove the
+     `simulateSingle` import and its branch in `simulate()`.
+   - Delete `src/engine/engines/single.ts`, `tests/engines.test.ts`, and the direct-comparison test
+     in `tests/engine.test.ts` (the one that imports `setupAndRunProductionSimulation`).
+   - `vendor/nerolis-lab-sim/index.ts`: remove the `setupAndRunProductionSimulation` and
+     `ProductionStats` exports (`calculateHelpSpeedBeforeEnergy` stays: the team simulator uses it).
+   - `scripts/sync-nerolis-lab.mjs`: remove `simulation-service.ts` from `SIM_ENTRIES`.
+   - Bump `RATING_VERSION` in `src/engine/appraisal.ts`, so the Den re-grades once.
+   - `npx vitest run -u` to accept the moved reference days, then `npm test` and `npm run build`.
+3. Release that, then run the sync again: it now copies only what the team simulator needs.
 
 ## Commands
 
