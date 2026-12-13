@@ -16,6 +16,7 @@
     "build:vendor": "node scripts/build-vendor.mjs",
     "build:electron": "node scripts/build-electron.mjs",
     "sprites": "node scripts/build-sprites.mjs",
+    "digest": "node scripts/data-digest.mjs",
     "dev": "npm run build:vendor && npm run build:electron && node scripts/dev.mjs",
     "dev:web": "npm run build:vendor && vite",
     "typecheck": "vue-tsc --noEmit && tsc -p tsconfig.electron.json",

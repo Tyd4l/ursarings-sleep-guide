@@ -7,7 +7,18 @@ import { BERRIES } from '@/data/game';
 import { Cancelled, teamPlanning } from '@/engine/client';
 import type { TeamPlan, TeamReport } from '@/engine/planner';
 import { DEFAULT_WEEK, type Dish, type TeamCandidate, type WeekSettings } from '@/engine/team';
-import { ISLANDS, EXPERT_ISLANDS, type ExpertRandomBonusType, type IslandShortName } from 'sleepapi-common';
+import {
+  CBEX_MAIN_FREQUENCY_BUFF,
+  CBEX_MAIN_INV_BUFF,
+  CBEX_OFF_FREQUENCY_NERF,
+  EXPERT_MODE_MAIN_SKILL_LEVEL_BONUS,
+  EXPERT_ISLANDS,
+  GGEX_MAIN_FREQUENCY_BUFF,
+  GGEX_OFF_FREQUENCY_NERF,
+  ISLANDS,
+  type ExpertRandomBonusType,
+  type IslandShortName,
+} from 'sleepapi-common';
 import { useAppData } from './appData';
 import { useDen } from './den';
 import { useSettings } from './settings';
@@ -34,6 +45,16 @@ export const EXPERT_BONUSES: { key: ExpertRandomBonusType; label: string; help: 
   { key: 'ingredient', label: 'Ingredients', help: 'Favourite-berry Pokémon find more ingredients' },
   { key: 'skill', label: 'Skills', help: 'Favourite-berry Pokémon trigger their skill 25% more often' },
 ];
+/** Each Expert island's own rules, from Neroli's Lab's constants (shown on the screen). */
+export const EXPERT_RULES: Record<ExpertShortName, { mainFaster: number; mainCarry: number; mainSkillLevels: number; offSlower: number }> = {
+  GGEX: { mainFaster: GGEX_MAIN_FREQUENCY_BUFF, mainCarry: 0, mainSkillLevels: EXPERT_MODE_MAIN_SKILL_LEVEL_BONUS, offSlower: GGEX_OFF_FREQUENCY_NERF },
+  CBEX: {
+    mainFaster: CBEX_MAIN_FREQUENCY_BUFF,
+    mainCarry: CBEX_MAIN_INV_BUFF,
+    mainSkillLevels: EXPERT_MODE_MAIN_SKILL_LEVEL_BONUS,
+    offSlower: CBEX_OFF_FREQUENCY_NERF,
+  },
+};
 export const POT_SIZE_RANGE = [15, 200] as const;
 export const RECIPE_LEVEL_RANGE = [1, 70] as const;
 

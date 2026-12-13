@@ -1,0 +1,30 @@
+# Monthly update pull requests for the app's own building blocks. Each one is tested and built by
+# the Check workflow; review them as described in MAINTENANCE.md.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+    groups:
+      # Electron gets security fixes only in its latest three major versions: keep it moving.
+      electron:
+        patterns: ['electron', 'electron-builder', 'electron-updater']
+      # Everything else in one pull request, majors apart (they can need code changes).
+      build-tools:
+        patterns: ['*']
+        exclude-patterns: ['electron', 'electron-builder', 'electron-updater']
+        update-types: ['minor', 'patch']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']

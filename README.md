@@ -25,6 +25,7 @@ Installed copies check the Releases page at startup and every six hours, downloa
 | `npm run pack` | Build an unpacked app in `release/win-unpacked/` |
 | `npm run dist` | Build the installer in `release/` (no upload) |
 | `npm run sync:data` | Re-copy Neroli's Lab's code at the commit pinned in `vendor/nerolis-lab-common/SOURCE.json` (`-- --latest` moves the pin to their newest commit) |
+| `npm run digest` | Rewrite `vendor/data-digest.json`, the readable summary of the game data (a test checks it's current) |
 | `npm run sprites` | Fetch PokéAPI sprites and process `Handpicked Artworks/` into `public/` (`-- --force` rebuilds everything) |
 
 ## Releasing a new version
@@ -34,11 +35,11 @@ npm version minor          # or patch / major: bumps package.json and makes a v*
 git push --follow-tags     # GitHub Actions builds the installer and publishes the release
 ```
 
-**After a game update:** run `npm run sync:data -- --latest`, `npm run sprites` (for new species) and `npm test`. Review `git diff vendor/`, commit, then release as above.
+**After a game update:** a weekly workflow takes Neroli's Lab's latest and opens a pull request with a report of what changed. See [MAINTENANCE.md](MAINTENANCE.md) for the whole loop: reviewing, renames, art, releasing, and Dependabot.
 
 ## Where things come from
 
-- **Game data, formulas and the production simulator:** [Neroli's Lab](https://github.com/nerolis-lab/nerolis-lab), Apache-2.0. Their `common/src` is copied unmodified, minus tests, into `vendor/nerolis-lab-common/`. The backend files their single-Pokémon simulator needs are copied unmodified into `vendor/nerolis-lab-sim/src/`. Both keep their LICENSE and NOTICE.
+- **Game data, formulas and the production simulator:** [Neroli's Lab](https://github.com/nerolis-lab/nerolis-lab), Apache-2.0. Their `common/src` is copied unmodified, minus tests, into `vendor/nerolis-lab-common/`. The backend files their single-Pokémon and team simulators need are copied unmodified into `vendor/nerolis-lab-sim/src/`. Both keep their LICENSE and NOTICE.
 - **Grading:** our own (`src/engine/rating.ts`). Each catch is ranked against thousands of random catches of its species, simulated the same way. Subskills roll with the odds measured by the [RaenonX Pokémon Sleep Wiki](https://pks.raenonx.cc/en/docs/view/mechanics/subskill-probability): 14% gold, 33% blue, 53% white, from 44,765 rolls. Data by @powderrrrrrrrrrrrrrrrrrrrrrrrrrr and @noko17.
 - **Species sprites and bear hosts:** [PokéAPI](https://pokeapi.co) HOME renders.
 - **Berry and ingredient icons, event costumes, Stufful/Bewear/Snorlax scenes:** Pokémon Sleep art, in `Handpicked Artworks/`.

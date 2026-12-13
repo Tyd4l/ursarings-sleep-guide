@@ -5,6 +5,7 @@ import { defineStore } from 'pinia';
 import { computed, reactive, watch } from 'vue';
 import { DATA_SOURCE, type Pokemon } from '@/data/game';
 import { lineRoot } from '@/data/lines';
+import { ingredientNamesOf } from '@/data/migrate';
 import { getSpecies, RATING_VERSION, snapshotOf, type GradeSnapshot, type PokemonBuild } from '@/engine';
 import { backgroundGrading, Cancelled } from '@/engine/client';
 import { isValidBuild } from '@/engine/validate';
@@ -14,6 +15,8 @@ import { useSettings } from './settings';
 export interface DenEntry {
   id: string;
   build: PokemonBuild;
+  /** The build's ingredients by name, so a reordered option list can be matched back (data/migrate.ts). */
+  ingredientNames?: (string | null)[];
   nickname?: string;
   notes?: string;
   addedAt: string;
@@ -55,7 +58,14 @@ export const useDen = defineStore('den', () => {
 
   function add(build: PokemonBuild, extras: { nickname?: string; notes?: string } = {}, grade?: GradeSnapshot): string {
     const now = new Date().toISOString();
-    const entry: DenEntry = { id: crypto.randomUUID(), build: clone(build), ...extras, addedAt: now, updatedAt: now };
+    const entry: DenEntry = {
+      id: crypto.randomUUID(),
+      build: clone(build),
+      ingredientNames: ingredientNamesOf(build),
+      ...extras,
+      addedAt: now,
+      updatedAt: now,
+    };
     if (grade) entry.grade = clone(grade);
     appData.doc.den.push(entry);
     return entry.id;
@@ -65,6 +75,7 @@ export const useDen = defineStore('den', () => {
     const entry = find(id);
     if (!entry) return;
     Object.assign(entry, clone(patch), { updatedAt: new Date().toISOString() });
+    if (patch.build) entry.ingredientNames = ingredientNamesOf(patch.build);
   }
 
   function remove(id: string) {

@@ -1,0 +1,8113 @@
+{
+ "source": {
+  "commit": "d3753f148c0d40366e332b2ae51fdef855818b96",
+  "committedAt": "2026-12-06T20:24:40-05:00"
+ },
+ "species": {
+  "ABOMASNOW": {
+   "displayName": "Abomasnow",
+   "pokedexNumber": 460,
+   "specialty": "ingredient",
+   "berry": "RAWST",
+   "helpSeconds": 3000,
+   "ingredientPercentage": 25,
+   "skillPercentage": 4.4,
+   "carrySize": 21,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Fancy Egg ×4"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Fancy Egg ×7",
+    "Tasty Mushroom ×5"
+   ]
+  },
+  "ABSOL": {
+   "displayName": "Absol",
+   "pokedexNumber": 359,
+   "specialty": "ingredient",
+   "berry": "WIKI",
+   "helpSeconds": 2950,
+   "ingredientPercentage": 17.8,
+   "skillPercentage": 3.8,
+   "carrySize": 21,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×5",
+    "Fancy Apple ×8"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×7",
+    "Fancy Apple ×12",
+    "Tasty Mushroom ×7"
+   ]
+  },
+  "AGGRON": {
+   "displayName": "Aggron",
+   "pokedexNumber": 306,
+   "specialty": "ingredient",
+   "berry": "BELUE",
+   "helpSeconds": 3000,
+   "ingredientPercentage": 28.5,
+   "skillPercentage": 5.2,
+   "carrySize": 18,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Bean Sausage ×2"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×5",
+    "Rousing Coffee ×3"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×7",
+    "Rousing Coffee ×5",
+    "Greengrass Soybeans ×7"
+   ]
+  },
+  "ALTARIA": {
+   "displayName": "Altaria",
+   "pokedexNumber": 334,
+   "specialty": "berry",
+   "berry": "YACHE",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 25.8,
+   "skillPercentage": 6.1,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Greengrass Soybeans ×3"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Greengrass Soybeans ×4",
+    "Fancy Apple ×5"
+   ]
+  },
+  "AMOONGUSS": {
+   "displayName": "Amoonguss",
+   "pokedexNumber": 591,
+   "specialty": "ingredient",
+   "berry": "CHESTO",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 20.4,
+   "skillPercentage": 4.7,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×2"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×5",
+    "Fancy Egg ×7"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×7",
+    "Fancy Egg ×10",
+    "Snoozy Tomato ×11"
+   ]
+  },
+  "AMPHAROS": {
+   "displayName": "Ampharos",
+   "pokedexNumber": 181,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 13,
+   "skillPercentage": 4.7,
+   "carrySize": 15,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Fancy Egg ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Fancy Egg ×4"
+   ]
+  },
+  "ARBOK": {
+   "displayName": "Arbok",
+   "pokedexNumber": 24,
+   "specialty": "berry",
+   "berry": "CHESTO",
+   "helpSeconds": 3400,
+   "ingredientPercentage": 26.4,
+   "skillPercentage": 5.7,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Fancy Egg ×2"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Fancy Egg ×3",
+    "Fiery Herb ×3"
+   ]
+  },
+  "ARCANINE": {
+   "displayName": "Arcanine",
+   "pokedexNumber": 59,
+   "specialty": "skill",
+   "berry": "LEPPA",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 13.6,
+   "skillPercentage": 4.9,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Extra Helpful S",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Bean Sausage ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Bean Sausage ×5",
+    "Moomoo Milk ×5"
+   ]
+  },
+  "ARON": {
+   "displayName": "Aron",
+   "pokedexNumber": 304,
+   "specialty": "ingredient",
+   "berry": "BELUE",
+   "helpSeconds": 5700,
+   "ingredientPercentage": 27.3,
+   "skillPercentage": 4.6,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Bean Sausage ×2"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×5",
+    "Rousing Coffee ×3"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×7",
+    "Rousing Coffee ×5",
+    "Greengrass Soybeans ×7"
+   ]
+  },
+  "BAGON": {
+   "displayName": "Bagon",
+   "pokedexNumber": 371,
+   "specialty": "berry",
+   "berry": "YACHE",
+   "helpSeconds": 5300,
+   "ingredientPercentage": 20.9,
+   "skillPercentage": 2.7,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Soft Potato ×1"
+   ],
+   "ingredientsLv30": [
+    "Soft Potato ×2",
+    "Warming Ginger ×3"
+   ],
+   "ingredientsLv60": [
+    "Soft Potato ×4",
+    "Warming Ginger ×4",
+    "Bean Sausage ×4"
+   ]
+  },
+  "BANETTE": {
+   "displayName": "Banette",
+   "pokedexNumber": 354,
+   "specialty": "berry",
+   "berry": "BLUK",
+   "helpSeconds": 2600,
+   "ingredientPercentage": 17.9,
+   "skillPercentage": 3.3,
+   "carrySize": 19,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Warming Ginger ×4",
+    "Tasty Mushroom ×3"
+   ]
+  },
+  "BAYLEEF": {
+   "displayName": "Bayleef",
+   "pokedexNumber": 153,
+   "specialty": "berry",
+   "berry": "DURIN",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 16.8,
+   "skillPercentage": 3.8,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Honey ×3"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Honey ×5",
+    "Large Leek ×3"
+   ]
+  },
+  "BELLSPROUT": {
+   "displayName": "Bellsprout",
+   "pokedexNumber": 69,
+   "specialty": "ingredient",
+   "berry": "DURIN",
+   "helpSeconds": 5200,
+   "ingredientPercentage": 23.3,
+   "skillPercentage": 3.9,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Soft Potato ×6",
+    "Large Leek ×4"
+   ]
+  },
+  "BEWEAR": {
+   "displayName": "Bewear",
+   "pokedexNumber": 760,
+   "specialty": "ingredient",
+   "berry": "CHERI",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 22.9,
+   "skillPercentage": 1.3,
+   "carrySize": 20,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Greengrass Corn ×2"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Corn ×5",
+    "Bean Sausage ×6"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Corn ×7",
+    "Bean Sausage ×10",
+    "Fancy Egg ×9"
+   ]
+  },
+  "BLASTOISE": {
+   "displayName": "Blastoise",
+   "pokedexNumber": 9,
+   "specialty": "ingredient",
+   "berry": "ORAN",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 27.5,
+   "skillPercentage": 2.1,
+   "carrySize": 17,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×2"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×5",
+    "Soothing Cacao ×3"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×7",
+    "Soothing Cacao ×5",
+    "Bean Sausage ×7"
+   ]
+  },
+  "BLAZIKEN": {
+   "displayName": "Blaziken",
+   "pokedexNumber": 257,
+   "specialty": "berry",
+   "berry": "CHERI",
+   "helpSeconds": 2600,
+   "ingredientPercentage": 15.3,
+   "skillPercentage": 4.9,
+   "carrySize": 22,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×2",
+    "Greengrass Soybeans ×4"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×4",
+    "Greengrass Soybeans ×6",
+    "Pure Oil ×5"
+   ]
+  },
+  "BLISSEY": {
+   "displayName": "Blissey",
+   "pokedexNumber": 242,
+   "specialty": "ingredient",
+   "berry": "PERSIM",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 23.8,
+   "skillPercentage": 2.3,
+   "carrySize": 21,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Fancy Egg ×2"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×7",
+    "Soft Potato ×7",
+    "Honey ×8"
+   ]
+  },
+  "BONSLY": {
+   "displayName": "Bonsly",
+   "pokedexNumber": 438,
+   "specialty": "skill",
+   "berry": "SITRUS",
+   "helpSeconds": 6300,
+   "ingredientPercentage": 18.9,
+   "skillPercentage": 6.1,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Greengrass Soybeans ×4",
+    "Tasty Mushroom ×2"
+   ]
+  },
+  "BRAVIARY": {
+   "displayName": "Braviary",
+   "pokedexNumber": 628,
+   "specialty": "skill",
+   "berry": "PAMTRE",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 12.1,
+   "skillPercentage": 3.5,
+   "carrySize": 18,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Berry Burst",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Greengrass Corn ×2"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Greengrass Corn ×3",
+    "Rousing Coffee ×2"
+   ]
+  },
+  "BULBASAUR": {
+   "displayName": "Bulbasaur",
+   "pokedexNumber": 1,
+   "specialty": "ingredient",
+   "berry": "DURIN",
+   "helpSeconds": 4400,
+   "ingredientPercentage": 25.7,
+   "skillPercentage": 1.9,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Honey ×2"
+   ],
+   "ingredientsLv30": [
+    "Honey ×5",
+    "Snoozy Tomato ×4"
+   ],
+   "ingredientsLv60": [
+    "Honey ×7",
+    "Snoozy Tomato ×7",
+    "Soft Potato ×6"
+   ]
+  },
+  "BUTTERFREE": {
+   "displayName": "Butterfree",
+   "pokedexNumber": 12,
+   "specialty": "berry",
+   "berry": "LUM",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 19.7,
+   "skillPercentage": 1.4,
+   "carrySize": 21,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Honey ×1"
+   ],
+   "ingredientsLv30": [
+    "Honey ×2",
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv60": [
+    "Honey ×4",
+    "Snoozy Tomato ×3",
+    "Greengrass Soybeans ×4"
+   ]
+  },
+  "CATERPIE": {
+   "displayName": "Caterpie",
+   "pokedexNumber": 10,
+   "specialty": "berry",
+   "berry": "LUM",
+   "helpSeconds": 4400,
+   "ingredientPercentage": 17.9,
+   "skillPercentage": 0.8,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Honey ×1"
+   ],
+   "ingredientsLv30": [
+    "Honey ×2",
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv60": [
+    "Honey ×4",
+    "Snoozy Tomato ×3",
+    "Greengrass Soybeans ×4"
+   ]
+  },
+  "CETITAN": {
+   "displayName": "Cetitan",
+   "pokedexNumber": 975,
+   "specialty": "ingredient",
+   "berry": "RAWST",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 20.9,
+   "skillPercentage": 4.2,
+   "carrySize": 25,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Soft Potato ×2"
+   ],
+   "ingredientsLv30": [
+    "Soft Potato ×5",
+    "Bean Sausage ×5"
+   ],
+   "ingredientsLv60": [
+    "Soft Potato ×7",
+    "Bean Sausage ×9",
+    "Plump Pumpkin ×4"
+   ]
+  },
+  "CETODDLE": {
+   "displayName": "Cetoddle",
+   "pokedexNumber": 974,
+   "specialty": "ingredient",
+   "berry": "RAWST",
+   "helpSeconds": 5100,
+   "ingredientPercentage": 22.3,
+   "skillPercentage": 4.2,
+   "carrySize": 12,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Soft Potato ×2"
+   ],
+   "ingredientsLv30": [
+    "Soft Potato ×5",
+    "Bean Sausage ×5"
+   ],
+   "ingredientsLv60": [
+    "Soft Potato ×7",
+    "Bean Sausage ×9",
+    "Plump Pumpkin ×4"
+   ]
+  },
+  "CHANSEY": {
+   "displayName": "Chansey",
+   "pokedexNumber": 113,
+   "specialty": "ingredient",
+   "berry": "PERSIM",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 23.6,
+   "skillPercentage": 2.3,
+   "carrySize": 15,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Fancy Egg ×2"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×7",
+    "Soft Potato ×7",
+    "Honey ×8"
+   ]
+  },
+  "CHARIZARD": {
+   "displayName": "Charizard",
+   "pokedexNumber": 6,
+   "specialty": "ingredient",
+   "berry": "LEPPA",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 22.4,
+   "skillPercentage": 1.6,
+   "carrySize": 19,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Bean Sausage ×2"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×5",
+    "Warming Ginger ×4"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×7",
+    "Warming Ginger ×7",
+    "Fiery Herb ×6"
+   ]
+  },
+  "CHARJABUG": {
+   "displayName": "Charjabug",
+   "pokedexNumber": 737,
+   "specialty": "ingredient",
+   "berry": "LUM",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 15.4,
+   "skillPercentage": 2.8,
+   "carrySize": 15,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Rousing Coffee ×2"
+   ],
+   "ingredientsLv30": [
+    "Rousing Coffee ×5",
+    "Tasty Mushroom ×4"
+   ],
+   "ingredientsLv60": [
+    "Rousing Coffee ×7",
+    "Tasty Mushroom ×7",
+    "Honey ×11"
+   ]
+  },
+  "CHARMANDER": {
+   "displayName": "Charmander",
+   "pokedexNumber": 4,
+   "specialty": "ingredient",
+   "berry": "LEPPA",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 20.1,
+   "skillPercentage": 1.1,
+   "carrySize": 12,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Bean Sausage ×2"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×5",
+    "Warming Ginger ×4"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×7",
+    "Warming Ginger ×7",
+    "Fiery Herb ×6"
+   ]
+  },
+  "CHARMELEON": {
+   "displayName": "Charmeleon",
+   "pokedexNumber": 5,
+   "specialty": "ingredient",
+   "berry": "LEPPA",
+   "helpSeconds": 3000,
+   "ingredientPercentage": 22.7,
+   "skillPercentage": 1.6,
+   "carrySize": 15,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Bean Sausage ×2"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×5",
+    "Warming Ginger ×4"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×7",
+    "Warming Ginger ×7",
+    "Fiery Herb ×6"
+   ]
+  },
+  "CHIKORITA": {
+   "displayName": "Chikorita",
+   "pokedexNumber": 152,
+   "specialty": "berry",
+   "berry": "DURIN",
+   "helpSeconds": 4400,
+   "ingredientPercentage": 16.9,
+   "skillPercentage": 3.9,
+   "carrySize": 12,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Honey ×3"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Honey ×5",
+    "Large Leek ×3"
+   ]
+  },
+  "CHIMCHAR": {
+   "displayName": "Chimchar",
+   "pokedexNumber": 390,
+   "specialty": "skill",
+   "berry": "LEPPA",
+   "helpSeconds": 4100,
+   "ingredientPercentage": 11.4,
+   "skillPercentage": 3.3,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Berry Burst",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Warming Ginger ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Warming Ginger ×4",
+    "Rousing Coffee ×3"
+   ]
+  },
+  "CLEFABLE": {
+   "displayName": "Clefable",
+   "pokedexNumber": 36,
+   "specialty": "berry",
+   "berry": "PECHA",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 16.8,
+   "skillPercentage": 4,
+   "carrySize": 24,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Metronome",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Honey ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Honey ×3",
+    "Greengrass Soybeans ×3"
+   ]
+  },
+  "CLEFAIRY": {
+   "displayName": "Clefairy",
+   "pokedexNumber": 35,
+   "specialty": "berry",
+   "berry": "PECHA",
+   "helpSeconds": 4000,
+   "ingredientPercentage": 16.8,
+   "skillPercentage": 3.6,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Metronome",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Honey ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Honey ×3",
+    "Greengrass Soybeans ×3"
+   ]
+  },
+  "CLEFFA": {
+   "displayName": "Cleffa",
+   "pokedexNumber": 173,
+   "specialty": "berry",
+   "berry": "PECHA",
+   "helpSeconds": 5600,
+   "ingredientPercentage": 16.4,
+   "skillPercentage": 3.4,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Metronome",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Honey ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Honey ×3",
+    "Greengrass Soybeans ×3"
+   ]
+  },
+  "CLODSIRE": {
+   "displayName": "Clodsire",
+   "pokedexNumber": 980,
+   "specialty": "ingredient",
+   "berry": "CHESTO",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 20.8,
+   "skillPercentage": 5.5,
+   "carrySize": 20,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×5",
+    "Rousing Coffee ×4"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×7",
+    "Rousing Coffee ×7",
+    "Soft Potato ×9"
+   ]
+  },
+  "COMBUSKEN": {
+   "displayName": "Combusken",
+   "pokedexNumber": 256,
+   "specialty": "berry",
+   "berry": "CHERI",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 17,
+   "skillPercentage": 5.2,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×2",
+    "Greengrass Soybeans ×4"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×4",
+    "Greengrass Soybeans ×6",
+    "Pure Oil ×5"
+   ]
+  },
+  "COMFEY": {
+   "displayName": "Comfey",
+   "pokedexNumber": 764,
+   "specialty": "ingredient",
+   "berry": "PECHA",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 16.7,
+   "skillPercentage": 3.5,
+   "carrySize": 20,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Energizing Cheer S",
+   "ingredientsLv1": [
+    "Greengrass Corn ×2"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Corn ×5",
+    "Warming Ginger ×6"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Corn ×7",
+    "Warming Ginger ×9",
+    "Soothing Cacao ×7"
+   ]
+  },
+  "COTTONEE": {
+   "displayName": "Cottonee",
+   "pokedexNumber": 546,
+   "specialty": "ingredient",
+   "berry": "PECHA",
+   "helpSeconds": 4600,
+   "ingredientPercentage": 20,
+   "skillPercentage": 3.5,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Snackable Nuts ×2"
+   ],
+   "ingredientsLv30": [
+    "Snackable Nuts ×5",
+    "Glossy Avocado ×3"
+   ],
+   "ingredientsLv60": [
+    "Snackable Nuts ×7",
+    "Glossy Avocado ×5",
+    "Snoozy Tomato ×7"
+   ]
+  },
+  "CRAMORANT": {
+   "displayName": "Cramorant",
+   "pokedexNumber": 845,
+   "specialty": "ingredient",
+   "berry": "PAMTRE",
+   "helpSeconds": 2700,
+   "ingredientPercentage": 16.5,
+   "skillPercentage": 3.9,
+   "carrySize": 19,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Tasty Chance S",
+   "ingredientsLv1": [
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×7",
+    "Soft Potato ×7",
+    "Fancy Egg ×8"
+   ]
+  },
+  "CRESSELIA": {
+   "displayName": "Cresselia",
+   "pokedexNumber": 488,
+   "specialty": "skill",
+   "berry": "MAGO",
+   "helpSeconds": 2300,
+   "ingredientPercentage": 23.9,
+   "skillPercentage": 4.1,
+   "carrySize": 22,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Lunar Blessing (Energy For Everyone S)",
+   "ingredientsLv1": [
+    "Warming Ginger ×1"
+   ],
+   "ingredientsLv30": [
+    "Warming Ginger ×2",
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv60": [
+    "Warming Ginger ×4",
+    "Soothing Cacao ×3",
+    "Snoozy Tomato ×4"
+   ]
+  },
+  "CROAGUNK": {
+   "displayName": "Croagunk",
+   "pokedexNumber": 453,
+   "specialty": "ingredient",
+   "berry": "CHESTO",
+   "helpSeconds": 5600,
+   "ingredientPercentage": 22.8,
+   "skillPercentage": 4.2,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×5",
+    "Bean Sausage ×5"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×7",
+    "Bean Sausage ×8"
+   ]
+  },
+  "CROCALOR": {
+   "displayName": "Crocalor",
+   "pokedexNumber": 910,
+   "specialty": "ingredient",
+   "berry": "LEPPA",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 24.7,
+   "skillPercentage": 5,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Fancy Apple ×2"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×5",
+    "Bean Sausage ×4"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×7",
+    "Bean Sausage ×6",
+    "Fiery Herb ×5"
+   ]
+  },
+  "CROCONAW": {
+   "displayName": "Croconaw",
+   "pokedexNumber": 159,
+   "specialty": "berry",
+   "berry": "ORAN",
+   "helpSeconds": 3400,
+   "ingredientPercentage": 25.3,
+   "skillPercentage": 5.2,
+   "carrySize": 15,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Pure Oil ×3"
+   ]
+  },
+  "CRUSTLE": {
+   "displayName": "Crustle",
+   "pokedexNumber": 558,
+   "specialty": "skill",
+   "berry": "LUM",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 23.9,
+   "skillPercentage": 6.4,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Draw S",
+   "ingredientsLv1": [
+    "Glossy Avocado ×1"
+   ],
+   "ingredientsLv30": [
+    "Glossy Avocado ×2",
+    "Soft Potato ×3"
+   ],
+   "ingredientsLv60": [
+    "Glossy Avocado ×4",
+    "Soft Potato ×5",
+    "Pure Oil ×5"
+   ]
+  },
+  "CUBONE": {
+   "displayName": "Cubone",
+   "pokedexNumber": 104,
+   "specialty": "berry",
+   "berry": "FIGY",
+   "helpSeconds": 4800,
+   "ingredientPercentage": 22.3,
+   "skillPercentage": 4.4,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Warming Ginger ×1"
+   ],
+   "ingredientsLv30": [
+    "Warming Ginger ×2",
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv60": [
+    "Warming Ginger ×4",
+    "Soothing Cacao ×3"
+   ]
+  },
+  "CUTIEFLY": {
+   "displayName": "Cutiefly",
+   "pokedexNumber": 742,
+   "specialty": "ingredient",
+   "berry": "PECHA",
+   "helpSeconds": 4500,
+   "ingredientPercentage": 19.9,
+   "skillPercentage": 1.9,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Draw S",
+   "ingredientsLv1": [
+    "Honey ×2"
+   ],
+   "ingredientsLv30": [
+    "Honey ×5",
+    "Pure Oil ×4"
+   ],
+   "ingredientsLv60": [
+    "Honey ×7",
+    "Pure Oil ×6",
+    "Greengrass Corn ×5"
+   ]
+  },
+  "CYNDAQUIL": {
+   "displayName": "Cyndaquil",
+   "pokedexNumber": 155,
+   "specialty": "berry",
+   "berry": "LEPPA",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 18.6,
+   "skillPercentage": 2.1,
+   "carrySize": 14,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Warming Ginger ×1"
+   ],
+   "ingredientsLv30": [
+    "Warming Ginger ×2",
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv60": [
+    "Warming Ginger ×4",
+    "Fiery Herb ×3",
+    "Pure Oil ×3"
+   ]
+  },
+  "DARKRAI": {
+   "displayName": "Darkrai",
+   "pokedexNumber": 491,
+   "specialty": "all",
+   "berry": "WIKI",
+   "helpSeconds": 2900,
+   "ingredientPercentage": 19.2,
+   "skillPercentage": 2.3,
+   "carrySize": 28,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Bad Dreams (Charge Strength M)",
+   "ingredientsLv1": [
+    "Bean Sausage ×2",
+    "Fancy Apple ×2",
+    "Fiery Herb ×2",
+    "Moomoo Milk ×2",
+    "Honey ×2",
+    "Greengrass Soybeans ×2",
+    "Greengrass Corn ×2",
+    "Rousing Coffee ×2"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×4",
+    "Fancy Apple ×5",
+    "Fiery Herb ×3",
+    "Moomoo Milk ×4",
+    "Honey ×4",
+    "Greengrass Soybeans ×4",
+    "Greengrass Corn ×3",
+    "Rousing Coffee ×3"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×6",
+    "Fancy Apple ×7",
+    "Fiery Herb ×5",
+    "Moomoo Milk ×6",
+    "Honey ×6",
+    "Greengrass Soybeans ×6",
+    "Greengrass Corn ×4",
+    "Rousing Coffee ×4"
+   ]
+  },
+  "DEDENNE": {
+   "displayName": "Dedenne",
+   "pokedexNumber": 702,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 17.7,
+   "skillPercentage": 4.5,
+   "carrySize": 19,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Tasty Chance S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Soothing Cacao ×2",
+    "Greengrass Corn ×2"
+   ]
+  },
+  "DELIBIRD": {
+   "displayName": "Delibird",
+   "pokedexNumber": 225,
+   "specialty": "ingredient",
+   "berry": "PAMTRE",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 18.8,
+   "skillPercentage": 3,
+   "carrySize": 20,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Present (Ingredient Magnet S)",
+   "ingredientsLv1": [
+    "Fancy Egg ×2"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×5",
+    "Fancy Apple ×6"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×7",
+    "Fancy Apple ×9",
+    "Soothing Cacao ×5"
+   ]
+  },
+  "DIGLETT": {
+   "displayName": "Diglett",
+   "pokedexNumber": 50,
+   "specialty": "ingredient",
+   "berry": "FIGY",
+   "helpSeconds": 4300,
+   "ingredientPercentage": 19.2,
+   "skillPercentage": 2.1,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Large Leek ×3"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Large Leek ×4",
+    "Greengrass Soybeans ×8"
+   ]
+  },
+  "DITTO": {
+   "displayName": "Ditto",
+   "pokedexNumber": 132,
+   "specialty": "ingredient",
+   "berry": "PERSIM",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 20.1,
+   "skillPercentage": 3.6,
+   "carrySize": 17,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Transform (Skill Copy)",
+   "ingredientsLv1": [
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×5",
+    "Large Leek ×3"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×7",
+    "Large Leek ×5",
+    "Slowpoke Tail ×3"
+   ]
+  },
+  "DODRIO": {
+   "displayName": "Dodrio",
+   "pokedexNumber": 85,
+   "specialty": "berry",
+   "berry": "PAMTRE",
+   "helpSeconds": 2300,
+   "ingredientPercentage": 18.4,
+   "skillPercentage": 2,
+   "carrySize": 21,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "DODUO": {
+   "displayName": "Doduo",
+   "pokedexNumber": 84,
+   "specialty": "berry",
+   "berry": "PAMTRE",
+   "helpSeconds": 3800,
+   "ingredientPercentage": 18.4,
+   "skillPercentage": 2,
+   "carrySize": 13,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "DRAGONAIR": {
+   "displayName": "Dragonair",
+   "pokedexNumber": 148,
+   "specialty": "ingredient",
+   "berry": "YACHE",
+   "helpSeconds": 3800,
+   "ingredientPercentage": 26.2,
+   "skillPercentage": 2.5,
+   "carrySize": 12,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×5",
+    "Greengrass Corn ×4"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×7",
+    "Greengrass Corn ×7",
+    "Pure Oil ×8"
+   ]
+  },
+  "DRAGONITE": {
+   "displayName": "Dragonite",
+   "pokedexNumber": 149,
+   "specialty": "ingredient",
+   "berry": "YACHE",
+   "helpSeconds": 2600,
+   "ingredientPercentage": 26.4,
+   "skillPercentage": 2.6,
+   "carrySize": 20,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×5",
+    "Greengrass Corn ×4"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×7",
+    "Greengrass Corn ×7",
+    "Pure Oil ×8"
+   ]
+  },
+  "DRAMPA": {
+   "displayName": "Drampa",
+   "pokedexNumber": 780,
+   "specialty": "ingredient",
+   "berry": "YACHE",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 29.4,
+   "skillPercentage": 4.6,
+   "carrySize": 25,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Tasty Chance S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×5",
+    "Glossy Avocado ×3"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×7",
+    "Glossy Avocado ×4",
+    "Bean Sausage ×7"
+   ]
+  },
+  "DRATINI": {
+   "displayName": "Dratini",
+   "pokedexNumber": 147,
+   "specialty": "ingredient",
+   "berry": "YACHE",
+   "helpSeconds": 5000,
+   "ingredientPercentage": 25,
+   "skillPercentage": 2,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×5",
+    "Greengrass Corn ×4"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×7",
+    "Greengrass Corn ×7",
+    "Pure Oil ×8"
+   ]
+  },
+  "DRIFBLIM": {
+   "displayName": "Drifblim",
+   "pokedexNumber": 426,
+   "specialty": "skill",
+   "berry": "BLUK",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 12.8,
+   "skillPercentage": 6.3,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Stockpile (Charge Strength S)",
+   "ingredientsLv1": [
+    "Greengrass Corn ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Corn ×2",
+    "Pure Oil ×3"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Corn ×4",
+    "Pure Oil ×4",
+    "Soft Potato ×4"
+   ]
+  },
+  "DRIFLOON": {
+   "displayName": "Drifloon",
+   "pokedexNumber": 425,
+   "specialty": "skill",
+   "berry": "BLUK",
+   "helpSeconds": 4800,
+   "ingredientPercentage": 13.7,
+   "skillPercentage": 7.1,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Stockpile (Charge Strength S)",
+   "ingredientsLv1": [
+    "Greengrass Corn ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Corn ×2",
+    "Pure Oil ×3"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Corn ×4",
+    "Pure Oil ×4",
+    "Soft Potato ×4"
+   ]
+  },
+  "DUGTRIO": {
+   "displayName": "Dugtrio",
+   "pokedexNumber": 51,
+   "specialty": "ingredient",
+   "berry": "FIGY",
+   "helpSeconds": 2650,
+   "ingredientPercentage": 19,
+   "skillPercentage": 2,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Large Leek ×3"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Large Leek ×4",
+    "Greengrass Soybeans ×8"
+   ]
+  },
+  "DWEBBLE": {
+   "displayName": "Dwebble",
+   "pokedexNumber": 557,
+   "specialty": "skill",
+   "berry": "LUM",
+   "helpSeconds": 4300,
+   "ingredientPercentage": 17.5,
+   "skillPercentage": 5.4,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Draw S",
+   "ingredientsLv1": [
+    "Glossy Avocado ×1"
+   ],
+   "ingredientsLv30": [
+    "Glossy Avocado ×2",
+    "Soft Potato ×3"
+   ],
+   "ingredientsLv60": [
+    "Glossy Avocado ×4",
+    "Soft Potato ×5",
+    "Pure Oil ×5"
+   ]
+  },
+  "EEVEE": {
+   "displayName": "Eevee",
+   "pokedexNumber": 133,
+   "specialty": "skill",
+   "berry": "PERSIM",
+   "helpSeconds": 3700,
+   "ingredientPercentage": 19.2,
+   "skillPercentage": 5.5,
+   "carrySize": 12,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "EEVEE_HALLOWEEN": {
+   "displayName": "Eevee (Halloween)",
+   "pokedexNumber": 133,
+   "specialty": "skill",
+   "berry": "PERSIM",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 12,
+   "skillPercentage": 4.6,
+   "carrySize": 18,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×1"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×2",
+    "Soothing Cacao ×4"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×4",
+    "Soothing Cacao ×6",
+    "Moomoo Milk ×9"
+   ]
+  },
+  "EEVEE_HOLIDAY": {
+   "displayName": "Eevee (Holiday)",
+   "pokedexNumber": 133,
+   "specialty": "berry",
+   "berry": "PERSIM",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 15.6,
+   "skillPercentage": 3.2,
+   "carrySize": 20,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Dream Shard Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "EKANS": {
+   "displayName": "Ekans",
+   "pokedexNumber": 23,
+   "specialty": "berry",
+   "berry": "CHESTO",
+   "helpSeconds": 5000,
+   "ingredientPercentage": 23.5,
+   "skillPercentage": 3.3,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Fancy Egg ×2"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Fancy Egg ×3",
+    "Fiery Herb ×3"
+   ]
+  },
+  "EMPOLEON": {
+   "displayName": "Empoleon",
+   "pokedexNumber": 395,
+   "specialty": "berry",
+   "berry": "BELUE",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 16.8,
+   "skillPercentage": 3.8,
+   "carrySize": 18,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Extra Helpful S",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Large Leek ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Large Leek ×2",
+    "Honey ×4"
+   ]
+  },
+  "ENTEI": {
+   "displayName": "Entei",
+   "pokedexNumber": 244,
+   "specialty": "skill",
+   "berry": "LEPPA",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 18.7,
+   "skillPercentage": 2.3,
+   "carrySize": 19,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Helper Boost",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Snoozy Tomato ×4",
+    "Tasty Mushroom ×3"
+   ]
+  },
+  "ESPEON": {
+   "displayName": "Espeon",
+   "pokedexNumber": 196,
+   "specialty": "skill",
+   "berry": "MAGO",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 16.4,
+   "skillPercentage": 4.4,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "FARFETCHD": {
+   "displayName": "Farfetch'd",
+   "pokedexNumber": 83,
+   "specialty": "ingredient",
+   "berry": "PAMTRE",
+   "helpSeconds": 3000,
+   "ingredientPercentage": 16,
+   "skillPercentage": 4.3,
+   "carrySize": 18,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Large Leek ×2"
+   ],
+   "ingredientsLv30": [
+    "Large Leek ×5",
+    "Bean Sausage ×8"
+   ],
+   "ingredientsLv60": [
+    "Large Leek ×7",
+    "Bean Sausage ×13",
+    "Warming Ginger ×12"
+   ]
+  },
+  "FERALIGATR": {
+   "displayName": "Feraligatr",
+   "pokedexNumber": 160,
+   "specialty": "berry",
+   "berry": "ORAN",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 25.7,
+   "skillPercentage": 5.5,
+   "carrySize": 19,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Pure Oil ×3"
+   ]
+  },
+  "FLAAFFY": {
+   "displayName": "Flaaffy",
+   "pokedexNumber": 180,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 12.7,
+   "skillPercentage": 4.6,
+   "carrySize": 11,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Fancy Egg ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Fancy Egg ×4"
+   ]
+  },
+  "FLAREON": {
+   "displayName": "Flareon",
+   "pokedexNumber": 136,
+   "specialty": "skill",
+   "berry": "LEPPA",
+   "helpSeconds": 2700,
+   "ingredientPercentage": 18.5,
+   "skillPercentage": 5.2,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "FLORAGATO": {
+   "displayName": "Floragato",
+   "pokedexNumber": 907,
+   "specialty": "ingredient",
+   "berry": "DURIN",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 20.9,
+   "skillPercentage": 2.3,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Soft Potato ×2"
+   ],
+   "ingredientsLv30": [
+    "Soft Potato ×5",
+    "Moomoo Milk ×6"
+   ],
+   "ingredientsLv60": [
+    "Soft Potato ×7",
+    "Moomoo Milk ×9",
+    "Warming Ginger ×8"
+   ]
+  },
+  "FLYGON": {
+   "displayName": "Flygon",
+   "pokedexNumber": 330,
+   "specialty": "ingredient",
+   "berry": "FIGY",
+   "helpSeconds": 2700,
+   "ingredientPercentage": 17.2,
+   "skillPercentage": 3.9,
+   "carrySize": 17,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Glossy Avocado ×2"
+   ],
+   "ingredientsLv30": [
+    "Glossy Avocado ×5",
+    "Fiery Herb ×6"
+   ],
+   "ingredientsLv60": [
+    "Glossy Avocado ×7",
+    "Fiery Herb ×9",
+    "Greengrass Soybeans ×12"
+   ]
+  },
+  "FOONGUS": {
+   "displayName": "Foongus",
+   "pokedexNumber": 590,
+   "specialty": "ingredient",
+   "berry": "CHESTO",
+   "helpSeconds": 5700,
+   "ingredientPercentage": 17.4,
+   "skillPercentage": 3.5,
+   "carrySize": 12,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×2"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×5",
+    "Fancy Egg ×7"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×7",
+    "Fancy Egg ×10",
+    "Snoozy Tomato ×11"
+   ]
+  },
+  "FUECOCO": {
+   "displayName": "Fuecoco",
+   "pokedexNumber": 909,
+   "specialty": "ingredient",
+   "berry": "LEPPA",
+   "helpSeconds": 4200,
+   "ingredientPercentage": 25.4,
+   "skillPercentage": 5.3,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Fancy Apple ×2"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×5",
+    "Bean Sausage ×4"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×7",
+    "Bean Sausage ×6",
+    "Fiery Herb ×5"
+   ]
+  },
+  "GALLADE": {
+   "displayName": "Gallade",
+   "pokedexNumber": 475,
+   "specialty": "skill",
+   "berry": "CHERI",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 14.7,
+   "skillPercentage": 5.4,
+   "carrySize": 19,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Extra Helpful S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Greengrass Corn ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Greengrass Corn ×2",
+    "Large Leek ×2"
+   ]
+  },
+  "GARDEVOIR": {
+   "displayName": "Gardevoir",
+   "pokedexNumber": 282,
+   "specialty": "skill",
+   "berry": "MAGO",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 14.4,
+   "skillPercentage": 4.2,
+   "carrySize": 18,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Greengrass Corn ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Greengrass Corn ×2",
+    "Large Leek ×2"
+   ]
+  },
+  "GASTLY": {
+   "displayName": "Gastly",
+   "pokedexNumber": 92,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 3800,
+   "ingredientPercentage": 14.4,
+   "skillPercentage": 1.5,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×5",
+    "Tasty Mushroom ×4"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×7",
+    "Tasty Mushroom ×6",
+    "Pure Oil ×8"
+   ]
+  },
+  "GENGAR": {
+   "displayName": "Gengar",
+   "pokedexNumber": 94,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 2200,
+   "ingredientPercentage": 16.6,
+   "skillPercentage": 2.4,
+   "carrySize": 18,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×5",
+    "Tasty Mushroom ×4"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×7",
+    "Tasty Mushroom ×6",
+    "Pure Oil ×8"
+   ]
+  },
+  "GEODUDE": {
+   "displayName": "Geodude",
+   "pokedexNumber": 74,
+   "specialty": "ingredient",
+   "berry": "SITRUS",
+   "helpSeconds": 5700,
+   "ingredientPercentage": 28.1,
+   "skillPercentage": 5.2,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×7",
+    "Soft Potato ×6",
+    "Tasty Mushroom ×4"
+   ]
+  },
+  "GLACEON": {
+   "displayName": "Glaceon",
+   "pokedexNumber": 471,
+   "specialty": "skill",
+   "berry": "RAWST",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 21.9,
+   "skillPercentage": 6.3,
+   "carrySize": 12,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "GOLDUCK": {
+   "displayName": "Golduck",
+   "pokedexNumber": 55,
+   "specialty": "skill",
+   "berry": "ORAN",
+   "helpSeconds": 3400,
+   "ingredientPercentage": 16.2,
+   "skillPercentage": 12.5,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Fancy Apple ×4"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Fancy Apple ×6",
+    "Bean Sausage ×5"
+   ]
+  },
+  "GOLEM": {
+   "displayName": "Golem",
+   "pokedexNumber": 76,
+   "specialty": "ingredient",
+   "berry": "SITRUS",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 28,
+   "skillPercentage": 5.2,
+   "carrySize": 16,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×7",
+    "Soft Potato ×6",
+    "Tasty Mushroom ×4"
+   ]
+  },
+  "GOURGEIST_JUMBO": {
+   "displayName": "Gourgeist (Jumbo Variety)",
+   "pokedexNumber": 711,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 3400,
+   "ingredientPercentage": 13,
+   "skillPercentage": 4.9,
+   "carrySize": 25,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×2"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×5",
+    "Greengrass Soybeans ×11"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×7",
+    "Greengrass Soybeans ×18",
+    "Soft Potato ×15"
+   ]
+  },
+  "GOURGEIST_LARGE": {
+   "displayName": "Gourgeist (Large Variety)",
+   "pokedexNumber": 711,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 13,
+   "skillPercentage": 4.9,
+   "carrySize": 19,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×2"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×5",
+    "Greengrass Soybeans ×11"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×7",
+    "Greengrass Soybeans ×18",
+    "Soft Potato ×15"
+   ]
+  },
+  "GOURGEIST_MEDIUM": {
+   "displayName": "Gourgeist (Medium Variety)",
+   "pokedexNumber": 711,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 13,
+   "skillPercentage": 4.9,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×2"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×5",
+    "Greengrass Soybeans ×11"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×7",
+    "Greengrass Soybeans ×18",
+    "Soft Potato ×15"
+   ]
+  },
+  "GOURGEIST_SMALL": {
+   "displayName": "Gourgeist (Small Variety)",
+   "pokedexNumber": 711,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 13,
+   "skillPercentage": 4.9,
+   "carrySize": 10,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×2"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×5",
+    "Greengrass Soybeans ×11"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×7",
+    "Greengrass Soybeans ×18",
+    "Soft Potato ×15"
+   ]
+  },
+  "GRAVELER": {
+   "displayName": "Graveler",
+   "pokedexNumber": 75,
+   "specialty": "ingredient",
+   "berry": "SITRUS",
+   "helpSeconds": 4000,
+   "ingredientPercentage": 27.2,
+   "skillPercentage": 4.8,
+   "carrySize": 12,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×7",
+    "Soft Potato ×6",
+    "Tasty Mushroom ×4"
+   ]
+  },
+  "GROTLE": {
+   "displayName": "Grotle",
+   "pokedexNumber": 388,
+   "specialty": "skill",
+   "berry": "DURIN",
+   "helpSeconds": 3700,
+   "ingredientPercentage": 15,
+   "skillPercentage": 4.6,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×2",
+    "Soft Potato ×3"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×4",
+    "Soft Potato ×5",
+    "Warming Ginger ×6"
+   ]
+  },
+  "GROVYLE": {
+   "displayName": "Grovyle",
+   "pokedexNumber": 253,
+   "specialty": "skill",
+   "berry": "DURIN",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 15,
+   "skillPercentage": 3.5,
+   "carrySize": 11,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Berry Burst",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Rousing Coffee ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Rousing Coffee ×3",
+    "Large Leek ×2"
+   ]
+  },
+  "GROWLITHE": {
+   "displayName": "Growlithe",
+   "pokedexNumber": 58,
+   "specialty": "skill",
+   "berry": "LEPPA",
+   "helpSeconds": 4300,
+   "ingredientPercentage": 13.8,
+   "skillPercentage": 5,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Extra Helpful S",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Bean Sausage ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Bean Sausage ×5",
+    "Moomoo Milk ×5"
+   ]
+  },
+  "GRUBBIN": {
+   "displayName": "Grubbin",
+   "pokedexNumber": 736,
+   "specialty": "ingredient",
+   "berry": "LUM",
+   "helpSeconds": 4600,
+   "ingredientPercentage": 15.5,
+   "skillPercentage": 2.9,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Rousing Coffee ×2"
+   ],
+   "ingredientsLv30": [
+    "Rousing Coffee ×5",
+    "Tasty Mushroom ×4"
+   ],
+   "ingredientsLv60": [
+    "Rousing Coffee ×7",
+    "Tasty Mushroom ×7",
+    "Honey ×11"
+   ]
+  },
+  "GULPIN": {
+   "displayName": "Gulpin",
+   "pokedexNumber": 316,
+   "specialty": "skill",
+   "berry": "CHESTO",
+   "helpSeconds": 5900,
+   "ingredientPercentage": 21.4,
+   "skillPercentage": 6.3,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Dream Shard Magnet S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×2",
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×4",
+    "Tasty Mushroom ×2",
+    "Honey ×4"
+   ]
+  },
+  "HAPPINY": {
+   "displayName": "Happiny",
+   "pokedexNumber": 440,
+   "specialty": "ingredient",
+   "berry": "PERSIM",
+   "helpSeconds": 5400,
+   "ingredientPercentage": 21,
+   "skillPercentage": 1.3,
+   "carrySize": 7,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Fancy Egg ×2"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×7",
+    "Soft Potato ×7",
+    "Honey ×8"
+   ]
+  },
+  "HAUNTER": {
+   "displayName": "Haunter",
+   "pokedexNumber": 93,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 3000,
+   "ingredientPercentage": 15.7,
+   "skillPercentage": 2.2,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×5",
+    "Tasty Mushroom ×4"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×7",
+    "Tasty Mushroom ×6",
+    "Pure Oil ×8"
+   ]
+  },
+  "HAWLUCHA": {
+   "displayName": "Hawlucha",
+   "pokedexNumber": 701,
+   "specialty": "skill",
+   "berry": "PAMTRE",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 19.2,
+   "skillPercentage": 5.2,
+   "carrySize": 21,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Draw S",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Warming Ginger ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Warming Ginger ×4",
+    "Bean Sausage ×5"
+   ]
+  },
+  "HERACROSS": {
+   "displayName": "Heracross",
+   "pokedexNumber": 214,
+   "specialty": "skill",
+   "berry": "LUM",
+   "helpSeconds": 2300,
+   "ingredientPercentage": 15.8,
+   "skillPercentage": 4.7,
+   "carrySize": 20,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Bulk Up (Cooking Assist S)",
+   "ingredientsLv1": [
+    "Honey ×1"
+   ],
+   "ingredientsLv30": [
+    "Honey ×2",
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv60": [
+    "Honey ×4",
+    "Tasty Mushroom ×2",
+    "Bean Sausage ×4"
+   ]
+  },
+  "HONCHKROW": {
+   "displayName": "Honchkrow",
+   "pokedexNumber": 430,
+   "specialty": "skill",
+   "berry": "WIKI",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 14.3,
+   "skillPercentage": 6.7,
+   "carrySize": 18,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Super Luck (Ingredient Draw S)",
+   "ingredientsLv1": [
+    "Rousing Coffee ×1"
+   ],
+   "ingredientsLv30": [
+    "Rousing Coffee ×2",
+    "Greengrass Soybeans ×3"
+   ],
+   "ingredientsLv60": [
+    "Rousing Coffee ×4",
+    "Greengrass Soybeans ×6",
+    "Fiery Herb ×4"
+   ]
+  },
+  "HOUNDOOM": {
+   "displayName": "Houndoom",
+   "pokedexNumber": 229,
+   "specialty": "berry",
+   "berry": "WIKI",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 20.3,
+   "skillPercentage": 4,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Warming Ginger ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Warming Ginger ×4",
+    "Large Leek ×3"
+   ]
+  },
+  "HOUNDOUR": {
+   "displayName": "Houndour",
+   "pokedexNumber": 228,
+   "specialty": "berry",
+   "berry": "WIKI",
+   "helpSeconds": 4900,
+   "ingredientPercentage": 20.1,
+   "skillPercentage": 3.7,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Warming Ginger ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Warming Ginger ×4",
+    "Large Leek ×3"
+   ]
+  },
+  "IGGLYBUFF": {
+   "displayName": "Igglybuff",
+   "pokedexNumber": 174,
+   "specialty": "skill",
+   "berry": "PECHA",
+   "helpSeconds": 5200,
+   "ingredientPercentage": 17,
+   "skillPercentage": 3.8,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Honey ×1"
+   ],
+   "ingredientsLv30": [
+    "Honey ×2",
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv60": [
+    "Honey ×4",
+    "Pure Oil ×3",
+    "Soothing Cacao ×2"
+   ]
+  },
+  "INFERNAPE": {
+   "displayName": "Infernape",
+   "pokedexNumber": 392,
+   "specialty": "skill",
+   "berry": "CHERI",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 10.6,
+   "skillPercentage": 3.3,
+   "carrySize": 18,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Berry Burst",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Warming Ginger ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Warming Ginger ×4",
+    "Rousing Coffee ×3"
+   ]
+  },
+  "IVYSAUR": {
+   "displayName": "Ivysaur",
+   "pokedexNumber": 2,
+   "specialty": "ingredient",
+   "berry": "DURIN",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 25.5,
+   "skillPercentage": 1.9,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Honey ×2"
+   ],
+   "ingredientsLv30": [
+    "Honey ×5",
+    "Snoozy Tomato ×4"
+   ],
+   "ingredientsLv60": [
+    "Honey ×7",
+    "Snoozy Tomato ×7",
+    "Soft Potato ×6"
+   ]
+  },
+  "JIGGLYPUFF": {
+   "displayName": "Jigglypuff",
+   "pokedexNumber": 39,
+   "specialty": "skill",
+   "berry": "PECHA",
+   "helpSeconds": 3900,
+   "ingredientPercentage": 18.2,
+   "skillPercentage": 4.3,
+   "carrySize": 9,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Honey ×1"
+   ],
+   "ingredientsLv30": [
+    "Honey ×2",
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv60": [
+    "Honey ×4",
+    "Pure Oil ×3",
+    "Soothing Cacao ×2"
+   ]
+  },
+  "JOLTEON": {
+   "displayName": "Jolteon",
+   "pokedexNumber": 135,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 2200,
+   "ingredientPercentage": 15.1,
+   "skillPercentage": 3.9,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Extra Helpful S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "KANGASKHAN": {
+   "displayName": "Kangaskhan",
+   "pokedexNumber": 115,
+   "specialty": "ingredient",
+   "berry": "PERSIM",
+   "helpSeconds": 2650,
+   "ingredientPercentage": 22.2,
+   "skillPercentage": 3.2,
+   "carrySize": 21,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv30": [
+    "Warming Ginger ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Warming Ginger ×7",
+    "Soft Potato ×6",
+    "Greengrass Soybeans ×8"
+   ]
+  },
+  "KIRLIA": {
+   "displayName": "Kirlia",
+   "pokedexNumber": 281,
+   "specialty": "skill",
+   "berry": "MAGO",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 14.6,
+   "skillPercentage": 4.3,
+   "carrySize": 13,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Greengrass Corn ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Greengrass Corn ×2",
+    "Large Leek ×2"
+   ]
+  },
+  "LAIRON": {
+   "displayName": "Lairon",
+   "pokedexNumber": 305,
+   "specialty": "ingredient",
+   "berry": "BELUE",
+   "helpSeconds": 4200,
+   "ingredientPercentage": 27.7,
+   "skillPercentage": 4.8,
+   "carrySize": 13,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Bean Sausage ×2"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×5",
+    "Rousing Coffee ×3"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×7",
+    "Rousing Coffee ×5",
+    "Greengrass Soybeans ×7"
+   ]
+  },
+  "LARVITAR": {
+   "displayName": "Larvitar",
+   "pokedexNumber": 246,
+   "specialty": "ingredient",
+   "berry": "SITRUS",
+   "helpSeconds": 4800,
+   "ingredientPercentage": 23.8,
+   "skillPercentage": 4.1,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv30": [
+    "Warming Ginger ×5",
+    "Greengrass Soybeans ×5"
+   ],
+   "ingredientsLv60": [
+    "Warming Ginger ×7",
+    "Greengrass Soybeans ×8",
+    "Bean Sausage ×8"
+   ]
+  },
+  "LATIAS": {
+   "displayName": "Latias",
+   "pokedexNumber": 380,
+   "specialty": "skill",
+   "berry": "YACHE",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 11.4,
+   "skillPercentage": 4.9,
+   "carrySize": 19,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Heal Pulse (Energizing Cheer S)",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Plump Pumpkin ×1"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Plump Pumpkin ×2",
+    "Tasty Mushroom ×2"
+   ]
+  },
+  "LATIOS": {
+   "displayName": "Latios",
+   "pokedexNumber": 381,
+   "specialty": "skill",
+   "berry": "YACHE",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 19.8,
+   "skillPercentage": 3,
+   "carrySize": 19,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Draco Meteor (Berry Burst)",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Fancy Egg ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Fancy Egg ×3",
+    "Moomoo Milk ×4"
+   ]
+  },
+  "LEAFEON": {
+   "displayName": "Leafeon",
+   "pokedexNumber": 470,
+   "specialty": "skill",
+   "berry": "DURIN",
+   "helpSeconds": 3000,
+   "ingredientPercentage": 20.5,
+   "skillPercentage": 6.9,
+   "carrySize": 13,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Energizing Cheer S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "LUCARIO": {
+   "displayName": "Lucario",
+   "pokedexNumber": 448,
+   "specialty": "skill",
+   "berry": "CHERI",
+   "helpSeconds": 2600,
+   "ingredientPercentage": 15,
+   "skillPercentage": 5.1,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Aura Sphere (Dream Shard Magnet S)",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Soft Potato ×2"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Soft Potato ×4",
+    "Fancy Egg ×4"
+   ]
+  },
+  "LUXIO": {
+   "displayName": "Luxio",
+   "pokedexNumber": 404,
+   "specialty": "ingredient",
+   "berry": "GREPA",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 18.2,
+   "skillPercentage": 1.8,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Pure Oil ×4"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Pure Oil ×7",
+    "Rousing Coffee ×5"
+   ]
+  },
+  "LUXRAY": {
+   "displayName": "Luxray",
+   "pokedexNumber": 405,
+   "specialty": "ingredient",
+   "berry": "GREPA",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 20,
+   "skillPercentage": 2.3,
+   "carrySize": 21,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Pure Oil ×4"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Pure Oil ×7",
+    "Rousing Coffee ×5"
+   ]
+  },
+  "MAGNEMITE": {
+   "displayName": "Magnemite",
+   "pokedexNumber": 81,
+   "specialty": "skill",
+   "berry": "BELUE",
+   "helpSeconds": 5800,
+   "ingredientPercentage": 18.2,
+   "skillPercentage": 6.4,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Fiery Herb ×3"
+   ]
+  },
+  "MAGNETON": {
+   "displayName": "Magneton",
+   "pokedexNumber": 82,
+   "specialty": "skill",
+   "berry": "BELUE",
+   "helpSeconds": 4000,
+   "ingredientPercentage": 18.2,
+   "skillPercentage": 6.3,
+   "carrySize": 11,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Fiery Herb ×3"
+   ]
+  },
+  "MAGNEZONE": {
+   "displayName": "Magnezone",
+   "pokedexNumber": 462,
+   "specialty": "skill",
+   "berry": "BELUE",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 17.9,
+   "skillPercentage": 6.2,
+   "carrySize": 13,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Fiery Herb ×3"
+   ]
+  },
+  "MANKEY": {
+   "displayName": "Mankey",
+   "pokedexNumber": 56,
+   "specialty": "berry",
+   "berry": "CHERI",
+   "helpSeconds": 4200,
+   "ingredientPercentage": 19.7,
+   "skillPercentage": 2.2,
+   "carrySize": 7,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Tasty Mushroom ×2",
+    "Honey ×4"
+   ]
+  },
+  "MAREEP": {
+   "displayName": "Mareep",
+   "pokedexNumber": 179,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 4600,
+   "ingredientPercentage": 12.8,
+   "skillPercentage": 4.7,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Fancy Egg ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Fancy Egg ×4"
+   ]
+  },
+  "MAROWAK": {
+   "displayName": "Marowak",
+   "pokedexNumber": 105,
+   "specialty": "berry",
+   "berry": "FIGY",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 22.5,
+   "skillPercentage": 4.5,
+   "carrySize": 15,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Warming Ginger ×1"
+   ],
+   "ingredientsLv30": [
+    "Warming Ginger ×2",
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv60": [
+    "Warming Ginger ×4",
+    "Soothing Cacao ×3"
+   ]
+  },
+  "MARSHTOMP": {
+   "displayName": "Marshtomp",
+   "pokedexNumber": 259,
+   "specialty": "berry",
+   "berry": "FIGY",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 16.8,
+   "skillPercentage": 2.8,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Tasty Chance S",
+   "ingredientsLv1": [
+    "Greengrass Corn ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Corn ×2",
+    "Moomoo Milk ×3"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Corn ×4",
+    "Moomoo Milk ×5",
+    "Tasty Mushroom ×3"
+   ]
+  },
+  "MAWILE": {
+   "displayName": "Mawile",
+   "pokedexNumber": 303,
+   "specialty": "ingredient",
+   "berry": "BELUE",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 20.4,
+   "skillPercentage": 3.8,
+   "carrySize": 17,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Hyper Cutter (Ingredient Draw S)",
+   "ingredientsLv1": [
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×5",
+    "Greengrass Corn ×4"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×7",
+    "Greengrass Corn ×6",
+    "Snoozy Tomato ×8"
+   ]
+  },
+  "MEGANIUM": {
+   "displayName": "Meganium",
+   "pokedexNumber": 154,
+   "specialty": "berry",
+   "berry": "DURIN",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 17.5,
+   "skillPercentage": 4.6,
+   "carrySize": 20,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Honey ×3"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Honey ×5",
+    "Large Leek ×3"
+   ]
+  },
+  "MEOWSCARADA": {
+   "displayName": "Meowscarada",
+   "pokedexNumber": 908,
+   "specialty": "ingredient",
+   "berry": "WIKI",
+   "helpSeconds": 2600,
+   "ingredientPercentage": 19,
+   "skillPercentage": 2.2,
+   "carrySize": 18,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Soft Potato ×2"
+   ],
+   "ingredientsLv30": [
+    "Soft Potato ×5",
+    "Moomoo Milk ×6"
+   ],
+   "ingredientsLv60": [
+    "Soft Potato ×7",
+    "Moomoo Milk ×9",
+    "Warming Ginger ×8"
+   ]
+  },
+  "MEOWTH": {
+   "displayName": "Meowth",
+   "pokedexNumber": 52,
+   "specialty": "skill",
+   "berry": "PERSIM",
+   "helpSeconds": 4400,
+   "ingredientPercentage": 16.3,
+   "skillPercentage": 4.2,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Dream Shard Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Bean Sausage ×2"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Bean Sausage ×3"
+   ]
+  },
+  "METAPOD": {
+   "displayName": "Metapod",
+   "pokedexNumber": 11,
+   "specialty": "berry",
+   "berry": "LUM",
+   "helpSeconds": 4200,
+   "ingredientPercentage": 20.8,
+   "skillPercentage": 1.8,
+   "carrySize": 13,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Honey ×1"
+   ],
+   "ingredientsLv30": [
+    "Honey ×2",
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv60": [
+    "Honey ×4",
+    "Snoozy Tomato ×3",
+    "Greengrass Soybeans ×4"
+   ]
+  },
+  "MEW": {
+   "displayName": "Mew",
+   "pokedexNumber": 151,
+   "specialty": "all",
+   "berry": "MAGO",
+   "helpSeconds": 2900,
+   "ingredientPercentage": 20,
+   "skillPercentage": 4,
+   "carrySize": 26,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Versatile",
+   "ingredientsLv1": [
+    "Fancy Egg ×2",
+    "Large Leek ×2",
+    "Fiery Herb ×2",
+    "Bean Sausage ×2",
+    "Pure Oil ×2",
+    "Greengrass Soybeans ×2",
+    "Glossy Avocado ×2"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×4",
+    "Large Leek ×3",
+    "Fancy Egg ×4",
+    "Bean Sausage ×4",
+    "Pure Oil ×4",
+    "Greengrass Soybeans ×5",
+    "Glossy Avocado ×3"
+   ],
+   "ingredientsLv60": [
+    "Large Leek ×4",
+    "Fancy Egg ×6",
+    "Fiery Herb ×5",
+    "Bean Sausage ×7",
+    "Pure Oil ×6",
+    "Slowpoke Tail ×2",
+    "Greengrass Soybeans ×7",
+    "Glossy Avocado ×4"
+   ]
+  },
+  "MEWTWO": {
+   "displayName": "Mewtwo",
+   "pokedexNumber": 150,
+   "specialty": "skill",
+   "berry": "MAGO",
+   "helpSeconds": 2300,
+   "ingredientPercentage": 16,
+   "skillPercentage": 2.9,
+   "carrySize": 24,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Psystrike (Berry Zone)",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×2",
+    "Greengrass Corn ×2"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×4",
+    "Greengrass Corn ×3",
+    "Soft Potato ×3"
+   ]
+  },
+  "MIME_JR": {
+   "displayName": "Mime Jr.",
+   "pokedexNumber": 439,
+   "specialty": "ingredient",
+   "berry": "MAGO",
+   "helpSeconds": 4300,
+   "ingredientPercentage": 20.1,
+   "skillPercentage": 3.2,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Mimic (Skill Copy)",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Soft Potato ×6",
+    "Large Leek ×4"
+   ]
+  },
+  "MIMIKYU": {
+   "displayName": "Mimikyu",
+   "pokedexNumber": 778,
+   "specialty": "skill",
+   "berry": "BLUK",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 15.3,
+   "skillPercentage": 3.5,
+   "carrySize": 19,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Disguise (Berry Burst)",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Rousing Coffee ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Rousing Coffee ×2",
+    "Tasty Mushroom ×2"
+   ]
+  },
+  "MINUN": {
+   "displayName": "Minun",
+   "pokedexNumber": 312,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 17.4,
+   "skillPercentage": 4.9,
+   "carrySize": 16,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Minus (Cooking Power-Up S)",
+   "ingredientsLv1": [
+    "Honey ×1"
+   ],
+   "ingredientsLv30": [
+    "Honey ×2",
+    "Fancy Egg ×2"
+   ],
+   "ingredientsLv60": [
+    "Honey ×4",
+    "Fancy Egg ×3",
+    "Moomoo Milk ×4"
+   ]
+  },
+  "MISDREAVUS": {
+   "displayName": "Misdreavus",
+   "pokedexNumber": 200,
+   "specialty": "skill",
+   "berry": "BLUK",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 15,
+   "skillPercentage": 4.7,
+   "carrySize": 13,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Soft Potato ×1"
+   ],
+   "ingredientsLv30": [
+    "Soft Potato ×2",
+    "Rousing Coffee ×2"
+   ],
+   "ingredientsLv60": [
+    "Soft Potato ×4",
+    "Rousing Coffee ×3",
+    "Snoozy Tomato ×4"
+   ]
+  },
+  "MISMAGIUS": {
+   "displayName": "Mismagius",
+   "pokedexNumber": 429,
+   "specialty": "skill",
+   "berry": "BLUK",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 14.2,
+   "skillPercentage": 3.6,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Mystical Fire (Cooking Advance S)",
+   "ingredientsLv1": [
+    "Soft Potato ×1"
+   ],
+   "ingredientsLv30": [
+    "Soft Potato ×2",
+    "Rousing Coffee ×2"
+   ],
+   "ingredientsLv60": [
+    "Soft Potato ×4",
+    "Rousing Coffee ×3",
+    "Snoozy Tomato ×4"
+   ]
+  },
+  "MONFERNO": {
+   "displayName": "Monferno",
+   "pokedexNumber": 391,
+   "specialty": "skill",
+   "berry": "CHERI",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 11.4,
+   "skillPercentage": 3.3,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Berry Burst",
+   "ingredientsLv1": [
+    "Fiery Herb ×1"
+   ],
+   "ingredientsLv30": [
+    "Fiery Herb ×2",
+    "Warming Ginger ×3"
+   ],
+   "ingredientsLv60": [
+    "Fiery Herb ×4",
+    "Warming Ginger ×4",
+    "Rousing Coffee ×3"
+   ]
+  },
+  "MR_MIME": {
+   "displayName": "Mr. Mime",
+   "pokedexNumber": 122,
+   "specialty": "ingredient",
+   "berry": "MAGO",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 21.6,
+   "skillPercentage": 3.9,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Mimic (Skill Copy)",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Soft Potato ×6",
+    "Large Leek ×4"
+   ]
+  },
+  "MUDKIP": {
+   "displayName": "Mudkip",
+   "pokedexNumber": 258,
+   "specialty": "berry",
+   "berry": "ORAN",
+   "helpSeconds": 4700,
+   "ingredientPercentage": 19.2,
+   "skillPercentage": 2.4,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Tasty Chance S",
+   "ingredientsLv1": [
+    "Greengrass Corn ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Corn ×2",
+    "Moomoo Milk ×3"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Corn ×4",
+    "Moomoo Milk ×5",
+    "Tasty Mushroom ×3"
+   ]
+  },
+  "MUNNA": {
+   "displayName": "Munna",
+   "pokedexNumber": 517,
+   "specialty": "berry",
+   "berry": "MAGO",
+   "helpSeconds": 5700,
+   "ingredientPercentage": 19.7,
+   "skillPercentage": 4.3,
+   "carrySize": 12,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Dream Shard Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Honey ×2"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Honey ×3",
+    "Rousing Coffee ×2"
+   ]
+  },
+  "MURKROW": {
+   "displayName": "Murkrow",
+   "pokedexNumber": 198,
+   "specialty": "skill",
+   "berry": "WIKI",
+   "helpSeconds": 3600,
+   "ingredientPercentage": 14.1,
+   "skillPercentage": 6.2,
+   "carrySize": 13,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Super Luck (Ingredient Draw S)",
+   "ingredientsLv1": [
+    "Rousing Coffee ×1"
+   ],
+   "ingredientsLv30": [
+    "Rousing Coffee ×2",
+    "Greengrass Soybeans ×3"
+   ],
+   "ingredientsLv60": [
+    "Rousing Coffee ×4",
+    "Greengrass Soybeans ×6",
+    "Fiery Herb ×4"
+   ]
+  },
+  "MUSHARNA": {
+   "displayName": "Musharna",
+   "pokedexNumber": 518,
+   "specialty": "berry",
+   "berry": "MAGO",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 18.8,
+   "skillPercentage": 4.1,
+   "carrySize": 24,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Dream Shard Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Honey ×2"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Honey ×3",
+    "Rousing Coffee ×2"
+   ]
+  },
+  "NATU": {
+   "displayName": "Natu",
+   "pokedexNumber": 177,
+   "specialty": "berry",
+   "berry": "MAGO",
+   "helpSeconds": 4500,
+   "ingredientPercentage": 18.5,
+   "skillPercentage": 1.6,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Soothing Cacao ×3",
+    "Fancy Apple ×5"
+   ]
+  },
+  "NINETALES": {
+   "displayName": "Ninetales",
+   "pokedexNumber": 38,
+   "specialty": "berry",
+   "berry": "LEPPA",
+   "helpSeconds": 2600,
+   "ingredientPercentage": 16.4,
+   "skillPercentage": 2.9,
+   "carrySize": 23,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Energizing Cheer S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×2",
+    "Greengrass Corn ×2"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×4",
+    "Greengrass Corn ×3",
+    "Soft Potato ×3"
+   ]
+  },
+  "NINETALES_ALOLAN": {
+   "displayName": "Ninetales (Alolan Form)",
+   "pokedexNumber": 38,
+   "specialty": "berry",
+   "berry": "RAWST",
+   "helpSeconds": 2900,
+   "ingredientPercentage": 23.1,
+   "skillPercentage": 2.8,
+   "carrySize": 20,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Extra Helpful S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×2",
+    "Greengrass Corn ×2"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×4",
+    "Greengrass Corn ×3",
+    "Soft Potato ×3"
+   ]
+  },
+  "NOIBAT": {
+   "displayName": "Noibat",
+   "pokedexNumber": 714,
+   "specialty": "skill",
+   "berry": "YACHE",
+   "helpSeconds": 5100,
+   "ingredientPercentage": 19.8,
+   "skillPercentage": 4.8,
+   "carrySize": 7,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Large Leek ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Large Leek ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "NOIVERN": {
+   "displayName": "Noivern",
+   "pokedexNumber": 715,
+   "specialty": "skill",
+   "berry": "YACHE",
+   "helpSeconds": 2700,
+   "ingredientPercentage": 19.5,
+   "skillPercentage": 4.8,
+   "carrySize": 18,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Large Leek ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Large Leek ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "ONIX": {
+   "displayName": "Onix",
+   "pokedexNumber": 95,
+   "specialty": "berry",
+   "berry": "SITRUS",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 13.2,
+   "skillPercentage": 2.3,
+   "carrySize": 22,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Bean Sausage ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Bean Sausage ×4",
+    "Soft Potato ×3"
+   ]
+  },
+  "PAWMI": {
+   "displayName": "Pawmi",
+   "pokedexNumber": 921,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 4600,
+   "ingredientPercentage": 11.1,
+   "skillPercentage": 3.6,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Moomoo Milk ×3"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Moomoo Milk ×6",
+    "Fancy Egg ×5"
+   ]
+  },
+  "PAWMO": {
+   "displayName": "Pawmo",
+   "pokedexNumber": 922,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 10.9,
+   "skillPercentage": 3.6,
+   "carrySize": 12,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Moomoo Milk ×3"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Moomoo Milk ×6",
+    "Fancy Egg ×5"
+   ]
+  },
+  "PAWMOT": {
+   "displayName": "Pawmot",
+   "pokedexNumber": 923,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 14.1,
+   "skillPercentage": 3.9,
+   "carrySize": 18,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Moomoo Milk ×3"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Moomoo Milk ×6",
+    "Fancy Egg ×5"
+   ]
+  },
+  "PERSIAN": {
+   "displayName": "Persian",
+   "pokedexNumber": 53,
+   "specialty": "skill",
+   "berry": "PERSIM",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 16.9,
+   "skillPercentage": 4.4,
+   "carrySize": 12,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Dream Shard Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Bean Sausage ×2"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Bean Sausage ×3"
+   ]
+  },
+  "PICHU": {
+   "displayName": "Pichu",
+   "pokedexNumber": 172,
+   "specialty": "berry",
+   "berry": "GREPA",
+   "helpSeconds": 4300,
+   "ingredientPercentage": 21,
+   "skillPercentage": 2.3,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Warming Ginger ×3",
+    "Fancy Egg ×3"
+   ]
+  },
+  "PIKACHU": {
+   "displayName": "Pikachu",
+   "pokedexNumber": 25,
+   "specialty": "berry",
+   "berry": "GREPA",
+   "helpSeconds": 2700,
+   "ingredientPercentage": 20.7,
+   "skillPercentage": 2.1,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Warming Ginger ×3",
+    "Fancy Egg ×3"
+   ]
+  },
+  "PIKACHU_CAPTAIN": {
+   "displayName": "Pikachu (Captain)",
+   "pokedexNumber": 25,
+   "specialty": "berry",
+   "berry": "GREPA",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 17.5,
+   "skillPercentage": 1.8,
+   "carrySize": 21,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Warming Ginger ×3",
+    "Fancy Egg ×3"
+   ]
+  },
+  "PIKACHU_HALLOWEEN": {
+   "displayName": "Pikachu (Halloween)",
+   "pokedexNumber": 25,
+   "specialty": "berry",
+   "berry": "GREPA",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 21.8,
+   "skillPercentage": 2.8,
+   "carrySize": 18,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Warming Ginger ×3",
+    "Fancy Egg ×3"
+   ]
+  },
+  "PIKACHU_HOLIDAY": {
+   "displayName": "Pikachu (Holiday)",
+   "pokedexNumber": 25,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 13.1,
+   "skillPercentage": 4.2,
+   "carrySize": 20,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Dream Shard Magnet S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Warming Ginger ×3",
+    "Fancy Egg ×3"
+   ]
+  },
+  "PINSIR": {
+   "displayName": "Pinsir",
+   "pokedexNumber": 127,
+   "specialty": "ingredient",
+   "berry": "LUM",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 21.6,
+   "skillPercentage": 3.1,
+   "carrySize": 24,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Honey ×2"
+   ],
+   "ingredientsLv30": [
+    "Honey ×5",
+    "Fancy Apple ×5"
+   ],
+   "ingredientsLv60": [
+    "Honey ×7",
+    "Fancy Apple ×8",
+    "Bean Sausage ×7"
+   ]
+  },
+  "PIPLUP": {
+   "displayName": "Piplup",
+   "pokedexNumber": 393,
+   "specialty": "berry",
+   "berry": "ORAN",
+   "helpSeconds": 4500,
+   "ingredientPercentage": 15.9,
+   "skillPercentage": 2.6,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Extra Helpful S",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Large Leek ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Large Leek ×2",
+    "Honey ×4"
+   ]
+  },
+  "PLUSLE": {
+   "displayName": "Plusle",
+   "pokedexNumber": 311,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 10.3,
+   "skillPercentage": 4.9,
+   "carrySize": 16,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Plus (Ingredient Magnet S)",
+   "ingredientsLv1": [
+    "Rousing Coffee ×1"
+   ],
+   "ingredientsLv30": [
+    "Rousing Coffee ×2",
+    "Large Leek ×2"
+   ],
+   "ingredientsLv60": [
+    "Rousing Coffee ×4",
+    "Large Leek ×3",
+    "Moomoo Milk ×6"
+   ]
+  },
+  "PRIMEAPE": {
+   "displayName": "Primeape",
+   "pokedexNumber": 57,
+   "specialty": "berry",
+   "berry": "CHERI",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 20,
+   "skillPercentage": 2.4,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Tasty Mushroom ×2",
+    "Honey ×4"
+   ]
+  },
+  "PRINPLUP": {
+   "displayName": "Prinplup",
+   "pokedexNumber": 394,
+   "specialty": "berry",
+   "berry": "ORAN",
+   "helpSeconds": 3700,
+   "ingredientPercentage": 16.3,
+   "skillPercentage": 3.5,
+   "carrySize": 15,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Extra Helpful S",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Large Leek ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Large Leek ×2",
+    "Honey ×4"
+   ]
+  },
+  "PSYDUCK": {
+   "displayName": "Psyduck",
+   "pokedexNumber": 54,
+   "specialty": "skill",
+   "berry": "ORAN",
+   "helpSeconds": 5400,
+   "ingredientPercentage": 13.6,
+   "skillPercentage": 12.6,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Fancy Apple ×4"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Fancy Apple ×6",
+    "Bean Sausage ×5"
+   ]
+  },
+  "PUMPKABOO_JUMBO": {
+   "displayName": "Pumpkaboo (Jumbo Variety)",
+   "pokedexNumber": 710,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 5600,
+   "ingredientPercentage": 12,
+   "skillPercentage": 4.9,
+   "carrySize": 21,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×2"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×5",
+    "Greengrass Soybeans ×11"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×7",
+    "Greengrass Soybeans ×18",
+    "Soft Potato ×15"
+   ]
+  },
+  "PUMPKABOO_LARGE": {
+   "displayName": "Pumpkaboo (Large Variety)",
+   "pokedexNumber": 710,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 5500,
+   "ingredientPercentage": 12,
+   "skillPercentage": 4.9,
+   "carrySize": 15,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×2"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×5",
+    "Greengrass Soybeans ×11"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×7",
+    "Greengrass Soybeans ×18",
+    "Soft Potato ×15"
+   ]
+  },
+  "PUMPKABOO_MEDIUM": {
+   "displayName": "Pumpkaboo (Medium Variety)",
+   "pokedexNumber": 710,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 5400,
+   "ingredientPercentage": 12,
+   "skillPercentage": 4.9,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×2"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×5",
+    "Greengrass Soybeans ×11"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×7",
+    "Greengrass Soybeans ×18",
+    "Soft Potato ×15"
+   ]
+  },
+  "PUMPKABOO_SMALL": {
+   "displayName": "Pumpkaboo (Small Variety)",
+   "pokedexNumber": 710,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 5300,
+   "ingredientPercentage": 12,
+   "skillPercentage": 4.9,
+   "carrySize": 7,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×2"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×5",
+    "Greengrass Soybeans ×11"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×7",
+    "Greengrass Soybeans ×18",
+    "Soft Potato ×15"
+   ]
+  },
+  "PUPITAR": {
+   "displayName": "Pupitar",
+   "pokedexNumber": 247,
+   "specialty": "ingredient",
+   "berry": "SITRUS",
+   "helpSeconds": 3600,
+   "ingredientPercentage": 24.7,
+   "skillPercentage": 4.5,
+   "carrySize": 13,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv30": [
+    "Warming Ginger ×5",
+    "Greengrass Soybeans ×5"
+   ],
+   "ingredientsLv60": [
+    "Warming Ginger ×7",
+    "Greengrass Soybeans ×8",
+    "Bean Sausage ×8"
+   ]
+  },
+  "QUAGSIRE": {
+   "displayName": "Quagsire",
+   "pokedexNumber": 195,
+   "specialty": "ingredient",
+   "berry": "ORAN",
+   "helpSeconds": 3400,
+   "ingredientPercentage": 19,
+   "skillPercentage": 3.2,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×2"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×5",
+    "Soft Potato ×6"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×7",
+    "Soft Potato ×10",
+    "Bean Sausage ×12"
+   ]
+  },
+  "QUAQUAVAL": {
+   "displayName": "Quaquaval",
+   "pokedexNumber": 914,
+   "specialty": "ingredient",
+   "berry": "CHERI",
+   "helpSeconds": 2600,
+   "ingredientPercentage": 23.2,
+   "skillPercentage": 2.4,
+   "carrySize": 19,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×5",
+    "Large Leek ×2"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×7",
+    "Large Leek ×4",
+    "Pure Oil ×6"
+   ]
+  },
+  "QUAXLY": {
+   "displayName": "Quaxly",
+   "pokedexNumber": 912,
+   "specialty": "ingredient",
+   "berry": "ORAN",
+   "helpSeconds": 4800,
+   "ingredientPercentage": 26.1,
+   "skillPercentage": 2.8,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×5",
+    "Large Leek ×2"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×7",
+    "Large Leek ×4",
+    "Pure Oil ×6"
+   ]
+  },
+  "QUAXWELL": {
+   "displayName": "Quaxwell",
+   "pokedexNumber": 913,
+   "specialty": "ingredient",
+   "berry": "ORAN",
+   "helpSeconds": 3600,
+   "ingredientPercentage": 25.9,
+   "skillPercentage": 2.7,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×5",
+    "Large Leek ×2"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×7",
+    "Large Leek ×4",
+    "Pure Oil ×6"
+   ]
+  },
+  "QUILAVA": {
+   "displayName": "Quilava",
+   "pokedexNumber": 156,
+   "specialty": "berry",
+   "berry": "LEPPA",
+   "helpSeconds": 3000,
+   "ingredientPercentage": 21.1,
+   "skillPercentage": 4.1,
+   "carrySize": 18,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Warming Ginger ×1"
+   ],
+   "ingredientsLv30": [
+    "Warming Ginger ×2",
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv60": [
+    "Warming Ginger ×4",
+    "Fiery Herb ×3",
+    "Pure Oil ×3"
+   ]
+  },
+  "RAICHU": {
+   "displayName": "Raichu",
+   "pokedexNumber": 26,
+   "specialty": "berry",
+   "berry": "GREPA",
+   "helpSeconds": 2200,
+   "ingredientPercentage": 22.4,
+   "skillPercentage": 3.2,
+   "carrySize": 21,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Warming Ginger ×3",
+    "Fancy Egg ×3"
+   ]
+  },
+  "RAIKOU": {
+   "displayName": "Raikou",
+   "pokedexNumber": 243,
+   "specialty": "skill",
+   "berry": "GREPA",
+   "helpSeconds": 2100,
+   "ingredientPercentage": 19.2,
+   "skillPercentage": 1.9,
+   "carrySize": 22,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Helper Boost",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Fiery Herb ×3",
+    "Large Leek ×2"
+   ]
+  },
+  "RALTS": {
+   "displayName": "Ralts",
+   "pokedexNumber": 280,
+   "specialty": "skill",
+   "berry": "MAGO",
+   "helpSeconds": 4800,
+   "ingredientPercentage": 14.5,
+   "skillPercentage": 4.3,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Greengrass Corn ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Greengrass Corn ×2",
+    "Large Leek ×2"
+   ]
+  },
+  "RATICATE": {
+   "displayName": "Raticate",
+   "pokedexNumber": 20,
+   "specialty": "berry",
+   "berry": "PERSIM",
+   "helpSeconds": 2950,
+   "ingredientPercentage": 23.7,
+   "skillPercentage": 3,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Greengrass Soybeans ×3",
+    "Bean Sausage ×3"
+   ]
+  },
+  "RATTATA": {
+   "displayName": "Rattata",
+   "pokedexNumber": 19,
+   "specialty": "berry",
+   "berry": "PERSIM",
+   "helpSeconds": 4900,
+   "ingredientPercentage": 23.7,
+   "skillPercentage": 3,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Greengrass Soybeans ×3",
+    "Bean Sausage ×3"
+   ]
+  },
+  "RIBOMBEE": {
+   "displayName": "Ribombee",
+   "pokedexNumber": 743,
+   "specialty": "ingredient",
+   "berry": "PECHA",
+   "helpSeconds": 2300,
+   "ingredientPercentage": 19.4,
+   "skillPercentage": 2.5,
+   "carrySize": 19,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Draw S",
+   "ingredientsLv1": [
+    "Honey ×2"
+   ],
+   "ingredientsLv30": [
+    "Honey ×5",
+    "Pure Oil ×4"
+   ],
+   "ingredientsLv60": [
+    "Honey ×7",
+    "Pure Oil ×6",
+    "Greengrass Corn ×5"
+   ]
+  },
+  "RIOLU": {
+   "displayName": "Riolu",
+   "pokedexNumber": 447,
+   "specialty": "skill",
+   "berry": "CHERI",
+   "helpSeconds": 4200,
+   "ingredientPercentage": 12.6,
+   "skillPercentage": 3.8,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Dream Shard Magnet S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Soft Potato ×2"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Soft Potato ×4",
+    "Fancy Egg ×4"
+   ]
+  },
+  "RUFFLET": {
+   "displayName": "Rufflet",
+   "pokedexNumber": 627,
+   "specialty": "skill",
+   "berry": "PAMTRE",
+   "helpSeconds": 3800,
+   "ingredientPercentage": 12.5,
+   "skillPercentage": 3.1,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Berry Burst",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Greengrass Corn ×2"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Greengrass Corn ×3",
+    "Rousing Coffee ×2"
+   ]
+  },
+  "SABLEYE": {
+   "displayName": "Sableye",
+   "pokedexNumber": 302,
+   "specialty": "skill",
+   "berry": "WIKI",
+   "helpSeconds": 3600,
+   "ingredientPercentage": 18.8,
+   "skillPercentage": 6.8,
+   "carrySize": 16,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Dream Shard Magnet S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Tasty Mushroom ×2"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Tasty Mushroom ×3",
+    "Soothing Cacao ×3"
+   ]
+  },
+  "SALAMENCE": {
+   "displayName": "Salamence",
+   "pokedexNumber": 373,
+   "specialty": "berry",
+   "berry": "YACHE",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 21.7,
+   "skillPercentage": 3.4,
+   "carrySize": 22,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Soft Potato ×1"
+   ],
+   "ingredientsLv30": [
+    "Soft Potato ×2",
+    "Warming Ginger ×3"
+   ],
+   "ingredientsLv60": [
+    "Soft Potato ×4",
+    "Warming Ginger ×4",
+    "Bean Sausage ×4"
+   ]
+  },
+  "SANDSHREW": {
+   "displayName": "Sandshrew",
+   "pokedexNumber": 27,
+   "specialty": "skill",
+   "berry": "FIGY",
+   "helpSeconds": 5300,
+   "ingredientPercentage": 10,
+   "skillPercentage": 4.6,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Draw S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×1"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×2",
+    "Greengrass Corn ×4"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×4",
+    "Greengrass Corn ×6",
+    "Soft Potato ×7"
+   ]
+  },
+  "SANDSLASH": {
+   "displayName": "Sandslash",
+   "pokedexNumber": 28,
+   "specialty": "skill",
+   "berry": "FIGY",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 10.8,
+   "skillPercentage": 4.3,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Draw S",
+   "ingredientsLv1": [
+    "Plump Pumpkin ×1"
+   ],
+   "ingredientsLv30": [
+    "Plump Pumpkin ×2",
+    "Greengrass Corn ×4"
+   ],
+   "ingredientsLv60": [
+    "Plump Pumpkin ×4",
+    "Greengrass Corn ×6",
+    "Soft Potato ×7"
+   ]
+  },
+  "SCEPTILE": {
+   "displayName": "Sceptile",
+   "pokedexNumber": 254,
+   "specialty": "skill",
+   "berry": "DURIN",
+   "helpSeconds": 2300,
+   "ingredientPercentage": 10.7,
+   "skillPercentage": 3,
+   "carrySize": 17,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Berry Burst",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Rousing Coffee ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Rousing Coffee ×3",
+    "Large Leek ×2"
+   ]
+  },
+  "SEALEO": {
+   "displayName": "Sealeo",
+   "pokedexNumber": 364,
+   "specialty": "berry",
+   "berry": "RAWST",
+   "helpSeconds": 4000,
+   "ingredientPercentage": 22.1,
+   "skillPercentage": 2.1,
+   "carrySize": 13,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Bean Sausage ×3"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Bean Sausage ×4",
+    "Warming Ginger ×4"
+   ]
+  },
+  "SHELGON": {
+   "displayName": "Shelgon",
+   "pokedexNumber": 372,
+   "specialty": "berry",
+   "berry": "YACHE",
+   "helpSeconds": 3800,
+   "ingredientPercentage": 20.6,
+   "skillPercentage": 2.7,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Soft Potato ×1"
+   ],
+   "ingredientsLv30": [
+    "Soft Potato ×2",
+    "Warming Ginger ×3"
+   ],
+   "ingredientsLv60": [
+    "Soft Potato ×4",
+    "Warming Ginger ×4",
+    "Bean Sausage ×4"
+   ]
+  },
+  "SHINX": {
+   "displayName": "Shinx",
+   "pokedexNumber": 403,
+   "specialty": "ingredient",
+   "berry": "GREPA",
+   "helpSeconds": 4400,
+   "ingredientPercentage": 18.1,
+   "skillPercentage": 1.8,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Pure Oil ×4"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Pure Oil ×7",
+    "Rousing Coffee ×5"
+   ]
+  },
+  "SHUCKLE": {
+   "displayName": "Shuckle",
+   "pokedexNumber": 213,
+   "specialty": "skill",
+   "berry": "LUM",
+   "helpSeconds": 3600,
+   "ingredientPercentage": 20.5,
+   "skillPercentage": 5.9,
+   "carrySize": 16,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Berry Juice (Energy For Everyone S)",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Rousing Coffee ×2"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Rousing Coffee ×3",
+    "Honey ×4"
+   ]
+  },
+  "SHUPPET": {
+   "displayName": "Shuppet",
+   "pokedexNumber": 353,
+   "specialty": "berry",
+   "berry": "BLUK",
+   "helpSeconds": 3900,
+   "ingredientPercentage": 17.1,
+   "skillPercentage": 2.6,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Warming Ginger ×4",
+    "Tasty Mushroom ×3"
+   ]
+  },
+  "SKELEDIRGE": {
+   "displayName": "Skeledirge",
+   "pokedexNumber": 911,
+   "specialty": "ingredient",
+   "berry": "BLUK",
+   "helpSeconds": 2700,
+   "ingredientPercentage": 26.8,
+   "skillPercentage": 6.2,
+   "carrySize": 19,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Fancy Apple ×2"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×5",
+    "Bean Sausage ×4"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×7",
+    "Bean Sausage ×6",
+    "Fiery Herb ×5"
+   ]
+  },
+  "SLAKING": {
+   "displayName": "Slaking",
+   "pokedexNumber": 289,
+   "specialty": "berry",
+   "berry": "PERSIM",
+   "helpSeconds": 3600,
+   "ingredientPercentage": 33.9,
+   "skillPercentage": 6.7,
+   "carrySize": 16,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Honey ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Honey ×4",
+    "Fancy Apple ×4"
+   ]
+  },
+  "SLAKOTH": {
+   "displayName": "Slakoth",
+   "pokedexNumber": 287,
+   "specialty": "berry",
+   "berry": "PERSIM",
+   "helpSeconds": 4900,
+   "ingredientPercentage": 21.6,
+   "skillPercentage": 1.9,
+   "carrySize": 7,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Honey ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Honey ×4",
+    "Fancy Apple ×4"
+   ]
+  },
+  "SLOWBRO": {
+   "displayName": "Slowbro",
+   "pokedexNumber": 80,
+   "specialty": "skill",
+   "berry": "ORAN",
+   "helpSeconds": 3800,
+   "ingredientPercentage": 19.7,
+   "skillPercentage": 8,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Energizing Cheer S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Slowpoke Tail ×1"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Slowpoke Tail ×2",
+    "Snoozy Tomato ×5"
+   ]
+  },
+  "SLOWKING": {
+   "displayName": "Slowking",
+   "pokedexNumber": 199,
+   "specialty": "skill",
+   "berry": "ORAN",
+   "helpSeconds": 3400,
+   "ingredientPercentage": 16.6,
+   "skillPercentage": 8.7,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Energizing Cheer S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Slowpoke Tail ×1"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Slowpoke Tail ×2",
+    "Snoozy Tomato ×5"
+   ]
+  },
+  "SLOWPOKE": {
+   "displayName": "Slowpoke",
+   "pokedexNumber": 79,
+   "specialty": "skill",
+   "berry": "ORAN",
+   "helpSeconds": 5700,
+   "ingredientPercentage": 15.1,
+   "skillPercentage": 7.8,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Energizing Cheer S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×2",
+    "Slowpoke Tail ×1"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×4",
+    "Slowpoke Tail ×2",
+    "Snoozy Tomato ×5"
+   ]
+  },
+  "SNEASEL": {
+   "displayName": "Sneasel",
+   "pokedexNumber": 215,
+   "specialty": "berry",
+   "berry": "WIKI",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 25.5,
+   "skillPercentage": 1.9,
+   "carrySize": 17,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Tasty Chance S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Fancy Egg ×2"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Fancy Egg ×3",
+    "Greengrass Soybeans ×4"
+   ]
+  },
+  "SNOVER": {
+   "displayName": "Snover",
+   "pokedexNumber": 459,
+   "specialty": "ingredient",
+   "berry": "RAWST",
+   "helpSeconds": 5600,
+   "ingredientPercentage": 25.1,
+   "skillPercentage": 4.4,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Fancy Egg ×4"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Fancy Egg ×7",
+    "Tasty Mushroom ×5"
+   ]
+  },
+  "SPHEAL": {
+   "displayName": "Spheal",
+   "pokedexNumber": 363,
+   "specialty": "berry",
+   "berry": "RAWST",
+   "helpSeconds": 5600,
+   "ingredientPercentage": 22.4,
+   "skillPercentage": 2.3,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Bean Sausage ×3"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Bean Sausage ×4",
+    "Warming Ginger ×4"
+   ]
+  },
+  "SPHEAL_HOLIDAY": {
+   "displayName": "Spheal (Holiday)",
+   "pokedexNumber": 363,
+   "specialty": "skill",
+   "berry": "RAWST",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 21.4,
+   "skillPercentage": 5,
+   "carrySize": 20,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Tasty Chance S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Bean Sausage ×3"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Bean Sausage ×4",
+    "Warming Ginger ×4"
+   ]
+  },
+  "SPIRITOMB": {
+   "displayName": "Spiritomb",
+   "pokedexNumber": 442,
+   "specialty": "ingredient",
+   "berry": "WIKI",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 19.8,
+   "skillPercentage": 3.6,
+   "carrySize": 27,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Extra Helpful S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×2"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×5",
+    "Plump Pumpkin ×3"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×7",
+    "Plump Pumpkin ×5",
+    "Large Leek ×6"
+   ]
+  },
+  "SPRIGATITO": {
+   "displayName": "Sprigatito",
+   "pokedexNumber": 906,
+   "specialty": "ingredient",
+   "berry": "DURIN",
+   "helpSeconds": 4600,
+   "ingredientPercentage": 20.8,
+   "skillPercentage": 2.3,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Soft Potato ×2"
+   ],
+   "ingredientsLv30": [
+    "Soft Potato ×5",
+    "Moomoo Milk ×6"
+   ],
+   "ingredientsLv60": [
+    "Soft Potato ×7",
+    "Moomoo Milk ×9",
+    "Warming Ginger ×8"
+   ]
+  },
+  "SQUIRTLE": {
+   "displayName": "Squirtle",
+   "pokedexNumber": 7,
+   "specialty": "ingredient",
+   "berry": "ORAN",
+   "helpSeconds": 4500,
+   "ingredientPercentage": 27.1,
+   "skillPercentage": 2,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×2"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×5",
+    "Soothing Cacao ×3"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×7",
+    "Soothing Cacao ×5",
+    "Bean Sausage ×7"
+   ]
+  },
+  "STEELIX": {
+   "displayName": "Steelix",
+   "pokedexNumber": 208,
+   "specialty": "berry",
+   "berry": "BELUE",
+   "helpSeconds": 3000,
+   "ingredientPercentage": 15.4,
+   "skillPercentage": 3.2,
+   "carrySize": 25,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Bean Sausage ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Bean Sausage ×4",
+    "Soft Potato ×3"
+   ]
+  },
+  "STUFFUL": {
+   "displayName": "Stufful",
+   "pokedexNumber": 759,
+   "specialty": "ingredient",
+   "berry": "CHERI",
+   "helpSeconds": 4100,
+   "ingredientPercentage": 22.5,
+   "skillPercentage": 1.1,
+   "carrySize": 13,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Greengrass Corn ×2"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Corn ×5",
+    "Bean Sausage ×6"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Corn ×7",
+    "Bean Sausage ×10",
+    "Fancy Egg ×9"
+   ]
+  },
+  "SUDOWOODO": {
+   "displayName": "Sudowoodo",
+   "pokedexNumber": 185,
+   "specialty": "skill",
+   "berry": "SITRUS",
+   "helpSeconds": 4000,
+   "ingredientPercentage": 21.7,
+   "skillPercentage": 7.2,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Greengrass Soybeans ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Greengrass Soybeans ×4",
+    "Tasty Mushroom ×2"
+   ]
+  },
+  "SUICUNE": {
+   "displayName": "Suicune",
+   "pokedexNumber": 245,
+   "specialty": "skill",
+   "berry": "ORAN",
+   "helpSeconds": 2700,
+   "ingredientPercentage": 27.7,
+   "skillPercentage": 2.6,
+   "carrySize": 17,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Helper Boost",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Pure Oil ×3",
+    "Greengrass Corn ×2"
+   ]
+  },
+  "SWABLU": {
+   "displayName": "Swablu",
+   "pokedexNumber": 333,
+   "specialty": "berry",
+   "berry": "PAMTRE",
+   "helpSeconds": 4200,
+   "ingredientPercentage": 17.7,
+   "skillPercentage": 3.2,
+   "carrySize": 12,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Greengrass Soybeans ×3"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Greengrass Soybeans ×4",
+    "Fancy Apple ×5"
+   ]
+  },
+  "SWALOT": {
+   "displayName": "Swalot",
+   "pokedexNumber": 317,
+   "specialty": "skill",
+   "berry": "CHESTO",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 21,
+   "skillPercentage": 7,
+   "carrySize": 19,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Dream Shard Magnet S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×2",
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×4",
+    "Tasty Mushroom ×2",
+    "Honey ×4"
+   ]
+  },
+  "SWAMPERT": {
+   "displayName": "Swampert",
+   "pokedexNumber": 260,
+   "specialty": "berry",
+   "berry": "FIGY",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 14.6,
+   "skillPercentage": 3.4,
+   "carrySize": 20,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Tasty Chance S",
+   "ingredientsLv1": [
+    "Greengrass Corn ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Corn ×2",
+    "Moomoo Milk ×3"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Corn ×4",
+    "Moomoo Milk ×5",
+    "Tasty Mushroom ×3"
+   ]
+  },
+  "SYLVEON": {
+   "displayName": "Sylveon",
+   "pokedexNumber": 700,
+   "specialty": "skill",
+   "berry": "PECHA",
+   "helpSeconds": 2600,
+   "ingredientPercentage": 17.8,
+   "skillPercentage": 4,
+   "carrySize": 15,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "TINKATINK": {
+   "displayName": "Tinkatink",
+   "pokedexNumber": 957,
+   "specialty": "berry",
+   "berry": "PECHA",
+   "helpSeconds": 4500,
+   "ingredientPercentage": 20.2,
+   "skillPercentage": 1.6,
+   "carrySize": 12,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Soothing Cacao ×3",
+    "Soft Potato ×3"
+   ]
+  },
+  "TINKATON": {
+   "displayName": "Tinkaton",
+   "pokedexNumber": 959,
+   "specialty": "berry",
+   "berry": "PECHA",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 18.5,
+   "skillPercentage": 2,
+   "carrySize": 20,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Soothing Cacao ×3",
+    "Soft Potato ×3"
+   ]
+  },
+  "TINKATUFF": {
+   "displayName": "Tinkatuff",
+   "pokedexNumber": 958,
+   "specialty": "berry",
+   "berry": "PECHA",
+   "helpSeconds": 3300,
+   "ingredientPercentage": 18.6,
+   "skillPercentage": 1.8,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength M",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Soothing Cacao ×3",
+    "Soft Potato ×3"
+   ]
+  },
+  "TOGEDEMARU": {
+   "displayName": "Togedemaru",
+   "pokedexNumber": 777,
+   "specialty": "skill",
+   "berry": "BELUE",
+   "helpSeconds": 2700,
+   "ingredientPercentage": 16.9,
+   "skillPercentage": 5.4,
+   "carrySize": 18,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 0,
+   "skill": "Nuzzle (Energizing Cheer S)",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Glossy Avocado ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Glossy Avocado ×2",
+    "Soothing Cacao ×2"
+   ]
+  },
+  "TOGEKISS": {
+   "displayName": "Togekiss",
+   "pokedexNumber": 468,
+   "specialty": "skill",
+   "berry": "PECHA",
+   "helpSeconds": 2600,
+   "ingredientPercentage": 15.8,
+   "skillPercentage": 5.3,
+   "carrySize": 16,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Metronome",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Warming Ginger ×4",
+    "Soothing Cacao ×3"
+   ]
+  },
+  "TOGEPI": {
+   "displayName": "Togepi",
+   "pokedexNumber": 175,
+   "specialty": "skill",
+   "berry": "PECHA",
+   "helpSeconds": 4800,
+   "ingredientPercentage": 15.1,
+   "skillPercentage": 4.9,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Metronome",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Warming Ginger ×4",
+    "Soothing Cacao ×3"
+   ]
+  },
+  "TOGETIC": {
+   "displayName": "Togetic",
+   "pokedexNumber": 176,
+   "specialty": "skill",
+   "berry": "PECHA",
+   "helpSeconds": 3800,
+   "ingredientPercentage": 16.3,
+   "skillPercentage": 5.6,
+   "carrySize": 10,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Metronome",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Warming Ginger ×4",
+    "Soothing Cacao ×3"
+   ]
+  },
+  "TORCHIC": {
+   "displayName": "Torchic",
+   "pokedexNumber": 255,
+   "specialty": "berry",
+   "berry": "LEPPA",
+   "helpSeconds": 4300,
+   "ingredientPercentage": 16,
+   "skillPercentage": 4.4,
+   "carrySize": 12,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×2",
+    "Greengrass Soybeans ×4"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×4",
+    "Greengrass Soybeans ×6",
+    "Pure Oil ×5"
+   ]
+  },
+  "TORTERRA": {
+   "displayName": "Torterra",
+   "pokedexNumber": 389,
+   "specialty": "skill",
+   "berry": "FIGY",
+   "helpSeconds": 2900,
+   "ingredientPercentage": 15.6,
+   "skillPercentage": 4.8,
+   "carrySize": 17,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×2",
+    "Soft Potato ×3"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×4",
+    "Soft Potato ×5",
+    "Warming Ginger ×6"
+   ]
+  },
+  "TOTODILE": {
+   "displayName": "Totodile",
+   "pokedexNumber": 158,
+   "specialty": "berry",
+   "berry": "ORAN",
+   "helpSeconds": 4500,
+   "ingredientPercentage": 25.3,
+   "skillPercentage": 5.2,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Pure Oil ×3"
+   ]
+  },
+  "TOXEL": {
+   "displayName": "Toxel",
+   "pokedexNumber": 848,
+   "specialty": "skill",
+   "berry": "CHESTO",
+   "helpSeconds": 5600,
+   "ingredientPercentage": 20.9,
+   "skillPercentage": 4.8,
+   "carrySize": 6,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Fancy Apple ×2"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Fancy Apple ×4",
+    "Large Leek ×2"
+   ]
+  },
+  "TOXICROAK": {
+   "displayName": "Toxicroak",
+   "pokedexNumber": 454,
+   "specialty": "ingredient",
+   "berry": "CHESTO",
+   "helpSeconds": 3400,
+   "ingredientPercentage": 22.9,
+   "skillPercentage": 4.3,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×5",
+    "Bean Sausage ×5"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×7",
+    "Bean Sausage ×8"
+   ]
+  },
+  "TOXTRICITY_AMPED": {
+   "displayName": "Toxtricity (Amped Form)",
+   "pokedexNumber": 849,
+   "specialty": "skill",
+   "berry": "CHESTO",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 23.9,
+   "skillPercentage": 6.4,
+   "carrySize": 18,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Plus (Ingredient Magnet S)",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Fancy Apple ×2"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Fancy Apple ×4",
+    "Large Leek ×2"
+   ]
+  },
+  "TOXTRICITY_LOW_KEY": {
+   "displayName": "Toxtricity (Low Key Form)",
+   "pokedexNumber": 849,
+   "specialty": "skill",
+   "berry": "CHESTO",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 23.9,
+   "skillPercentage": 6.4,
+   "carrySize": 18,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Minus (Cooking Power-Up S)",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Fancy Apple ×2"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Fancy Apple ×4",
+    "Large Leek ×2"
+   ]
+  },
+  "TRAPINCH": {
+   "displayName": "Trapinch",
+   "pokedexNumber": 328,
+   "specialty": "ingredient",
+   "berry": "FIGY",
+   "helpSeconds": 5000,
+   "ingredientPercentage": 15.2,
+   "skillPercentage": 3.1,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Glossy Avocado ×2"
+   ],
+   "ingredientsLv30": [
+    "Glossy Avocado ×5",
+    "Fiery Herb ×6"
+   ],
+   "ingredientsLv60": [
+    "Glossy Avocado ×7",
+    "Fiery Herb ×9",
+    "Greengrass Soybeans ×12"
+   ]
+  },
+  "TREECKO": {
+   "displayName": "Treecko",
+   "pokedexNumber": 252,
+   "specialty": "skill",
+   "berry": "DURIN",
+   "helpSeconds": 4500,
+   "ingredientPercentage": 17.2,
+   "skillPercentage": 3.5,
+   "carrySize": 8,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Berry Burst",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Rousing Coffee ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Rousing Coffee ×3",
+    "Large Leek ×2"
+   ]
+  },
+  "TURTWIG": {
+   "displayName": "Turtwig",
+   "pokedexNumber": 387,
+   "specialty": "skill",
+   "berry": "DURIN",
+   "helpSeconds": 4500,
+   "ingredientPercentage": 13.2,
+   "skillPercentage": 4.1,
+   "carrySize": 12,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 2,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×2",
+    "Soft Potato ×3"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×4",
+    "Soft Potato ×5",
+    "Warming Ginger ×6"
+   ]
+  },
+  "TYPHLOSION": {
+   "displayName": "Typhlosion",
+   "pokedexNumber": 157,
+   "specialty": "berry",
+   "berry": "LEPPA",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 20.8,
+   "skillPercentage": 3.9,
+   "carrySize": 23,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Warming Ginger ×1"
+   ],
+   "ingredientsLv30": [
+    "Warming Ginger ×2",
+    "Fiery Herb ×2"
+   ],
+   "ingredientsLv60": [
+    "Warming Ginger ×4",
+    "Fiery Herb ×3",
+    "Pure Oil ×3"
+   ]
+  },
+  "TYRANITAR": {
+   "displayName": "Tyranitar",
+   "pokedexNumber": 248,
+   "specialty": "ingredient",
+   "berry": "WIKI",
+   "helpSeconds": 2700,
+   "ingredientPercentage": 26.6,
+   "skillPercentage": 5.2,
+   "carrySize": 19,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Warming Ginger ×2"
+   ],
+   "ingredientsLv30": [
+    "Warming Ginger ×5",
+    "Greengrass Soybeans ×5"
+   ],
+   "ingredientsLv60": [
+    "Warming Ginger ×7",
+    "Greengrass Soybeans ×8",
+    "Bean Sausage ×8"
+   ]
+  },
+  "TYRANTRUM": {
+   "displayName": "Tyrantrum",
+   "pokedexNumber": 697,
+   "specialty": "berry",
+   "berry": "SITRUS",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 17.8,
+   "skillPercentage": 2.9,
+   "carrySize": 23,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Fancy Apple ×3"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Fancy Apple ×4",
+    "Soft Potato ×3"
+   ]
+  },
+  "TYRUNT": {
+   "displayName": "Tyrunt",
+   "pokedexNumber": 696,
+   "specialty": "berry",
+   "berry": "SITRUS",
+   "helpSeconds": 5200,
+   "ingredientPercentage": 20.3,
+   "skillPercentage": 2.4,
+   "carrySize": 11,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Cooking Power-Up S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Fancy Apple ×3"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Fancy Apple ×4",
+    "Soft Potato ×3"
+   ]
+  },
+  "UMBREON": {
+   "displayName": "Umbreon",
+   "pokedexNumber": 197,
+   "specialty": "skill",
+   "berry": "WIKI",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 21.9,
+   "skillPercentage": 10.1,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Moonlight (Charge Energy S)",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "VAPOREON": {
+   "displayName": "Vaporeon",
+   "pokedexNumber": 134,
+   "specialty": "skill",
+   "berry": "ORAN",
+   "helpSeconds": 3100,
+   "ingredientPercentage": 21.2,
+   "skillPercentage": 6.1,
+   "carrySize": 13,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×1"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×2",
+    "Soothing Cacao ×1"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×4",
+    "Soothing Cacao ×2",
+    "Bean Sausage ×3"
+   ]
+  },
+  "VENUSAUR": {
+   "displayName": "Venusaur",
+   "pokedexNumber": 3,
+   "specialty": "ingredient",
+   "berry": "DURIN",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 26.6,
+   "skillPercentage": 2.1,
+   "carrySize": 17,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Honey ×2"
+   ],
+   "ingredientsLv30": [
+    "Honey ×5",
+    "Snoozy Tomato ×4"
+   ],
+   "ingredientsLv60": [
+    "Honey ×7",
+    "Snoozy Tomato ×7",
+    "Soft Potato ×6"
+   ]
+  },
+  "VIBRAVA": {
+   "displayName": "Vibrava",
+   "pokedexNumber": 329,
+   "specialty": "ingredient",
+   "berry": "FIGY",
+   "helpSeconds": 3700,
+   "ingredientPercentage": 15.5,
+   "skillPercentage": 3.4,
+   "carrySize": 12,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Glossy Avocado ×2"
+   ],
+   "ingredientsLv30": [
+    "Glossy Avocado ×5",
+    "Fiery Herb ×6"
+   ],
+   "ingredientsLv60": [
+    "Glossy Avocado ×7",
+    "Fiery Herb ×9",
+    "Greengrass Soybeans ×12"
+   ]
+  },
+  "VICTREEBEL": {
+   "displayName": "Victreebel",
+   "pokedexNumber": 71,
+   "specialty": "ingredient",
+   "berry": "DURIN",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 23.3,
+   "skillPercentage": 3.9,
+   "carrySize": 17,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Soft Potato ×6",
+    "Large Leek ×4"
+   ]
+  },
+  "VIGOROTH": {
+   "displayName": "Vigoroth",
+   "pokedexNumber": 288,
+   "specialty": "berry",
+   "berry": "PERSIM",
+   "helpSeconds": 3200,
+   "ingredientPercentage": 20.4,
+   "skillPercentage": 1.5,
+   "carrySize": 9,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×1"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×2",
+    "Honey ×2"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×4",
+    "Honey ×4",
+    "Fancy Apple ×4"
+   ]
+  },
+  "VIKAVOLT": {
+   "displayName": "Vikavolt",
+   "pokedexNumber": 738,
+   "specialty": "ingredient",
+   "berry": "LUM",
+   "helpSeconds": 2800,
+   "ingredientPercentage": 19.4,
+   "skillPercentage": 5.1,
+   "carrySize": 19,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Charge Strength S",
+   "ingredientsLv1": [
+    "Rousing Coffee ×2"
+   ],
+   "ingredientsLv30": [
+    "Rousing Coffee ×5",
+    "Tasty Mushroom ×4"
+   ],
+   "ingredientsLv60": [
+    "Rousing Coffee ×7",
+    "Tasty Mushroom ×7",
+    "Honey ×11"
+   ]
+  },
+  "VULPIX": {
+   "displayName": "Vulpix",
+   "pokedexNumber": 37,
+   "specialty": "berry",
+   "berry": "LEPPA",
+   "helpSeconds": 4700,
+   "ingredientPercentage": 16.8,
+   "skillPercentage": 3.2,
+   "carrySize": 13,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Energizing Cheer S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×2",
+    "Greengrass Corn ×2"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×4",
+    "Greengrass Corn ×3",
+    "Soft Potato ×3"
+   ]
+  },
+  "VULPIX_ALOLAN": {
+   "displayName": "Vulpix (Alolan Form)",
+   "pokedexNumber": 37,
+   "specialty": "berry",
+   "berry": "RAWST",
+   "helpSeconds": 5600,
+   "ingredientPercentage": 23,
+   "skillPercentage": 2.8,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Extra Helpful S",
+   "ingredientsLv1": [
+    "Greengrass Soybeans ×1"
+   ],
+   "ingredientsLv30": [
+    "Greengrass Soybeans ×2",
+    "Greengrass Corn ×2"
+   ],
+   "ingredientsLv60": [
+    "Greengrass Soybeans ×4",
+    "Greengrass Corn ×3",
+    "Soft Potato ×3"
+   ]
+  },
+  "WALREIN": {
+   "displayName": "Walrein",
+   "pokedexNumber": 365,
+   "specialty": "berry",
+   "berry": "RAWST",
+   "helpSeconds": 3000,
+   "ingredientPercentage": 22.3,
+   "skillPercentage": 2.2,
+   "carrySize": 18,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Pure Oil ×1"
+   ],
+   "ingredientsLv30": [
+    "Pure Oil ×2",
+    "Bean Sausage ×3"
+   ],
+   "ingredientsLv60": [
+    "Pure Oil ×4",
+    "Bean Sausage ×4",
+    "Warming Ginger ×4"
+   ]
+  },
+  "WARTORTLE": {
+   "displayName": "Wartortle",
+   "pokedexNumber": 8,
+   "specialty": "ingredient",
+   "berry": "ORAN",
+   "helpSeconds": 3400,
+   "ingredientPercentage": 27.1,
+   "skillPercentage": 2,
+   "carrySize": 14,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Moomoo Milk ×2"
+   ],
+   "ingredientsLv30": [
+    "Moomoo Milk ×5",
+    "Soothing Cacao ×3"
+   ],
+   "ingredientsLv60": [
+    "Moomoo Milk ×7",
+    "Soothing Cacao ×5",
+    "Bean Sausage ×7"
+   ]
+  },
+  "WEAVILE": {
+   "displayName": "Weavile",
+   "pokedexNumber": 461,
+   "specialty": "berry",
+   "berry": "WIKI",
+   "helpSeconds": 2700,
+   "ingredientPercentage": 25.2,
+   "skillPercentage": 1.8,
+   "carrySize": 21,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Tasty Chance S",
+   "ingredientsLv1": [
+    "Bean Sausage ×1"
+   ],
+   "ingredientsLv30": [
+    "Bean Sausage ×2",
+    "Fancy Egg ×2"
+   ],
+   "ingredientsLv60": [
+    "Bean Sausage ×4",
+    "Fancy Egg ×3",
+    "Greengrass Soybeans ×4"
+   ]
+  },
+  "WEEPINBELL": {
+   "displayName": "Weepinbell",
+   "pokedexNumber": 70,
+   "specialty": "ingredient",
+   "berry": "DURIN",
+   "helpSeconds": 3800,
+   "ingredientPercentage": 23.5,
+   "skillPercentage": 4,
+   "carrySize": 12,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Snoozy Tomato ×2"
+   ],
+   "ingredientsLv30": [
+    "Snoozy Tomato ×5",
+    "Soft Potato ×4"
+   ],
+   "ingredientsLv60": [
+    "Snoozy Tomato ×7",
+    "Soft Potato ×6",
+    "Large Leek ×4"
+   ]
+  },
+  "WHIMSICOTT": {
+   "displayName": "Whimsicott",
+   "pokedexNumber": 547,
+   "specialty": "ingredient",
+   "berry": "PECHA",
+   "helpSeconds": 2400,
+   "ingredientPercentage": 19.9,
+   "skillPercentage": 3.8,
+   "carrySize": 17,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Snackable Nuts ×2"
+   ],
+   "ingredientsLv30": [
+    "Snackable Nuts ×5",
+    "Glossy Avocado ×3"
+   ],
+   "ingredientsLv60": [
+    "Snackable Nuts ×7",
+    "Glossy Avocado ×5",
+    "Snoozy Tomato ×7"
+   ]
+  },
+  "WIGGLYTUFF": {
+   "displayName": "Wigglytuff",
+   "pokedexNumber": 40,
+   "specialty": "skill",
+   "berry": "PECHA",
+   "helpSeconds": 2750,
+   "ingredientPercentage": 19.1,
+   "skillPercentage": 4,
+   "carrySize": 22,
+   "previousEvolutions": 2,
+   "remainingEvolutions": 0,
+   "skill": "Energy For Everyone S",
+   "ingredientsLv1": [
+    "Honey ×1"
+   ],
+   "ingredientsLv30": [
+    "Honey ×2",
+    "Pure Oil ×2"
+   ],
+   "ingredientsLv60": [
+    "Honey ×4",
+    "Pure Oil ×3",
+    "Soothing Cacao ×2"
+   ]
+  },
+  "WOBBUFFET": {
+   "displayName": "Wobbuffet",
+   "pokedexNumber": 202,
+   "specialty": "skill",
+   "berry": "MAGO",
+   "helpSeconds": 3500,
+   "ingredientPercentage": 21.1,
+   "skillPercentage": 8.2,
+   "carrySize": 16,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Energizing Cheer S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Tasty Mushroom ×2",
+    "Pure Oil ×3"
+   ]
+  },
+  "WOOPER": {
+   "displayName": "Wooper",
+   "pokedexNumber": 194,
+   "specialty": "ingredient",
+   "berry": "ORAN",
+   "helpSeconds": 5900,
+   "ingredientPercentage": 20.1,
+   "skillPercentage": 3.8,
+   "carrySize": 10,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Tasty Mushroom ×2"
+   ],
+   "ingredientsLv30": [
+    "Tasty Mushroom ×5",
+    "Soft Potato ×6"
+   ],
+   "ingredientsLv60": [
+    "Tasty Mushroom ×7",
+    "Soft Potato ×10",
+    "Bean Sausage ×12"
+   ]
+  },
+  "WOOPER_PALDEAN": {
+   "displayName": "Wooper (Paldean Form)",
+   "pokedexNumber": 194,
+   "specialty": "ingredient",
+   "berry": "CHESTO",
+   "helpSeconds": 6400,
+   "ingredientPercentage": 20.9,
+   "skillPercentage": 5.6,
+   "carrySize": 9,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Charge Energy S",
+   "ingredientsLv1": [
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv30": [
+    "Soothing Cacao ×5",
+    "Rousing Coffee ×4"
+   ],
+   "ingredientsLv60": [
+    "Soothing Cacao ×7",
+    "Rousing Coffee ×7",
+    "Soft Potato ×9"
+   ]
+  },
+  "WYNAUT": {
+   "displayName": "Wynaut",
+   "pokedexNumber": 360,
+   "specialty": "skill",
+   "berry": "MAGO",
+   "helpSeconds": 5800,
+   "ingredientPercentage": 21.3,
+   "skillPercentage": 6.9,
+   "carrySize": 7,
+   "previousEvolutions": 0,
+   "remainingEvolutions": 1,
+   "skill": "Energizing Cheer S",
+   "ingredientsLv1": [
+    "Fancy Apple ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Apple ×2",
+    "Tasty Mushroom ×1"
+   ],
+   "ingredientsLv60": [
+    "Fancy Apple ×4",
+    "Tasty Mushroom ×2",
+    "Pure Oil ×3"
+   ]
+  },
+  "XATU": {
+   "displayName": "Xatu",
+   "pokedexNumber": 178,
+   "specialty": "berry",
+   "berry": "MAGO",
+   "helpSeconds": 2500,
+   "ingredientPercentage": 19.1,
+   "skillPercentage": 2.5,
+   "carrySize": 19,
+   "previousEvolutions": 1,
+   "remainingEvolutions": 0,
+   "skill": "Ingredient Magnet S",
+   "ingredientsLv1": [
+    "Fancy Egg ×1"
+   ],
+   "ingredientsLv30": [
+    "Fancy Egg ×2",
+    "Soothing Cacao ×2"
+   ],
+   "ingredientsLv60": [
+    "Fancy Egg ×4",
+    "Soothing Cacao ×3",
+    "Fancy Apple ×5"
+   ]
+  }
+ },
+ "skills": {
+  "Aura Sphere (Dream Shard Magnet S)": {
+   "maxLevel": 8,
+   "effects": {
+    "dreamShards (dream shards)": [
+     240,
+     340,
+     480,
+     670,
+     920,
+     1260,
+     1800,
+     2500
+    ],
+    "strength (strength)": [
+     200,
+     285,
+     393,
+     542,
+     748,
+     1033,
+     1501,
+     2042
+    ]
+   }
+  },
+  "Bad Dreams (Charge Strength M)": {
+   "maxLevel": 7,
+   "effects": {
+    "strength (strength)": [
+     2640,
+     3753,
+     5178,
+     7149,
+     9870,
+     13638,
+     18515
+    ]
+   }
+  },
+  "Berry Burst": {
+   "maxLevel": 6,
+   "effects": {
+    "berries (berries)": [
+     11,
+     14,
+     21,
+     24,
+     27,
+     30
+    ]
+   }
+  },
+  "Berry Juice (Energy For Everyone S)": {
+   "maxLevel": 6,
+   "effects": {
+    "energy (energy)": [
+     5,
+     7,
+     9,
+     11.4,
+     15,
+     18.1
+    ],
+    "juice (items)": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "Bulk Up (Cooking Assist S)": {
+   "maxLevel": 7,
+   "effects": {
+    "critChance (crit chance)": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     5
+    ],
+    "ingredients (ingredients)": [
+     6,
+     8,
+     11,
+     14,
+     17,
+     21,
+     24
+    ]
+   }
+  },
+  "Charge Energy S": {
+   "maxLevel": 6,
+   "effects": {
+    "energy (energy)": [
+     12,
+     16.2,
+     21.2,
+     26.6,
+     33.6,
+     43.4
+    ]
+   }
+  },
+  "Charge Strength M": {
+   "maxLevel": 7,
+   "effects": {
+    "strength (strength)": [
+     880,
+     1251,
+     1726,
+     2383,
+     3290,
+     4546,
+     6858
+    ]
+   }
+  },
+  "Charge Strength S": {
+   "maxLevel": 7,
+   "effects": {
+    "high (strength)": [
+     800,
+     1138,
+     1570,
+     2166,
+     2992,
+     4132,
+     6424
+    ],
+    "low (strength)": [
+     200,
+     285,
+     393,
+     542,
+     748,
+     1033,
+     1606
+    ],
+    "mean (strength)": [
+     500,
+     711.5,
+     981.5,
+     1354,
+     1870,
+     2582.5,
+     4015
+    ]
+   }
+  },
+  "Cooking Power-Up S": {
+   "maxLevel": 7,
+   "effects": {
+    "potSize (pot size)": [
+     7,
+     10,
+     12,
+     17,
+     22,
+     27,
+     31
+    ]
+   }
+  },
+  "Disguise (Berry Burst)": {
+   "maxLevel": 6,
+   "effects": {
+    "berries (berries)": [
+     8,
+     10,
+     15,
+     17,
+     19,
+     21
+    ]
+   }
+  },
+  "Draco Meteor (Berry Burst)": {
+   "maxLevel": 6,
+   "effects": {
+    "paired (berries)": [
+     14,
+     25,
+     35,
+     46,
+     52,
+     58
+    ],
+    "solo (berries)": [
+     12,
+     21,
+     29,
+     38,
+     43,
+     48
+    ]
+   }
+  },
+  "Dream Shard Magnet S": {
+   "maxLevel": 8,
+   "effects": {
+    "dreamShards (dream shards)": [
+     240,
+     340,
+     480,
+     670,
+     920,
+     1260,
+     1800,
+     2500
+    ]
+   }
+  },
+  "Energizing Cheer S": {
+   "maxLevel": 6,
+   "effects": {
+    "energy (energy)": [
+     12,
+     15,
+     20,
+     25,
+     33,
+     44
+    ]
+   }
+  },
+  "Energy For Everyone S": {
+   "maxLevel": 6,
+   "effects": {
+    "energy (energy)": [
+     5,
+     7,
+     9,
+     11.4,
+     15,
+     18.1
+    ]
+   }
+  },
+  "Extra Helpful S": {
+   "maxLevel": 7,
+   "effects": {
+    "helps (helps)": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "Heal Pulse (Energizing Cheer S)": {
+   "maxLevel": 6,
+   "effects": {
+    "energy (energy)": [
+     6,
+     8,
+     10,
+     13,
+     17,
+     22
+    ],
+    "pairedHelps (helps)": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     3
+    ],
+    "soloHelps (helps)": [
+     1,
+     2,
+     2,
+     3,
+     4,
+     4
+    ]
+   }
+  },
+  "Helper Boost": {
+   "maxLevel": 6,
+   "effects": {
+    "helps (helps)": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     5
+    ]
+   }
+  },
+  "Hyper Cutter (Ingredient Draw S)": {
+   "maxLevel": 7,
+   "effects": {
+    "ingredients (ingredients)": [
+     5,
+     6,
+     8,
+     11,
+     13,
+     16,
+     18
+    ]
+   }
+  },
+  "Ingredient Draw S": {
+   "maxLevel": 7,
+   "effects": {
+    "ingredients (ingredients)": [
+     5,
+     6,
+     8,
+     11,
+     13,
+     16,
+     18
+    ]
+   }
+  },
+  "Ingredient Magnet S": {
+   "maxLevel": 7,
+   "effects": {
+    "ingredients (ingredients)": [
+     6,
+     8,
+     11,
+     14,
+     17,
+     21,
+     24
+    ]
+   }
+  },
+  "Lunar Blessing (Energy For Everyone S)": {
+   "maxLevel": 6,
+   "effects": {
+    "energy (energy)": [
+     3,
+     4,
+     5,
+     7,
+     9,
+     11
+    ],
+    "selfBerries (berries)": [
+     5,
+     9,
+     13,
+     17,
+     21,
+     25
+    ],
+    "teamBerries (berries)": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "Metronome": {
+   "maxLevel": 7,
+   "effects": {}
+  },
+  "Mimic (Skill Copy)": {
+   "maxLevel": 7,
+   "effects": {}
+  },
+  "Minus (Cooking Power-Up S)": {
+   "maxLevel": 7,
+   "effects": {
+    "paired (energy)": [
+     8,
+     10,
+     13,
+     17,
+     23,
+     30,
+     35
+    ],
+    "solo (pot size)": [
+     5,
+     7,
+     9,
+     12,
+     16,
+     20,
+     24
+    ]
+   }
+  },
+  "Moonlight (Charge Energy S)": {
+   "maxLevel": 6,
+   "effects": {
+    "energy (energy)": [
+     12,
+     16.2,
+     21.2,
+     26.6,
+     33.6,
+     43.4
+    ]
+   }
+  },
+  "Mystical Fire (Cooking Advance S)": {
+   "maxLevel": 7,
+   "effects": {
+    "potSize (pot size)": [
+     7,
+     10,
+     12,
+     17,
+     22,
+     27,
+     31
+    ],
+    "tastyChance (crit chance)": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "Nuzzle (Energizing Cheer S)": {
+   "maxLevel": 6,
+   "effects": {
+    "energy (energy)": [
+     9,
+     12,
+     16,
+     20,
+     27,
+     35
+    ],
+    "skillHelps (skill helps)": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "Plus (Ingredient Magnet S)": {
+   "maxLevel": 7,
+   "effects": {
+    "paired (ingredients)": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "solo (ingredients)": [
+     5,
+     7,
+     9,
+     11,
+     13,
+     16,
+     18
+    ]
+   }
+  },
+  "Present (Ingredient Magnet S)": {
+   "maxLevel": 7,
+   "effects": {
+    "candy (candy)": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "ingredients (ingredients)": [
+     4,
+     6,
+     8,
+     10,
+     12,
+     15,
+     17
+    ]
+   }
+  },
+  "Psystrike (Berry Zone)": {
+   "maxLevel": 6,
+   "effects": {
+    "berryZone (berry zone)": [
+     0.6,
+     0.8,
+     1,
+     1.2,
+     1.6,
+     2
+    ],
+    "strength (strength)": [
+     1408,
+     2002,
+     2762,
+     3813,
+     5264,
+     7274
+    ]
+   }
+  },
+  "Stockpile (Charge Strength S)": {
+   "maxLevel": 7,
+   "effects": {
+    "strength (strength)": [
+     600,
+     853,
+     1177,
+     1625,
+     2243,
+     3099,
+     4497
+    ]
+   }
+  },
+  "Super Luck (Ingredient Draw S)": {
+   "maxLevel": 7,
+   "effects": {
+    "dreamShards (dream shards)": [
+     500,
+     720,
+     1030,
+     1440,
+     2000,
+     2800,
+     4000
+    ],
+    "ingredients (ingredients)": [
+     5,
+     6,
+     8,
+     11,
+     13,
+     16,
+     18
+    ]
+   }
+  },
+  "Tasty Chance S": {
+   "maxLevel": 6,
+   "effects": {
+    "critChance (crit chance)": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     10
+    ]
+   }
+  },
+  "Transform (Skill Copy)": {
+   "maxLevel": 7,
+   "effects": {}
+  },
+  "Versatile": {
+   "maxLevel": 8,
+   "effects": {
+    "candy (candy)": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "berries": {
+  "BELUE": {
+   "type": "steel",
+   "value": 33
+  },
+  "BLUK": {
+   "type": "ghost",
+   "value": 26
+  },
+  "CHERI": {
+   "type": "fighting",
+   "value": 27
+  },
+  "CHESTO": {
+   "type": "poison",
+   "value": 32
+  },
+  "DURIN": {
+   "type": "grass",
+   "value": 30
+  },
+  "FIGY": {
+   "type": "ground",
+   "value": 29
+  },
+  "GREPA": {
+   "type": "electric",
+   "value": 25
+  },
+  "LEPPA": {
+   "type": "fire",
+   "value": 27
+  },
+  "LUM": {
+   "type": "bug",
+   "value": 24
+  },
+  "MAGO": {
+   "type": "psychic",
+   "value": 26
+  },
+  "ORAN": {
+   "type": "water",
+   "value": 31
+  },
+  "PAMTRE": {
+   "type": "flying",
+   "value": 24
+  },
+  "PECHA": {
+   "type": "fairy",
+   "value": 26
+  },
+  "PERSIM": {
+   "type": "normal",
+   "value": 28
+  },
+  "RAWST": {
+   "type": "ice",
+   "value": 32
+  },
+  "SITRUS": {
+   "type": "rock",
+   "value": 30
+  },
+  "WIKI": {
+   "type": "dark",
+   "value": 31
+  },
+  "YACHE": {
+   "type": "dragon",
+   "value": 35
+  }
+ },
+ "ingredients": {
+  "Bean Sausage": {
+   "name": "Sausage",
+   "value": 103
+  },
+  "Fancy Apple": {
+   "name": "Apple",
+   "value": 90
+  },
+  "Fancy Egg": {
+   "name": "Egg",
+   "value": 115
+  },
+  "Fiery Herb": {
+   "name": "Herb",
+   "value": 130
+  },
+  "Glossy Avocado": {
+   "name": "Avocado",
+   "value": 162
+  },
+  "Greengrass Corn": {
+   "name": "Corn",
+   "value": 140
+  },
+  "Greengrass Soybeans": {
+   "name": "Soybean",
+   "value": 100
+  },
+  "Honey": {
+   "name": "Honey",
+   "value": 101
+  },
+  "Large Leek": {
+   "name": "Leek",
+   "value": 185
+  },
+  "Moomoo Milk": {
+   "name": "Milk",
+   "value": 98
+  },
+  "Plump Pumpkin": {
+   "name": "Pumpkin",
+   "value": 250
+  },
+  "Pure Oil": {
+   "name": "Oil",
+   "value": 121
+  },
+  "Rousing Coffee": {
+   "name": "Coffee",
+   "value": 153
+  },
+  "Slowpoke Tail": {
+   "name": "Tail",
+   "value": 342
+  },
+  "Snackable Nuts": {
+   "name": "Nut",
+   "value": 112
+  },
+  "Snoozy Tomato": {
+   "name": "Tomato",
+   "value": 110
+  },
+  "Soft Potato": {
+   "name": "Potato",
+   "value": 124
+  },
+  "Soothing Cacao": {
+   "name": "Cacao",
+   "value": 151
+  },
+  "Tasty Mushroom": {
+   "name": "Mushroom",
+   "value": 167
+  },
+  "Warming Ginger": {
+   "name": "Ginger",
+   "value": 109
+  }
+ },
+ "recipes": {
+  "curry": {
+   "\"Bounce\" Curry Udon": {
+    "type": "curry",
+    "bonus": 78,
+    "ingredients": [
+     "Warming Ginger ×39",
+     "Tasty Mushroom ×31",
+     "Fiery Herb ×22",
+     "Bean Sausage ×20"
+    ]
+   },
+   "\"Bulk Up\" Bean Curry": {
+    "type": "curry",
+    "bonus": 20.51,
+    "ingredients": [
+     "Greengrass Soybeans ×12",
+     "Bean Sausage ×6",
+     "Fiery Herb ×4",
+     "Fancy Egg ×4"
+    ]
+   },
+   "\"Cut\" Sukiyaki Curry": {
+    "type": "curry",
+    "bonus": 61,
+    "ingredients": [
+     "Large Leek ×27",
+     "Bean Sausage ×26",
+     "Honey ×26",
+     "Fancy Egg ×22"
+    ]
+   },
+   "\"Dizzy Punch\" Spicy Curry": {
+    "type": "curry",
+    "bonus": 35,
+    "ingredients": [
+     "Rousing Coffee ×11",
+     "Fiery Herb ×11",
+     "Honey ×11"
+    ]
+   },
+   "\"Dream Eater\" Butter Curry": {
+    "type": "curry",
+    "bonus": 35,
+    "ingredients": [
+     "Soft Potato ×18",
+     "Snoozy Tomato ×15",
+     "Soothing Cacao ×12",
+     "Moomoo Milk ×10"
+    ]
+   },
+   "\"Drought\" Katsu Curry": {
+    "type": "curry",
+    "bonus": 18.77,
+    "ingredients": [
+     "Bean Sausage ×10",
+     "Pure Oil ×5"
+    ]
+   },
+   "\"Egg Bomb\" Curry": {
+    "type": "curry",
+    "bonus": 25,
+    "ingredients": [
+     "Honey ×12",
+     "Fancy Apple ×11",
+     "Fancy Egg ×8",
+     "Soft Potato ×4"
+    ]
+   },
+   "\"Hidden Power\" Perk-Up Stew": {
+    "type": "curry",
+    "bonus": 61,
+    "ingredients": [
+     "Greengrass Soybeans ×28",
+     "Snoozy Tomato ×25",
+     "Tasty Mushroom ×23",
+     "Rousing Coffee ×16"
+    ]
+   },
+   "\"Inferno\" Corn Keema Curry": {
+    "type": "curry",
+    "bonus": 48,
+    "ingredients": [
+     "Fiery Herb ×27",
+     "Bean Sausage ×24",
+     "Greengrass Corn ×14",
+     "Warming Ginger ×12"
+    ]
+   },
+   "\"Limber\" Corn Stew": {
+    "type": "curry",
+    "bonus": 25,
+    "ingredients": [
+     "Greengrass Corn ×14",
+     "Moomoo Milk ×8",
+     "Soft Potato ×8"
+    ]
+   },
+   "\"Overgrow\" Avocado Gratin": {
+    "type": "curry",
+    "bonus": 78,
+    "ingredients": [
+     "Glossy Avocado ×22",
+     "Soft Potato ×20",
+     "Moomoo Milk ×41",
+     "Pure Oil ×32"
+    ]
+   },
+   "\"Role Play\" Pumpkaboo Stew": {
+    "type": "curry",
+    "bonus": 48,
+    "ingredients": [
+     "Plump Pumpkin ×10",
+     "Bean Sausage ×16",
+     "Soft Potato ×18",
+     "Tasty Mushroom ×25"
+    ]
+   },
+   "\"Seed Bomb\" Naan and Curry": {
+    "type": "curry",
+    "bonus": 25,
+    "ingredients": [
+     "Snackable Nuts ×15",
+     "Plump Pumpkin ×12",
+     "Greengrass Corn ×12"
+    ]
+   },
+   "\"Solar Power\" Tomato Curry": {
+    "type": "curry",
+    "bonus": 18.77,
+    "ingredients": [
+     "Snoozy Tomato ×10",
+     "Fiery Herb ×5"
+    ]
+   },
+   "\"Spore\" Mushroom Curry": {
+    "type": "curry",
+    "bonus": 20.51,
+    "ingredients": [
+     "Tasty Mushroom ×14",
+     "Soft Potato ×9"
+    ]
+   },
+   "Beanburger Curry": {
+    "type": "curry",
+    "bonus": 18.7,
+    "ingredients": [
+     "Bean Sausage ×7"
+    ]
+   },
+   "Fancy Apple Curry": {
+    "type": "curry",
+    "bonus": 18.7,
+    "ingredients": [
+     "Fancy Apple ×7"
+    ]
+   },
+   "Greengrass Curry Bun": {
+    "type": "curry",
+    "bonus": 48,
+    "ingredients": [
+     "Warming Ginger ×20",
+     "Fiery Herb ×20",
+     "Greengrass Soybeans ×8",
+     "Pure Oil ×15"
+    ]
+   },
+   "Grilled Tail Curry": {
+    "type": "curry",
+    "bonus": 25,
+    "ingredients": [
+     "Slowpoke Tail ×8",
+     "Fiery Herb ×25"
+    ]
+   },
+   "Hearty Cheeseburger Curry": {
+    "type": "curry",
+    "bonus": 18.77,
+    "ingredients": [
+     "Moomoo Milk ×8",
+     "Bean Sausage ×8"
+    ]
+   },
+   "Melty Omelette Curry": {
+    "type": "curry",
+    "bonus": 18.77,
+    "ingredients": [
+     "Fancy Egg ×10",
+     "Snoozy Tomato ×6"
+    ]
+   },
+   "Mild Honey Curry": {
+    "type": "curry",
+    "bonus": 18.7,
+    "ingredients": [
+     "Honey ×7"
+    ]
+   },
+   "Ninja Curry": {
+    "type": "curry",
+    "bonus": 48,
+    "ingredients": [
+     "Greengrass Soybeans ×24",
+     "Bean Sausage ×9",
+     "Large Leek ×12",
+     "Tasty Mushroom ×5"
+    ]
+   },
+   "Simple Chowder": {
+    "type": "curry",
+    "bonus": 18.7,
+    "ingredients": [
+     "Moomoo Milk ×7"
+    ]
+   },
+   "Soft Potato Chowder": {
+    "type": "curry",
+    "bonus": 20.51,
+    "ingredients": [
+     "Moomoo Milk ×10",
+     "Soft Potato ×8",
+     "Tasty Mushroom ×4"
+    ]
+   },
+   "Spicy Leek Curry": {
+    "type": "curry",
+    "bonus": 25,
+    "ingredients": [
+     "Large Leek ×14",
+     "Warming Ginger ×10",
+     "Fiery Herb ×8"
+    ]
+   }
+  },
+  "salad": {
+   "\"Apple Acid\" Yogurt-Dressed Salad": {
+    "type": "salad",
+    "bonus": 78,
+    "ingredients": [
+     "Fancy Egg ×35",
+     "Fancy Apple ×28",
+     "Snoozy Tomato ×23",
+     "Moomoo Milk ×18"
+    ]
+   },
+   "\"Bulldoze\" Guacamole and Chips": {
+    "type": "salad",
+    "bonus": 78,
+    "ingredients": [
+     "Glossy Avocado ×28",
+     "Greengrass Corn ×25",
+     "Fiery Herb ×30",
+     "Greengrass Soybeans ×22"
+    ]
+   },
+   "\"Calm Mind\" Fruit Salad": {
+    "type": "salad",
+    "bonus": 48,
+    "ingredients": [
+     "Fancy Apple ×21",
+     "Honey ×16",
+     "Greengrass Corn ×12"
+    ]
+   },
+   "\"Contrary\" Chocolate Meat Salad": {
+    "type": "salad",
+    "bonus": 20.51,
+    "ingredients": [
+     "Soothing Cacao ×14",
+     "Bean Sausage ×9"
+    ]
+   },
+   "\"Cross Chop\" Salad": {
+    "type": "salad",
+    "bonus": 35,
+    "ingredients": [
+     "Fancy Egg ×20",
+     "Bean Sausage ×15",
+     "Greengrass Corn ×11",
+     "Snoozy Tomato ×10"
+    ]
+   },
+   "\"Dazzling\" Apple Cheese Salad": {
+    "type": "salad",
+    "bonus": 20.51,
+    "ingredients": [
+     "Fancy Apple ×15",
+     "Moomoo Milk ×5",
+     "Pure Oil ×3"
+    ]
+   },
+   "\"Defiant\" Coffee-Dressed Salad": {
+    "type": "salad",
+    "bonus": 61,
+    "ingredients": [
+     "Rousing Coffee ×28",
+     "Bean Sausage ×28",
+     "Pure Oil ×22",
+     "Soft Potato ×22"
+    ]
+   },
+   "\"Fury Attack\" Corn Salad": {
+    "type": "salad",
+    "bonus": 25,
+    "ingredients": [
+     "Greengrass Corn ×9",
+     "Pure Oil ×8"
+    ]
+   },
+   "\"Gluttony\" Potato Salad": {
+    "type": "salad",
+    "bonus": 25,
+    "ingredients": [
+     "Soft Potato ×14",
+     "Fancy Egg ×9",
+     "Bean Sausage ×7",
+     "Fancy Apple ×6"
+    ]
+   },
+   "\"Grass Knot\" Salad Wrap": {
+    "type": "salad",
+    "bonus": 82,
+    "ingredients": [
+     "Snackable Nuts ×30",
+     "Glossy Avocado ×22",
+     "Warming Ginger ×36",
+     "Snoozy Tomato ×33"
+    ]
+   },
+   "\"Heat Wave\" Tofu Salad": {
+    "type": "salad",
+    "bonus": 18.77,
+    "ingredients": [
+     "Greengrass Soybeans ×10",
+     "Fiery Herb ×6"
+    ]
+   },
+   "\"Immunity\" Leek Salad": {
+    "type": "salad",
+    "bonus": 18.77,
+    "ingredients": [
+     "Large Leek ×10",
+     "Warming Ginger ×5"
+    ]
+   },
+   "\"Overheat\" Ginger Salad": {
+    "type": "salad",
+    "bonus": 25,
+    "ingredients": [
+     "Fiery Herb ×17",
+     "Warming Ginger ×10",
+     "Snoozy Tomato ×8"
+    ]
+   },
+   "\"Petal Blizzard\" Layered Salad": {
+    "type": "salad",
+    "bonus": 48,
+    "ingredients": [
+     "Fancy Egg ×25",
+     "Pure Oil ×17",
+     "Soft Potato ×15",
+     "Bean Sausage ×12"
+    ]
+   },
+   "\"Scald\" Chunky Salad": {
+    "type": "salad",
+    "bonus": 61,
+    "ingredients": [
+     "Plump Pumpkin ×20",
+     "Soft Potato ×30",
+     "Greengrass Corn ×18",
+     "Tasty Mushroom ×27"
+    ]
+   },
+   "\"Snow Cloak\" Caesar Salad": {
+    "type": "salad",
+    "bonus": 18.77,
+    "ingredients": [
+     "Moomoo Milk ×10",
+     "Bean Sausage ×6"
+    ]
+   },
+   "\"Spore\" Mushroom Salad": {
+    "type": "salad",
+    "bonus": 25,
+    "ingredients": [
+     "Tasty Mushroom ×17",
+     "Snoozy Tomato ×8",
+     "Pure Oil ×8"
+    ]
+   },
+   "\"Superpower\" Extreme Salad": {
+    "type": "salad",
+    "bonus": 20.51,
+    "ingredients": [
+     "Bean Sausage ×9",
+     "Warming Ginger ×6",
+     "Fancy Egg ×5",
+     "Soft Potato ×3"
+    ]
+   },
+   "\"Water Veil\" Tofu Salad": {
+    "type": "salad",
+    "bonus": 25,
+    "ingredients": [
+     "Greengrass Soybeans ×15",
+     "Snoozy Tomato ×9"
+    ]
+   },
+   "Bean Ham Salad": {
+    "type": "salad",
+    "bonus": 18.7,
+    "ingredients": [
+     "Bean Sausage ×8"
+    ]
+   },
+   "Fancy Apple Salad": {
+    "type": "salad",
+    "bonus": 18.7,
+    "ingredients": [
+     "Fancy Apple ×8"
+    ]
+   },
+   "Greengrass Salad": {
+    "type": "salad",
+    "bonus": 48,
+    "ingredients": [
+     "Pure Oil ×22",
+     "Greengrass Corn ×17",
+     "Snoozy Tomato ×14",
+     "Soft Potato ×9"
+    ]
+   },
+   "Luscious Avocado Salad": {
+    "type": "salad",
+    "bonus": 35,
+    "ingredients": [
+     "Glossy Avocado ×14",
+     "Greengrass Soybeans ×18",
+     "Pure Oil ×10"
+    ]
+   },
+   "Moomoo Caprese Salad": {
+    "type": "salad",
+    "bonus": 20.51,
+    "ingredients": [
+     "Moomoo Milk ×12",
+     "Snoozy Tomato ×6",
+     "Pure Oil ×5"
+    ]
+   },
+   "Ninja Salad": {
+    "type": "salad",
+    "bonus": 48,
+    "ingredients": [
+     "Large Leek ×15",
+     "Greengrass Soybeans ×19",
+     "Tasty Mushroom ×12",
+     "Warming Ginger ×11"
+    ]
+   },
+   "Slowpoke Tail Pepper Salad": {
+    "type": "salad",
+    "bonus": 25,
+    "ingredients": [
+     "Slowpoke Tail ×10",
+     "Fiery Herb ×10",
+     "Pure Oil ×15"
+    ]
+   },
+   "Snoozy Tomato Salad": {
+    "type": "salad",
+    "bonus": 18.7,
+    "ingredients": [
+     "Snoozy Tomato ×8"
+    ]
+   }
+  },
+  "dessert": {
+   "\"Cloud Nine\" Soy Cake": {
+    "type": "dessert",
+    "bonus": 18.77,
+    "ingredients": [
+     "Fancy Egg ×8",
+     "Greengrass Soybeans ×7"
+    ]
+   },
+   "\"Early Bird\" Coffee Jelly": {
+    "type": "dessert",
+    "bonus": 35,
+    "ingredients": [
+     "Rousing Coffee ×16",
+     "Moomoo Milk ×14",
+     "Honey ×12"
+    ]
+   },
+   "\"Ember\" Ginger Tea": {
+    "type": "dessert",
+    "bonus": 18.77,
+    "ingredients": [
+     "Warming Ginger ×9",
+     "Fancy Apple ×7"
+    ]
+   },
+   "\"Explosion\" Popcorn": {
+    "type": "dessert",
+    "bonus": 35,
+    "ingredients": [
+     "Greengrass Corn ×15",
+     "Pure Oil ×14",
+     "Moomoo Milk ×7"
+    ]
+   },
+   "\"Flower Gift\" Macarons": {
+    "type": "dessert",
+    "bonus": 48,
+    "ingredients": [
+     "Soothing Cacao ×25",
+     "Fancy Egg ×25",
+     "Honey ×17",
+     "Moomoo Milk ×10"
+    ]
+   },
+   "\"Fluffy\" Sweet Potatoes": {
+    "type": "dessert",
+    "bonus": 18.77,
+    "ingredients": [
+     "Soft Potato ×9",
+     "Moomoo Milk ×5"
+    ]
+   },
+   "\"Honey Gather\" Chocolate Waffles": {
+    "type": "dessert",
+    "bonus": 78,
+    "ingredients": [
+     "Honey ×38",
+     "Greengrass Corn ×28",
+     "Pure Oil ×28",
+     "Soothing Cacao ×21"
+    ]
+   },
+   "\"Huge Power\" Soy Donuts": {
+    "type": "dessert",
+    "bonus": 35,
+    "ingredients": [
+     "Pure Oil ×12",
+     "Greengrass Soybeans ×16",
+     "Soothing Cacao ×7"
+    ]
+   },
+   "\"Hustle\" Protein Smoothie": {
+    "type": "dessert",
+    "bonus": 20.51,
+    "ingredients": [
+     "Greengrass Soybeans ×15",
+     "Soothing Cacao ×8"
+    ]
+   },
+   "\"Leaf Tornado\" Smoothie": {
+    "type": "dessert",
+    "bonus": 35,
+    "ingredients": [
+     "Glossy Avocado ×18",
+     "Snoozy Tomato ×16",
+     "Moomoo Milk ×14"
+    ]
+   },
+   "\"Lovely Kiss\" Smoothie": {
+    "type": "dessert",
+    "bonus": 25,
+    "ingredients": [
+     "Fancy Apple ×11",
+     "Moomoo Milk ×9",
+     "Honey ×7",
+     "Soothing Cacao ×8"
+    ]
+   },
+   "\"Lucky Chant\" Apple Pie": {
+    "type": "dessert",
+    "bonus": 18.77,
+    "ingredients": [
+     "Fancy Apple ×12",
+     "Moomoo Milk ×4"
+    ]
+   },
+   "\"Mold Breaker\" Corn Tiramisu": {
+    "type": "dessert",
+    "bonus": 35,
+    "ingredients": [
+     "Rousing Coffee ×14",
+     "Greengrass Corn ×14",
+     "Moomoo Milk ×12"
+    ]
+   },
+   "\"Petal Dance\" Chocolate Tart": {
+    "type": "dessert",
+    "bonus": 25,
+    "ingredients": [
+     "Fancy Apple ×11",
+     "Soothing Cacao ×11"
+    ]
+   },
+   "\"Scary Face\" Pancakes": {
+    "type": "dessert",
+    "bonus": 78,
+    "ingredients": [
+     "Plump Pumpkin ×18",
+     "Fancy Egg ×24",
+     "Honey ×32",
+     "Snoozy Tomato ×29"
+    ]
+   },
+   "\"Stalwart\" Vegetable Juice": {
+    "type": "dessert",
+    "bonus": 18.77,
+    "ingredients": [
+     "Snoozy Tomato ×9",
+     "Fancy Apple ×7"
+    ]
+   },
+   "\"Steadfast\" Ginger Cookies": {
+    "type": "dessert",
+    "bonus": 25,
+    "ingredients": [
+     "Honey ×14",
+     "Warming Ginger ×12",
+     "Soothing Cacao ×5",
+     "Fancy Egg ×4"
+    ]
+   },
+   "\"Sweet Scent\" Chocolate Cake": {
+    "type": "dessert",
+    "bonus": 20.51,
+    "ingredients": [
+     "Honey ×9",
+     "Soothing Cacao ×8",
+     "Moomoo Milk ×7"
+    ]
+   },
+   "\"Teatime\" Corn Scones": {
+    "type": "dessert",
+    "bonus": 48,
+    "ingredients": [
+     "Fancy Apple ×20",
+     "Warming Ginger ×20",
+     "Greengrass Corn ×18",
+     "Moomoo Milk ×9"
+    ]
+   },
+   "\"Zing Zap\" Spiced Cola": {
+    "type": "dessert",
+    "bonus": 61,
+    "ingredients": [
+     "Fancy Apple ×35",
+     "Warming Ginger ×20",
+     "Large Leek ×20",
+     "Rousing Coffee ×12"
+    ]
+   },
+   "Big Malasada": {
+    "type": "dessert",
+    "bonus": 20.51,
+    "ingredients": [
+     "Pure Oil ×10",
+     "Moomoo Milk ×7",
+     "Honey ×6"
+    ]
+   },
+   "Clodsire Éclair": {
+    "type": "dessert",
+    "bonus": 61,
+    "ingredients": [
+     "Soothing Cacao ×30",
+     "Moomoo Milk ×26",
+     "Rousing Coffee ×24",
+     "Honey ×22"
+    ]
+   },
+   "Craft Soda Pop": {
+    "type": "dessert",
+    "bonus": 18.7,
+    "ingredients": [
+     "Honey ×9"
+    ]
+   },
+   "Fancy Apple Juice": {
+    "type": "dessert",
+    "bonus": 18.7,
+    "ingredients": [
+     "Fancy Apple ×8"
+    ]
+   },
+   "Jigglypuff's Fruity Flan": {
+    "type": "dessert",
+    "bonus": 35,
+    "ingredients": [
+     "Honey ×20",
+     "Fancy Egg ×15",
+     "Moomoo Milk ×10",
+     "Fancy Apple ×10"
+    ]
+   },
+   "Neroli's Restorative Tea": {
+    "type": "dessert",
+    "bonus": 25,
+    "ingredients": [
+     "Warming Ginger ×11",
+     "Fancy Apple ×15",
+     "Tasty Mushroom ×9"
+    ]
+   },
+   "Slowpoke Tail Roll Cake": {
+    "type": "dessert",
+    "bonus": 61,
+    "ingredients": [
+     "Snackable Nuts ×26",
+     "Slowpoke Tail ×10",
+     "Greengrass Soybeans ×22",
+     "Fancy Egg ×33"
+    ]
+   },
+   "Warm Moomoo Milk": {
+    "type": "dessert",
+    "bonus": 18.7,
+    "ingredients": [
+     "Moomoo Milk ×7"
+    ]
+   }
+  }
+ },
+ "subskills": {
+  "Berry Finding S": {
+   "rarity": "gold",
+   "amount": 1
+  },
+  "Dream Shard Bonus": {
+   "rarity": "gold",
+   "amount": 0.06
+  },
+  "Energy Recovery Bonus": {
+   "rarity": "gold",
+   "amount": 0.14
+  },
+  "Helping Bonus": {
+   "rarity": "gold",
+   "amount": 0.05
+  },
+  "Helping Speed M": {
+   "rarity": "silver",
+   "amount": 0.14
+  },
+  "Helping Speed S": {
+   "rarity": "white",
+   "amount": 0.07
+  },
+  "Ingredient Finder M": {
+   "rarity": "silver",
+   "amount": 0.36
+  },
+  "Ingredient Finder S": {
+   "rarity": "white",
+   "amount": 0.18
+  },
+  "Inventory Up L": {
+   "rarity": "silver",
+   "amount": 18
+  },
+  "Inventory Up M": {
+   "rarity": "silver",
+   "amount": 12
+  },
+  "Inventory Up S": {
+   "rarity": "white",
+   "amount": 6
+  },
+  "Research EXP Bonus": {
+   "rarity": "gold",
+   "amount": 0.09
+  },
+  "Skill Level Up M": {
+   "rarity": "gold",
+   "amount": 2
+  },
+  "Skill Level Up S": {
+   "rarity": "silver",
+   "amount": 1
+  },
+  "Skill Trigger M": {
+   "rarity": "silver",
+   "amount": 0.36
+  },
+  "Skill Trigger S": {
+   "rarity": "white",
+   "amount": 0.18
+  },
+  "Sleep EXP Bonus": {
+   "rarity": "gold",
+   "amount": 0.14
+  }
+ },
+ "natures": {
+  "Adamant": {
+   "plus": "speed",
+   "minus": "ingredient"
+  },
+  "Bashful": {
+   "plus": "neutral",
+   "minus": "neutral"
+  },
+  "Bold": {
+   "plus": "energy",
+   "minus": "speed"
+  },
+  "Brave": {
+   "plus": "speed",
+   "minus": "exp"
+  },
+  "Calm": {
+   "plus": "skill",
+   "minus": "speed"
+  },
+  "Careful": {
+   "plus": "skill",
+   "minus": "ingredient"
+  },
+  "Docile": {
+   "plus": "neutral",
+   "minus": "neutral"
+  },
+  "Gentle": {
+   "plus": "skill",
+   "minus": "energy"
+  },
+  "Hardy": {
+   "plus": "neutral",
+   "minus": "neutral"
+  },
+  "Hasty": {
+   "plus": "exp",
+   "minus": "energy"
+  },
+  "Impish": {
+   "plus": "energy",
+   "minus": "ingredient"
+  },
+  "Jolly": {
+   "plus": "exp",
+   "minus": "ingredient"
+  },
+  "Lax": {
+   "plus": "energy",
+   "minus": "skill"
+  },
+  "Lonely": {
+   "plus": "speed",
+   "minus": "energy"
+  },
+  "Mild": {
+   "plus": "ingredient",
+   "minus": "energy"
+  },
+  "Modest": {
+   "plus": "ingredient",
+   "minus": "speed"
+  },
+  "Naive": {
+   "plus": "exp",
+   "minus": "skill"
+  },
+  "Naughty": {
+   "plus": "speed",
+   "minus": "skill"
+  },
+  "Quiet": {
+   "plus": "ingredient",
+   "minus": "exp"
+  },
+  "Quirky": {
+   "plus": "neutral",
+   "minus": "neutral"
+  },
+  "Rash": {
+   "plus": "ingredient",
+   "minus": "skill"
+  },
+  "Relaxed": {
+   "plus": "energy",
+   "minus": "exp"
+  },
+  "Sassy": {
+   "plus": "skill",
+   "minus": "exp"
+  },
+  "Serious": {
+   "plus": "neutral",
+   "minus": "neutral"
+  },
+  "Timid": {
+   "plus": "exp",
+   "minus": "speed"
+  }
+ },
+ "islands": {
+  "greengrass": {
+   "name": "Greengrass Isle",
+   "expert": false,
+   "berries": []
+  },
+  "cyan": {
+   "name": "Cyan Beach",
+   "expert": false,
+   "berries": [
+    "ORAN",
+    "PAMTRE",
+    "PECHA"
+   ]
+  },
+  "taupe": {
+   "name": "Taupe Hollow",
+   "expert": false,
+   "berries": [
+    "FIGY",
+    "LEPPA",
+    "SITRUS"
+   ]
+  },
+  "snowdrop": {
+   "name": "Snowdrop Tundra",
+   "expert": false,
+   "berries": [
+    "PERSIM",
+    "RAWST",
+    "WIKI"
+   ]
+  },
+  "lapis": {
+   "name": "Lapis Lakeside",
+   "expert": false,
+   "berries": [
+    "CHERI",
+    "DURIN",
+    "MAGO"
+   ]
+  },
+  "powerplant": {
+   "name": "Old Gold Power Plant",
+   "expert": false,
+   "berries": [
+    "BELUE",
+    "BLUK",
+    "GREPA"
+   ]
+  },
+  "amber": {
+   "name": "Amber Canyon",
+   "expert": false,
+   "berries": [
+    "CHESTO",
+    "LUM",
+    "YACHE"
+   ]
+  },
+  "GGEX": {
+   "name": "Greengrass Isle (Expert Mode)",
+   "expert": true,
+   "berries": []
+  },
+  "CBEX": {
+   "name": "Cyan Beach (Expert Mode)",
+   "expert": true,
+   "berries": []
+  }
+ },
+ "numbers": {
+  "AVERAGE_WEEKLY_CRIT_MULTIPLIER": 1.171429,
+  "BASE_FAVORED_BERRY_MULTIPLIER": 2,
+  "CBEX_MAIN_FREQUENCY_BUFF": 20,
+  "CBEX_MAIN_INV_BUFF": 5,
+  "CBEX_OFF_FREQUENCY_NERF": 35,
+  "DOMAIN_VERSION": 24,
+  "EXPERT_MODE_BERRY_BONUS_MULTIPLIER": 2.4,
+  "EXPERT_MODE_MAIN_SKILL_LEVEL_BONUS": 1,
+  "EXPERT_MODE_SKILL_PERCENT_BONUS": 25,
+  "GGEX_MAIN_FREQUENCY_BUFF": 10,
+  "GGEX_OFF_FREQUENCY_NERF": 15,
+  "MAX_ENERGY_RECOVERY": 100,
+  "MAX_ENERGY_RECOVERY_ERB": 105,
+  "MAX_INGREDIENT_INVENTORY": 800,
+  "MAX_ISLAND_BONUS": 95,
+  "MAX_POKEMON_LEVEL": 70,
+  "MAX_POT_SIZE": 87,
+  "MAX_RECIPE_LEVEL": 70,
+  "MAX_RIBBON_LEVEL": 4,
+  "MAX_SLEEP_SCORE_MINUTES": 510,
+  "MAX_STOCKPILED_BERRIES": 999,
+  "MAX_SUB_FAVORITE_BERRIES": 2,
+  "MAX_TEAM_SIZE": 5,
+  "MEALS_IN_DAY": 3,
+  "MIN_POT_SIZE": 21,
+  "POT_GROWTH_HIGH": 3,
+  "POT_GROWTH_LOW": 2,
+  "POT_GROWTH_THRESHOLD": 33,
+  "SUNDAY_CRIT_CHANCE": 0.3,
+  "SUNDAY_CRIT_MULTIPLIER": 3,
+  "TASTY_CHANCE_S_CAP": 0.7,
+  "WEEKDAY_CRIT_CHANCE": 0.1,
+  "WEEKDAY_CRIT_MULTIPLIER": 2
+ }
+}

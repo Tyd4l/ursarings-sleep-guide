@@ -1,0 +1,114 @@
+name: Sync game data
+
+# Every Monday: take Neroli's Lab's latest data and simulators, rebuild, fetch sprites for anything
+# new, run the tests, and open (or update) the pull request "Sync game data" with a report of what
+# changed. When nothing the app uses changed, nothing happens. The weekly review (MAINTENANCE.md)
+# takes it from there. Run it by hand from the Actions tab any time ("Run workflow").
+#
+# Needs, once: Settings → Actions → General → Workflow permissions →
+# "Allow GitHub Actions to create and approve pull requests".
+on:
+  schedule:
+    - cron: '0 5 * * 1' # Mondays 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Windows, like the release build and the checks, so file names behave the same.
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      BRANCH: sync/nerolis-lab
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      FORCE_COLOR: '0'
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+
+      - name: Remember today's data
+        run: cp vendor/data-digest.json "$RUNNER_TEMP/digest-before.json"
+
+      - name: Take Neroli's Lab's latest
+        run: node scripts/sync-nerolis-lab.mjs --latest
+
+      - name: Did anything the app uses change?
+        id: changed
+        run: |
+          if git diff --quiet -- vendor/nerolis-lab-common/src vendor/nerolis-lab-sim/src; then
+            echo "any=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing new upstream for the app."
+          else
+            echo "any=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild, digest and sprites
+        if: steps.changed.outputs.any == 'true'
+        run: |
+          npm run build:vendor
+          npm run digest
+          npm run sprites > "$RUNNER_TEMP/sprites.log" 2>&1 && echo "SPRITES=0" >> "$GITHUB_ENV" || echo "SPRITES=1" >> "$GITHUB_ENV"
+
+      - name: Test and type-check
+        if: steps.changed.outputs.any == 'true'
+        run: |
+          npx vitest run > "$RUNNER_TEMP/test.log" 2>&1 && echo "TESTS=0" >> "$GITHUB_ENV" || echo "TESTS=1" >> "$GITHUB_ENV"
+          npm run typecheck > "$RUNNER_TEMP/typecheck.log" 2>&1 && echo "TYPECHECK=0" >> "$GITHUB_ENV" || echo "TYPECHECK=1" >> "$GITHUB_ENV"
+
+      - name: Write the report
+        if: steps.changed.outputs.any == 'true'
+        run: |
+          node scripts/data-report.mjs "$RUNNER_TEMP/digest-before.json" vendor/data-digest.json --out "$RUNNER_TEMP/report.md"
+          status() { [ "$1" = "0" ] && echo "✅ $2" || echo "❌ $2"; }
+          {
+            echo "Automatic weekly sync of [Neroli's Lab](https://github.com/nerolis-lab/nerolis-lab). Review it as described in [MAINTENANCE.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/main/MAINTENANCE.md); nothing is released until it's merged and tagged."
+            echo
+            cat "$RUNNER_TEMP/report.md"
+            echo "## Checks"
+            echo "- $(status "$TESTS" 'Tests') (a changed snapshot means grades or days moved: review, then update with \`npx vitest run -u\`)"
+            echo "- $(status "$TYPECHECK" 'Type check')"
+            echo "- $(status "$SPRITES" 'Sprites')"
+            for log in test typecheck sprites; do
+              echo
+              echo "<details><summary>${log} log (last 80 lines)</summary>"
+              echo
+              echo '```'
+              tail -n 80 "$RUNNER_TEMP/$log.log" | sed 's/\x1b\[[0-9;]*m//g'
+              echo '```'
+              echo "</details>"
+            done
+          } | head -c 60000 > "$RUNNER_TEMP/body.md" # GitHub caps a pull request's text at 65,536 characters
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the pull request
+        if: steps.changed.outputs.any == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          short=$(node -p "require('./vendor/nerolis-lab-common/SOURCE.json').commit.slice(0, 10)")
+          title="Sync game data: Neroli's Lab ${short}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -q -m "$title"
+          git push --force origin "$BRANCH"
+          if [ "$(gh pr view "$BRANCH" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi

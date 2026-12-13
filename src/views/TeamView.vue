@@ -9,7 +9,7 @@ import type { MemberReason } from '@/engine/planner';
 import type { MemberWeek } from '@/engine/team';
 import { entryLabel, useDen } from '@/stores/den';
 import { useSettings } from '@/stores/settings';
-import { AREAS, DISHES, EXPERT_BONUSES, POT_SIZE_RANGE, RECIPE_LEVEL_RANGE, useWeek, type ExpertShortName } from '@/stores/week';
+import { AREAS, DISHES, EXPERT_BONUSES, EXPERT_RULES, POT_SIZE_RANGE, RECIPE_LEVEL_RANGE, useWeek, type ExpertShortName } from '@/stores/week';
 
 const week = useWeek();
 const den = useDen();
@@ -17,6 +17,12 @@ const settings = useSettings();
 const { island, dish, potSize, recipeLevel } = storeToRefs(week);
 
 const scene = computed(() => snorlaxSceneUrl(week.area.scene));
+const rules = computed(() => (week.area.expert ? EXPERT_RULES[island.value as ExpertShortName] : null));
+const mainPerks = computed(() => {
+  const r = rules.value;
+  if (!r) return '';
+  return [`helps ${r.mainFaster}% faster`, r.mainCarry ? `carries ${r.mainCarry} more` : '', `+${r.mainSkillLevels} skill level`].filter(Boolean).join(', ');
+});
 const berryByName = new Map(BERRIES.map((b) => [b.name, b]));
 const labelOf = (name: string) => berryLabel(berryByName.get(name)!);
 
@@ -149,7 +155,7 @@ const busy = computed(() => week.status === 'planning' || week.customStatus === 
         </div>
 
         <template v-if="week.expert">
-          <h3>Main favourite <small class="muted">· helps faster, +1 skill level</small></h3>
+          <h3>Main favourite <small class="muted">· {{ mainPerks }}</small></h3>
           <div class="berry-grid">
             <button
               v-for="b in BERRIES"
@@ -190,7 +196,7 @@ const busy = computed(() => week.status === 'planning' || week.customStatus === 
               {{ b.label }}
             </button>
           </div>
-          <p class="muted small">Pokémon whose berry isn't a favourite help 15% slower on Expert islands.</p>
+          <p class="muted small">Pokémon whose berry isn't a favourite help {{ rules?.offSlower }}% slower here.</p>
         </template>
 
         <template v-else-if="island === 'greengrass'">
