@@ -13,7 +13,7 @@ import { GRADES, gradeLabel } from '@/data/grades';
 import { lineRoot } from '@/data/lines';
 import { natureByName } from '@/data/traits';
 import { EMPTY_SLOT, INGREDIENT_UNLOCK_LEVELS, snapshotOf, type Metric, type SeedOption } from '@/engine';
-import { verdictFor, type Verdict } from '@/engine/verdict';
+import { TEAM_BOOSTERS, teamBoostsOf, verdictFor, type Verdict } from '@/engine/verdict';
 import { useAppraise } from '@/stores/appraise';
 import { entryLabel, useDen } from '@/stores/den';
 import { useSettings } from '@/stores/settings';
@@ -74,10 +74,19 @@ const lineName = computed(() => (species.value ? `${lineRoot(species.value)?.dis
 const verdict = computed<Verdict | null>(() => {
   if (!rating.value || !species.value || draft.status !== 'done') return null;
   const line = den.lineOf(species.value);
-  const others = (line?.entries ?? []).filter((e) => e.id !== draft.editingId).map((e) => ({ id: e.id, label: entryLabel(e), grade: e.grade }));
-  return verdictFor(snapshotOf(rating.value, draft.appraisalKey ?? ''), others);
+  const others = (line?.entries ?? [])
+    .filter((e) => e.id !== draft.editingId)
+    .map((e) => ({ id: e.id, label: entryLabel(e), grade: e.grade, teamBoosts: e.grade ? teamBoostsOf(e.build, e.grade.targetLevel) : [] }));
+  const teamBoosts = draft.build ? teamBoostsOf(draft.build, rating.value.targetLevel) : [];
+  return verdictFor({ ...snapshotOf(rating.value, draft.appraisalKey ?? ''), teamBoosts }, others);
 });
 const ROLE_LABEL: Record<Metric, string> = { berry: 'berry', ingredient: 'ingredient', skill: 'skill' };
+/** "Helping Bonus helps" / "Helping Bonus and Energy Recovery Bonus help". */
+const boostsText = computed(() => {
+  const boosts = draft.build && rating.value ? teamBoostsOf(draft.build, rating.value.targetLevel) : [];
+  return `${boosts.join(' and ')} ${boosts.length > 1 ? 'help' : 'helps'}`;
+});
+const helpsTeam = (name: string) => TEAM_BOOSTERS.includes(name);
 
 // Eureka Seed advice (Mew, Darkrai…).
 const seeds = computed(() => draft.appraisal?.seeds ?? null);
@@ -231,7 +240,13 @@ async function discard() {
         <div v-if="lifts.length || holds.length" class="factors">
           <div v-if="lifts.length">
             <h4>Lifts it</h4>
-            <span v-for="f in lifts" :key="f.name" class="factor up">{{ factorLabel(f) }} <b>{{ signed(f.effect) }}</b></span>
+            <span
+              v-for="f in lifts"
+              :key="f.name"
+              class="factor up"
+              :title="helpsTeam(f.name) ? 'Its own share. It speeds up every teammate as well, which the grade doesn\'t count.' : undefined"
+              >{{ factorLabel(f) }} <b>{{ signed(f.effect) }}</b><span v-if="helpsTeam(f.name)" class="team-note">+ teammates</span></span
+            >
           </div>
           <div v-if="holds.length">
             <h4>Holds it back</h4>
@@ -296,8 +311,13 @@ async function discard() {
           <template v-else-if="verdict.kind === 'even'">
             <strong>About even</strong> with {{ verdict.versus!.label }} ({{ pct(verdict.versus!.percentile) }}): keep whichever you like.
           </template>
+          <template v-else-if="verdict.kind === 'role' && verdict.role === 'team'">
+            <strong>Keep as your team booster.</strong> Its {{ boostsText }} every teammate, which its grade doesn't count,
+            <template v-if="verdict.versus">and it boosts more than your current one, {{ verdict.versus.label }} ({{ pct(verdict.versus.percentile) }}).</template>
+            <template v-else>and nothing else in your {{ lineName }} boosts the team.</template>
+          </template>
           <template v-else-if="verdict.kind === 'role'">
-            <strong>Keep as your {{ ROLE_LABEL[verdict.role!] }} build.</strong> Better at it than {{ verdict.versus!.label }}
+            <strong>Keep as your {{ ROLE_LABEL[verdict.role as Metric] }} build.</strong> Better at it than {{ verdict.versus!.label }}
             ({{ pct(verdict.versus!.percentile) }}).
           </template>
           <template v-else>
@@ -615,6 +635,10 @@ h4 {
 .factor.up {
   background: color-mix(in srgb, var(--spec-berry) 20%, transparent);
   color: var(--spec-berry);
+}
+.team-note {
+  font-weight: 600;
+  opacity: 0.8;
 }
 .factor.down {
   background: color-mix(in srgb, #e46a6a 20%, transparent);

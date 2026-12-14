@@ -8,8 +8,8 @@ import { bearUrl, berryIconUrl, sleepArtUrl, spriteUrl } from '@/data/assets';
 import { SPECIALTIES, berryLabel, type PokemonSpecialty } from '@/data/game';
 import { gradeLabel } from '@/data/grades';
 import { natureByName, statLabel } from '@/data/traits';
-import { EMPTY_SLOT, getSpecies, isEureka, SUBSKILL_UNLOCK_LEVELS, type Metric, type PokemonBuild } from '@/engine';
-import { lineHonours } from '@/engine/verdict';
+import { EMPTY_SLOT, getSpecies, isEureka, SUBSKILL_UNLOCK_LEVELS, type PokemonBuild } from '@/engine';
+import { lineHonours, teamBoostsOf, type Role } from '@/engine/verdict';
 import { entryLabel, useDen, type DenEntry } from '@/stores/den';
 import { useSettings } from '@/stores/settings';
 
@@ -35,8 +35,19 @@ const shown = computed(() => {
     .filter((line) => line.entries.length);
 });
 
-const honours = (entries: DenEntry[]) => lineHonours(entries.map((e) => ({ id: e.id, label: entryLabel(e), grade: e.grade })));
-const ROLE: Record<Metric, string> = { berry: 'Best berry build', ingredient: 'Best ingredient build', skill: 'Best skill build' };
+const honours = (entries: DenEntry[]) =>
+  lineHonours(
+    entries.map((e) => ({ id: e.id, label: entryLabel(e), grade: e.grade, teamBoosts: e.grade ? teamBoostsOf(e.build, e.grade.targetLevel) : [] })),
+  );
+const ROLE: Record<Role, string> = {
+  berry: 'Best berry build',
+  ingredient: 'Best ingredient build',
+  skill: 'Best skill build',
+  team: 'Team booster',
+};
+const ROLE_TITLE: Partial<Record<Role, string>> = {
+  team: "The line's best at speeding up the whole team: its grade only counts its own share.",
+};
 /** Eureka Seed species: how many slots a seed can still fill. */
 const emptySlots = (b: PokemonBuild) =>
   isEureka(getSpecies(b.species)) ? SUBSKILL_UNLOCK_LEVELS.length - b.subskills.length + b.ingredients.filter((i) => i === EMPTY_SLOT).length : 0;
@@ -120,7 +131,9 @@ function remove(e: DenEntry) {
                   small
                 />
               </span>
-              <span v-for="role in honours(line.entries).roles.get(e.id) ?? []" :key="role" class="role">{{ ROLE[role] }}</span>
+              <span v-for="role in honours(line.entries).roles.get(e.id) ?? []" :key="role" :class="['role', role]" :title="ROLE_TITLE[role]">{{
+                ROLE[role]
+              }}</span>
               <span v-if="emptySlots(e.build)" class="seed" title="Slots a Eureka Seed can still fill (Edit shows where one does the most)">
                 🌱 {{ emptySlots(e.build) }} empty {{ emptySlots(e.build) === 1 ? 'slot' : 'slots' }}
               </span>
@@ -279,6 +292,10 @@ function remove(e: DenEntry) {
   border-radius: 999px;
   background: color-mix(in srgb, var(--spec-skill) 22%, transparent);
   color: var(--spec-skill);
+}
+.role.team {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent);
 }
 .notes {
   font-style: italic;

@@ -122,7 +122,7 @@ Rather than hand-picked weights, the appraiser ranks a catch against every way t
 
    All three scores are kept, so the result can show each one.
 4. Turn your catch's score into a percentile, such as "beats 87% of possible Ursaring", and a moon-phase grade.
-5. *(Step 2)* Compare it with the current best of the same line in your Den, and suggest **Keep**, **Replace** or **Release/Candy**.
+5. *(Step 2)* Compare it with the current best of the same line in your Den, and suggest **Keep**, **Replace** or **Release/Candy**. A catch carrying Helping Bonus or Energy Recovery Bonus can also be kept as the line's team booster: those help every teammate, which its grade doesn't count.
 
 **Settled:**
 - **Subskill odds:** measured by the [RaenonX Pokémon Sleep Wiki](https://pks.raenonx.cc/en/docs/view/mechanics/subskill-probability), from 44,765 rolls (data by @powderrrrrrrrrrrrrrrrrrrrrrrrrrr and @noko17, credited in the app). `SUBSKILL_RARITY_ODDS` holds them.
@@ -346,5 +346,14 @@ You tested the update from 0.1.1 to 0.2.0: it worked, so the desktop setup is fu
 - **`npm run tune`** measures run lengths again when needed.
 - **Found by the speed column:** Metronome rebuilt its list of skills on every trigger, so a Togekiss took about 43 s to grade in 0.6.0. `src/engine/speedups.ts` remembers the list: same results, and under 3 s per grade now.
 - **Guide:** how to tell reshuffled luck (small moves across all reference days) from a real change. Tests: 75, plus `npm run tune`, which `npm test` skips.
+
+**Release 0.6.1:** faster Metronome grading, and the safeguards.
+
+**Team boosters (2026-12-14):** Helping Bonus and Energy Recovery Bonus help every teammate, but a grade counts only the Pokémon's own share.
+- **Measured** in a sample team of five: about three quarters of what they add goes to the teammates. They lift a team about as much as Helping Speed M, yet raise the grade 15 to 30 points less.
+- **The line's best team booster** (more boosters first, then the better grade) gets a "Team booster" badge in the Den, and Appraise says "Keep as your team booster" instead of advising candy (`src/engine/verdict.ts`).
+- **Explanations** mark them "+ teammates".
+- **Grades are unchanged.** A "team value" score, with each catch graded inside a standard team, is a candidate for later.
+- Tests: 80.
 
 **Next:** step 4, bear polish.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { explain, type GradeSnapshot, type PokemonBuild } from '../src/engine';
 import { isValidBuild } from '../src/engine/validate';
-import { lineHonours, verdictFor, type Comparable } from '../src/engine/verdict';
+import { lineHonours, teamBoostsOf, verdictFor, type Comparable } from '../src/engine/verdict';
 
 const snap = (percentile: number, metrics: Partial<Record<'berry' | 'ingredient' | 'skill', number>> = {}): GradeSnapshot => ({
   key: 'k',
@@ -53,6 +53,54 @@ describe('verdict against the Den', () => {
     expect(crown).toBe('a');
     expect(roles.get('b')).toEqual(['skill']);
     expect(roles.has('c')).toBe(false); // great berries on an ingredient specialist earn nothing
+  });
+});
+
+describe('team boosters', () => {
+  const HB = 'Helping Bonus';
+  const ERB = 'Energy Recovery Bonus';
+  const boosting = (c: Comparable, ...teamBoosts: string[]): Comparable => ({ ...c, teamBoosts });
+  const withBoosts = (percentile: number, ...teamBoosts: string[]) => ({ ...snap(percentile), teamBoosts });
+
+  it('count only subskills unlocked at the grading level', () => {
+    const build: PokemonBuild = {
+      species: 'BEWEAR',
+      level: 12,
+      nature: 'Quiet',
+      subskills: ['Helping Speed S', 'Ingredient Finder S', 'Inventory Up S', HB, ERB],
+      ingredients: [0, null, null],
+      skillLevel: 1,
+    };
+    expect(teamBoostsOf(build, 60)).toEqual([]); // the 4th slot unlocks at Lv 70
+    expect(teamBoostsOf(build, 70)).toEqual([HB]);
+    expect(teamBoostsOf({ ...build, subskills: [HB, 'Helping Speed S'] }, 60)).toEqual([HB]);
+  });
+
+  it("keep the line's only team booster instead of advising candy", () => {
+    const v = verdictFor(withBoosts(30, HB), [entry('a', 85)]);
+    expect(v.kind).toBe('role');
+    expect(v.role).toBe('team');
+    expect(v.versus).toBeUndefined();
+  });
+
+  it('keep a better booster over the current one, and only a clearly better one', () => {
+    const v = verdictFor(withBoosts(50, HB), [entry('a', 85), boosting(entry('b', 40), HB)]);
+    expect(v.role).toBe('team');
+    expect(v.versus?.id).toBe('b');
+    expect(verdictFor(withBoosts(41, HB), [entry('a', 85), boosting(entry('b', 40), HB)]).kind).toBe('release');
+    expect(verdictFor(withBoosts(30, HB), [boosting(entry('a', 85), HB)]).kind).toBe('release'); // the crown already boosts
+  });
+
+  it('rank two boosters above one, whatever the grade', () => {
+    expect(verdictFor(withBoosts(20, HB, ERB), [entry('a', 85), boosting(entry('b', 70), HB)]).role).toBe('team');
+    expect(verdictFor(withBoosts(70, HB), [entry('a', 85), boosting(entry('b', 20), HB, ERB)]).kind).toBe('release');
+  });
+
+  it("flag the line's best booster in the Den, unless it's the crown", () => {
+    const line = [entry('a', 85), boosting(entry('b', 40), HB), boosting(entry('c', 30), HB, ERB), boosting(entry('d', 60), ERB)];
+    expect(lineHonours(line).roles.get('c')).toEqual(['team']);
+    expect(lineHonours(line).roles.has('b')).toBe(false);
+    expect(lineHonours([boosting(entry('a', 85), HB), boosting(entry('b', 40), HB)]).roles.size).toBe(0);
   });
 });
 
