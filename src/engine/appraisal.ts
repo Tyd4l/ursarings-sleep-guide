@@ -6,7 +6,7 @@ import { rateWith, ratingBasis, type Rating, type RatingOptions } from './rating
 import type { Metric, PokemonBuild } from './types';
 
 /** Bump when the grading itself changes, so saved grades are recomputed. */
-export const RATING_VERSION = 3;
+export const RATING_VERSION = 4;
 
 export interface Appraisal {
   rating: Rating;

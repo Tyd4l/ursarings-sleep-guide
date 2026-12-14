@@ -4,10 +4,9 @@
   "committedAt": "2026-12-06T20:24:40-05:00",
   "path": "backend/src",
   "entries": [
-    "services/simulation-service/simulation-service.ts",
     "services/simulation-service/team-simulator/team-simulator.ts",
     "services/simulation-service/team-simulator/cooking-state/cooking-state.ts",
     "utils/random-utils/pre-generated-random.ts"
   ],
-  "files": 79
+  "files": 61
 }

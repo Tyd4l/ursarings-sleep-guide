@@ -1,10 +1,12 @@
-import { setupAndRunProductionSimulation } from 'nerolis-lab-sim';
-import { CarrySizeUtils, COMPLETE_POKEDEX, MEALS_IN_DAY, nature, subskill } from 'sleepapi-common';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TeamSimulator } from 'nerolis-lab-sim';
+import { CarrySizeUtils, COMPLETE_POKEDEX, ingredientSetToFloatFlat, ISLANDS, nature, subskill } from 'sleepapi-common';
+import { describe, expect, it } from 'vitest';
+import { FULL_DAYS } from '@/engine/engines/team-of-one';
 import {
   DEFAULT_CONTEXT,
   getSpecies,
   project,
+  randomStream,
   rate,
   rollSubskills,
   seededRandom,
@@ -14,14 +16,6 @@ import {
   type PokemonBuild,
 } from '../src/engine';
 import { REFERENCE_BUILDS } from './fixtures/references';
-
-// Energy skills, Metronome and Disguise use Monte Carlo inside the simulator: seed it so results repeat.
-beforeEach(() => {
-  vi.spyOn(Math, 'random').mockImplementation(seededRandom(42));
-});
-afterEach(() => {
-  vi.restoreAllMocks();
-});
 
 const bewear: PokemonBuild = {
   species: 'BEWEAR',
@@ -33,42 +27,54 @@ const bewear: PokemonBuild = {
 };
 
 describe('production', () => {
-  it("gives the same day as calling Neroli's Lab's simulator directly", () => {
+  it("gives the same day as running Neroli's Lab's team simulator directly", () => {
     const mon = getSpecies('BEWEAR');
-    const direct = setupAndRunProductionSimulation({
-      pokemonSet: { pokemon: mon, ingredientList: [mon.ingredient0[0]!, mon.ingredient30[1]!, mon.ingredient60[0]!] },
-      input: {
-        level: 60,
-        ribbon: 0,
-        nature: nature.QUIET,
-        subskills: new Set([subskill.INGREDIENT_FINDER_M.name, subskill.HELPING_SPEED_M.name, subskill.INVENTORY_L.name]),
-        skillLevel: 3,
-        inventoryLimit: CarrySizeUtils.baseCarrySize(mon),
-        e4eProcs: 0,
-        e4eLevel: 1,
-        cheer: 0,
-        extraHelpful: 0,
-        helperBoostProcs: 0,
-        helperBoostUnique: 0,
-        helperBoostLevel: 1,
-        helpingBonus: 0,
+    // Lv 60: the first three subskills are unlocked.
+    const unlocked = new Set([subskill.INGREDIENT_FINDER_M.name, subskill.HELPING_SPEED_M.name, subskill.INVENTORY_L.name]);
+    const simulator = new TeamSimulator({
+      settings: {
         camp: false,
-        erb: 0,
-        incense: false,
         // The engine's default schedule: asleep 03:00–10:00.
-        mainBedtime: { hour: 3, minute: 0, second: 0 },
-        mainWakeup: { hour: 10, minute: 0, second: 0 },
+        bedtime: { hour: 3, minute: 0, second: 0 },
+        wakeup: { hour: 10, minute: 0, second: 0 },
+        includeCooking: false,
+        stockpiledIngredients: ingredientSetToFloatFlat([]),
+        potSize: 0,
+        island: { ...ISLANDS.find((i) => i.shortName === 'greengrass')!, areaBonus: 0, berries: [] },
       },
-      monteCarloIterations: 500,
+      members: [
+        {
+          pokemonWithIngredients: { pokemon: mon, ingredientList: [mon.ingredient0[0]!, mon.ingredient30[1]!, mon.ingredient60[0]!] },
+          settings: {
+            level: 60,
+            ribbon: 0,
+            carrySize: CarrySizeUtils.calculateCarrySize({
+              baseWithEvolutions: CarrySizeUtils.baseCarrySize(mon),
+              subskillsLevelLimited: unlocked,
+              ribbon: 0,
+              camp: false,
+            }),
+            nature: nature.QUIET,
+            skillLevel: 3,
+            subskills: unlocked,
+            externalId: 'direct',
+            sneakySnacking: false,
+          },
+        },
+      ],
+      iterations: FULL_DAYS,
+      // The app's own random numbers (see src/engine/random.ts), seeded as a plain run is.
+      rng: randomStream(1),
     });
+    for (let day = 0; day < FULL_DAYS; day++) simulator.simulate();
+    const direct = simulator.results().members[0]!;
     const ours = simulate(bewear);
 
-    expect(ours.dayHelps).toBe(direct.detailedProduce.dayHelps);
-    expect(ours.nightHelps).toBe(direct.detailedProduce.nightHelps);
-    expect(ours.skill.triggersPerDay).toBeCloseTo(direct.summary.skillProcs, 9);
-    expect(ours.berry.perDay).toBeCloseTo(direct.detailedProduce.produce.berries.reduce((s, b) => s + b.amount, 0), 9);
-    const directIngredients = direct.detailedProduce.produce.ingredients.reduce((s, i) => s + i.amount, 0) * MEALS_IN_DAY;
-    expect(ours.ingredientsPerDay).toBeCloseTo(directIngredients, 9);
+    expect(ours.dayHelps).toBeCloseTo(direct.advanced.dayHelps, 9);
+    expect(ours.nightHelps).toBeCloseTo(direct.advanced.nightHelps, 9);
+    expect(ours.skill.triggersPerDay).toBeCloseTo(direct.skillProcs, 9);
+    expect(ours.berry.perDay).toBeCloseTo(direct.produceTotal.berries.reduce((s, b) => s + b.amount, 0), 9);
+    expect(ours.ingredientsPerDay).toBeCloseTo(direct.produceTotal.ingredients.reduce((s, i) => s + i.amount, 0), 9);
   });
 
   it('follows the sleep schedule', () => {
@@ -76,7 +82,7 @@ describe('production', () => {
     expect(DEFAULT_CONTEXT.wakeup).toBe('10:00');
     const late = simulate(bewear); // asleep 03:00–10:00 (7 h)
     const early = simulate(bewear, { context: { ...DEFAULT_CONTEXT, bedtime: '22:00', wakeup: '07:00' } }); // 9 h
-    expect(late.dayHelps + late.nightHelps).toBe(late.helpsPerDay);
+    expect(late.dayHelps + late.nightHelps).toBeCloseTo(late.helpsPerDay, 9);
     // More sleep restores more energy, so the longer sleeper helps more often over the day.
     expect(early.averageEnergy).toBeGreaterThan(late.averageEnergy);
     expect(early.nightHelps).toBeGreaterThan(late.nightHelps);
@@ -106,14 +112,15 @@ describe('production', () => {
         all.push(simulate({ ...stufful, level: 60, skillLevel: skillLevelAt(stufful, 60), ingredients: [0, b, c] }));
     const mean = all.reduce((s, p) => s + p.ingredientValuePerDay, 0) / all.length;
     expect(all.length).toBeGreaterThan(1);
-    expect(projected.ingredientValuePerDay).toBeCloseTo(mean, 6);
+    // The projection's runs share one run's length, so it's close to (not exactly) the full-length mean.
+    expect(Math.abs(projected.ingredientValuePerDay / mean - 1)).toBeLessThan(0.015);
   });
 
   // Pinned results for reference builds across specialties and skill types. If a data sync
   // changes these, the snapshot diff shows exactly what moved: review it before accepting.
   const references = REFERENCE_BUILDS;
   it.each(references)('pins the day of $species at Lv $level', (build) => {
-    const p = simulate(build, { monteCarloIterations: 200 });
+    const p = simulate(build);
     const r = (x: number) => Math.round(x * 1000) / 1000;
     expect({
       helpInterval: p.helpInterval,
@@ -129,10 +136,7 @@ describe('production', () => {
 
   it('simulates every species and form without errors', () => {
     for (const p of COMPLETE_POKEDEX) {
-      const day = simulate(
-        { species: p.name, level: 60, nature: 'Bashful', subskills: [], ingredients: [0, 0, 0], skillLevel: 1 },
-        { monteCarloIterations: 5 },
-      );
+      const day = simulate({ species: p.name, level: 60, nature: 'Bashful', subskills: [], ingredients: [0, 0, 0], skillLevel: 1 }, { days: 7 });
       expect(day.helpsPerDay, p.name).toBeGreaterThan(20);
       expect(day.berry.perDay + day.ingredientsPerDay, p.name).toBeGreaterThan(0);
       expect(Number.isFinite(day.skill.triggersPerDay), p.name).toBe(true);
@@ -167,7 +171,8 @@ describe('subskill rolls', () => {
   });
 });
 
-describe('rating', () => {
+// A grade simulates hundreds of catches for weeks each: a few seconds per grade.
+describe('rating', { timeout: 30_000 }, () => {
   it('puts a textbook ingredient Bewear at the top and an EXP-subskill one at the bottom', () => {
     const top = rate(bewear, { samples: 1500 });
     expect(top.focus).toEqual(['ingredient']);

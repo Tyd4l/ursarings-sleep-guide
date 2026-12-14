@@ -43,10 +43,12 @@ The pull request's text has the change report (`scripts/data-report.mjs`), and t
    - A changed **snapshot** in `tests/engine.test.ts` means a reference Pokémon's day moved. If the
      report explains it (a skill or a Pokémon changed), accept it with `npx vitest run -u`. If it
      moved and nothing in the report explains it, find out why before accepting.
-   - A failure in `tests/engines.test.ts`: the replacement engine drifted from the one in use (see
-     "If the single-Pokémon simulator disappears" below). Fix `src/engine/engines/team-of-one.ts`.
+   - A failure in **"gives the same day as running Neroli's Lab's team simulator directly"**: our
+     translation (`src/engine/engines/team-of-one.ts`) no longer matches their simulator. Fix it.
    - Any other failure, or a **type error**: Neroli's Lab changed something our translation layer
      (`src/engine/engines/`, `production.ts`, `team.ts`) relies on. Fix our side.
+   - A new kind of skill or a big change to how days are simulated: see "How the app simulates a
+     Pokémon" below.
    - **Never edit files under `vendor/` by hand**: every sync copies them again. Our own code
      adapts to theirs.
 5. **New mechanics.**
@@ -99,40 +101,31 @@ that page. It reviews; it doesn't release.
   data file; force-push `main`.
 - **When nothing is open:** say so in one line and stop.
 
-## If the single-Pokémon simulator disappears
+## How the app simulates a Pokémon
 
-Grading, the Den and the Dex run Neroli's Lab's older single-Pokémon simulator
-(`setupAndRunProductionSimulation`), which they've marked for removal in their "Sleep API 2.0".
-A replacement is built and waiting: their newer team simulator with a team of one
-(`src/engine/engines/team-of-one.ts`). The switch is `PRODUCTION_ENGINE` in
-`src/engine/production.ts`, set to `'single'` for now.
+Grading, the Den, the Dex and the Weekly Team all run Neroli's Lab's **team simulator**: a team of
+one for a single Pokémon (`src/engine/engines/team-of-one.ts`), up to five for the Weekly Team
+(`src/engine/team.ts`). Until 0.6.0, grading ran their older single-Pokémon simulator, which they
+have marked for removal; the sync no longer copies it.
 
-**Kept ready:** `tests/engines.test.ts` compares the two on every test run, the weekly sync
-included. It checks the 11 reference Pokémon (`tests/fixtures/references.ts`) and five grades, and
-it runs a whole appraisal on the replacement. If a sync makes them drift apart, the sync pull
-request shows it. Fix the translation in `team-of-one.ts` then, while the old one still works to
-compare against.
+The simulator plays out real days, help by help, so every run carries luck: skill triggers above
+all, a few a day, come out high or low by chance. Grades stay steady because of three settings,
+measured on 2026-12-14 against runs ten times as long on a real Den of 58:
 
-**What to expect from the switch** (measured 2026-12-13): identical help intervals, helps and
-berries within a few percent, skill triggers 4–16% higher (the newer simulator counts them
-differently), and bigger differences for skills like Extra Helpful and Disguise. Grades mostly move
-by 1–3 points, and up to about 13 for some skill specialists. A grade takes about half as long.
+- **Each run draws its own random numbers** (`randomStream` in `src/engine/random.ts`), seeded by
+  the build: the same build always gets the same luck, and the 1,000 random catches a grade
+  compares against don't share theirs, so it averages out. Neroli's Lab's own random numbers are
+  one shared list that every run starts at the top of, rounded to steps of 1/256 (a 2.5% skill
+  chance acts like 2.7%). The Weekly Team still uses theirs, so teams compare on the same luck.
+- **`RATING_SAMPLES` and `QUICK_DAYS`** (1,000 random catches of 56 days each): grades within
+  about a point of 700-day runs, 3 at most.
+- **`FULL_DAYS`** (5,600 days) for the catch itself and its explanations: a skill specialist's
+  grade still moves by about 1.5 points between runs this long. Explanations under 1%
+  (`MIN_EFFECT` in `src/engine/explain.ts`) aren't shown.
 
-**When a sync removes it** (`scripts/sync-nerolis-lab.mjs` fails on the missing entry point, so the
-sync pull request shows an error):
-
-1. Don't merge the failing sync. The app keeps working with the copy it has.
-2. On `main`, switch over:
-   - `src/engine/production.ts`: set `PRODUCTION_ENGINE` to `'team'`, and remove the
-     `simulateSingle` import and its branch in `simulate()`.
-   - Delete `src/engine/engines/single.ts`, `tests/engines.test.ts`, and the direct-comparison test
-     in `tests/engine.test.ts` (the one that imports `setupAndRunProductionSimulation`).
-   - `vendor/nerolis-lab-sim/index.ts`: remove the `setupAndRunProductionSimulation` and
-     `ProductionStats` exports (`calculateHelpSpeedBeforeEnergy` stays: the team simulator uses it).
-   - `scripts/sync-nerolis-lab.mjs`: remove `simulation-service.ts` from `SIM_ENTRIES`.
-   - Bump `RATING_VERSION` in `src/engine/appraisal.ts`, so the Den re-grades once.
-   - `npx vitest run -u` to accept the moved reference days, then `npm test` and `npm run build`.
-3. Release that, then run the sync again: it now copies only what the team simulator needs.
+Together, a grade lands within about 2 points of what endless runs would give, and is the same
+every time. If a sync changes how days are simulated (a new kind of skill, say), check a few grades
+by hand; if grades start to look jumpy, measure again before changing these numbers.
 
 ## Commands
 

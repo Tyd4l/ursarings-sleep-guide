@@ -1,25 +1,28 @@
-// A Pokémon's day from Neroli's Lab's team simulator, with a team of one: the replacement for
-// engines/single.ts, ready for the day their single-Pokémon simulator is removed (see
-// PRODUCTION_ENGINE in production.ts). Until then it's switched off, and tests/engines.test.ts
-// checks that the two keep agreeing.
-//
-// The team simulator plays out real days with random help and skill timing, so a short run is a
-// little noisy. Every run starts from the same random numbers, so catches compared against each
-// other share their luck; 'quick' runs (for the thousands of random catches a grade compares
-// against) are short, and 'full' runs (what's shown) are long.
-import { calculateHelpSpeedBeforeEnergy, createPreGeneratedRandom, TeamSimulator } from 'nerolis-lab-sim';
+// A Pokémon's day from Neroli's Lab's team simulator with a team of one (the Weekly Team runs the
+// same simulator with up to five). It plays out real days, help by help, so every run carries
+// luck: skill triggers above all, a few a day, come out high or low by chance. Two things keep
+// grades steady:
+// - Each run draws its own random numbers (randomStream), seeded by the build. The random catches
+//   a grade compares against don't share their luck, so it averages out across them.
+// - 'quick' runs (those random catches) are kept short; 'full' runs (the catch itself and its
+//   explanations) are long, so what's shown carries almost none.
+import { calculateHelpSpeedBeforeEnergy, TeamSimulator } from 'nerolis-lab-sim';
 import { berryPowerForLevel, ingredientSetToFloatFlat, ISLANDS, type IslandInstance, type TeamSettings } from 'sleepapi-common';
 import { getSpecies, type SimulationOptions } from '../production';
+import { randomStream } from '../random';
 import { teamMember } from '../team';
 import { DEFAULT_CONTEXT, type IngredientOutput, type PokemonBuild, type Production } from '../types';
 
 /**
- * Days per run: 'quick' for comparison catches, 'full' for what's shown. Measured on 2026-12-13:
- * 14-day runs grade the same as 28-day ones (within a point) in half the time; 350 days keeps a
- * shown day within a few percent. A grade then takes about half as long as with engines/single.ts.
+ * Days per run, measured on 2026-12-14 on a real Den of 58 against runs ten times as long:
+ * - QUICK_DAYS, for the random catches a grade compares against (RATING_SAMPLES of them, in
+ *   rating.ts): their luck averages out across them, and 56 days keeps grades within about a
+ *   point of 700-day runs (3 at most, for skill specialists).
+ * - FULL_DAYS, for the catch itself and its explanations: a skill specialist's grade still moves
+ *   by about 3 points between 1,400-day runs, and half that at 5,600 days.
  */
-export const QUICK_DAYS = 14;
-export const FULL_DAYS = 350;
+export const QUICK_DAYS = 56;
+export const FULL_DAYS = 5600;
 
 const parseTime = (hhmm: string) => {
   const [hour = 0, minute = 0] = hhmm.split(':').map(Number);
@@ -46,13 +49,13 @@ export function simulateTeamOfOne(build: PokemonBuild, options: SimulationOption
     island: NEUTRAL_ISLAND,
   };
   const member = teamMember({ id: 'solo', build: { ...build, level } }, ctx.camp);
-  const rng = createPreGeneratedRandom();
+  const rng = randomStream(options.seed ?? 1);
   const simulator = new TeamSimulator({ settings, members: [member], iterations: days, rng });
   for (let i = 0; i < days; i++) simulator.simulate();
   const m = simulator.results().members[0]!;
   const a = m.advanced;
 
-  // Berries, the Pokémon's own kind, skill berries included (as the single-Pokémon engine counts them).
+  // Berries of the Pokémon's own kind, skill berries included.
   let berriesPerDay = 0;
   let berryStrength = 0;
   for (const set of m.produceTotal.berries) {

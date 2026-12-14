@@ -54,8 +54,9 @@ const day = computed<Production | { error: string } | null>(() => {
     return project(
       { species: p.name, level: 1, nature: 'Bashful', subskills: [], ingredients: [null, null, null], skillLevel: 1 },
       dayLevel.value,
-      // Only energy skills, Metronome and Disguise use these; 30 keeps clicks snappy.
-      { context: settings.context, monteCarloIterations: 30, quality: 'full' },
+      // Runs on the screen's own thread, once per ingredient combination: 350 days (within a
+      // few percent of a long run) keeps clicks snappy.
+      { context: settings.context, days: 350 },
     );
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };

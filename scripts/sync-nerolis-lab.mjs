@@ -1,8 +1,7 @@
 // Copies two parts of Neroli's Lab at a pinned commit:
 //   vendor/nerolis-lab-common/src  their shared `common` package (game data + calculation utilities)
-//   vendor/nerolis-lab-sim/src     the files of their backend that the single-Pokémon production
-//                                  simulator and the team simulator need (found by following their
-//                                  imports), nothing else
+//   vendor/nerolis-lab-sim/src     the files of their backend that their team simulator needs
+//                                  (found by following its imports), nothing else
 //
 //   npm run sync:data              re-sync at the commit pinned in SOURCE.json
 //   npm run sync:data -- --latest  move the pin to the newest commit on main, then sync
@@ -23,8 +22,7 @@ const cacheDir = join(root, '.cache', 'nerolis-lab');
 const REPO = 'https://github.com/nerolis-lab/nerolis-lab.git';
 /** The simulators' entry points, relative to backend/src. */
 const SIM_ENTRIES = [
-  'services/simulation-service/simulation-service.ts', // one Pokémon (grading)
-  'services/simulation-service/team-simulator/team-simulator.ts', // a team of five (weekly planner)
+  'services/simulation-service/team-simulator/team-simulator.ts', // a team (weekly planner), or a team of one (grading)
   'services/simulation-service/team-simulator/cooking-state/cooking-state.ts',
   'utils/random-utils/pre-generated-random.ts',
 ];

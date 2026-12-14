@@ -18,6 +18,9 @@ const NO_EFFECT = [subskills.SLEEP_EXP_BONUS.name, subskills.RESEARCH_EXP_BONUS.
 
 const NEUTRAL = natures.NATURES.find((n) => n.positiveModifier === 'neutral')!.name;
 
+/** Effects smaller than this aren't shown. */
+export const MIN_EFFECT = 0.01;
+
 function score(p: Production, focus: Metric[], base: Production) {
   // Average relative output over the graded metrics (one for most species, three for "all").
   return focus.reduce((s, m) => s + metricValue(p, m) / Math.max(1e-9, metricValue(base, m)), 0) / focus.length;
@@ -25,11 +28,12 @@ function score(p: Production, focus: Metric[], base: Production) {
 
 export function explain(
   build: PokemonBuild,
-  options: { targetLevel?: number; context?: ProductionContext; monteCarloIterations?: number } = {},
+  options: { targetLevel?: number; context?: ProductionContext } = {},
 ): Factor[] {
   const context = options.context ?? DEFAULT_CONTEXT;
   const targetLevel = Math.max(build.level, options.targetLevel ?? 60);
-  const sim = { context, monteCarloIterations: options.monteCarloIterations ?? 60, quality: 'full' as const };
+  // Every variant runs the same long, seeded day as the catch, so they differ only by the trait.
+  const sim = { context, quality: 'full' as const };
   const focus = focusFor(getSpecies(build.species).specialty);
   const base = project(build, targetLevel, sim);
   const baseSkill = skillLevelAt(build, 1);
@@ -55,5 +59,6 @@ export function explain(
     factors.push({ kind: 'subskill', name, effect: effectOf(variant({ subskills: list })) });
   });
 
-  return factors.filter((f) => Math.abs(f.effect) >= 0.005).sort((a, b) => b.effect - a.effect);
+  // Under 1% is within the simulator's own day-to-day luck: not worth showing.
+  return factors.filter((f) => Math.abs(f.effect) >= MIN_EFFECT).sort((a, b) => b.effect - a.effect);
 }

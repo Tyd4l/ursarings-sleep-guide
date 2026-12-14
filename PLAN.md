@@ -45,8 +45,8 @@
 ```
 vendor/nerolis-lab-common/   Neroli's Lab's common/src (unmodified, minus tests), pinned in SOURCE.json,
                              built to one ES module + type declarations (dist/, not committed)
-vendor/nerolis-lab-sim/      the 27 files of their backend that their single-Pokémon production simulator
-                             needs (unmodified), plus our one-file entry point (index.ts)
+vendor/nerolis-lab-sim/      the files of their backend that their simulator needs, unmodified (27 at first,
+                             61 since 0.6.0), plus our one-file entry point (index.ts)
 scripts/sync-nerolis-lab.mjs re-copies both at the pinned (or latest) commit
 scripts/build-vendor.mjs     builds both (runs automatically before dev, test and build)
 scripts/build-sprites.mjs    PokéAPI renders + Handpicked Artworks → public/ (webp)
@@ -81,7 +81,7 @@ Pokémon Sleep doesn't publish its formulas. The community has worked them out, 
 
 **Checked on 2026-12-11:** Neroli's Lab lists **253 Pokémon Sleep entries**: species, regional forms, Pumpkaboo and Gourgeist sizes, and event costumes. It also has 18 berries and 20 ingredients, Snackable Nuts included. Snom and Frosmoth, released on 2026-12-09, aren't in it yet. Until a new species reaches Neroli's Lab, it can be added by hand in `overrides.json`.
 
-**What the engine models, per Pokémon, per day.** Since step 1, the engine runs Neroli's Lab's own single-Pokémon simulator, which models all of the following. It steps through the day in 5-minute ticks, with energy decay, three meals, help timing, the inventory filling up, overnight sneaky snacking, and skill triggers (one stored overnight). Energy skills, Metronome and Disguise go through its Monte Carlo layer. They mark this simulator as legacy, to be replaced in their "Sleep API 2.0": if a future sync loses it, we keep our pinned copy.
+**What the engine models, per Pokémon, per day.** Since 0.6.0, the engine runs Neroli's Lab's team simulator with a team of one (steps 1 to 5 ran their older single-Pokémon simulator, which they've marked for removal). It plays out real days in 5-minute ticks, help by help: energy decay, meals, help timing, the inventory filling up, overnight sneaky snacking, and skill triggers (up to two stored overnight), every skill's effect included. Every run draws its own seeded random numbers, so a result never changes between runs (MAINTENANCE.md, "How the app simulates a Pokémon").
 
 - **Help interval:** base frequency, level, nature, Helping Speed S/M, the team's Helping Bonus, and energy.
 - **Ingredient and skill chance:** base percentages, nature (±20%), and Ingredient Finder or Skill Trigger S/M (+18% / +36%).
@@ -110,8 +110,8 @@ Pokémon Sleep doesn't publish its formulas. The community has worked them out, 
 
 Rather than hand-picked weights, the appraiser ranks a catch against every way that species could have turned out:
 
-1. Simulate 3,000 random catches of the same species at a target level: Lv 60 by default, or the catch's own level if higher. Each gets a random nature, five subskills rolled the way the game does, and random ingredient picks. Energy skills, Metronome and Disguise get 1,500 catches, because their simulation is slower. The random numbers are seeded, so a grade never changes between runs.
-2. Project your catch to the same level:
+1. Simulate 1,000 random catches of the same species at a target level: Lv 60 by default, or the catch's own level if higher. Each gets a random nature, five subskills rolled the way the game does, and random ingredient picks, and is simulated for 56 days with its own luck. The random numbers are seeded, so a grade never changes between runs.
+2. Project your catch to the same level, and simulate it for 5,600 days:
    - Skill Level Up subskills raise the skill level as their slots unlock.
    - Ingredient slots not yet unlocked are averaged over everything they could roll.
 3. Score each catch for its specialty:
@@ -331,5 +331,11 @@ You tested the update from 0.1.1 to 0.2.0: it worked, so the desktop setup is fu
 - **Tests:** 70.
 
 **Replacement engine (2026-12-13):** Neroli's Lab's team simulator with a team of one (`src/engine/engines/team-of-one.ts`) is built and switched off (`PRODUCTION_ENGINE = 'single'` in `src/engine/production.ts`). `tests/engines.test.ts` compares it with the single-Pokémon simulator on every test run, the weekly sync included. MAINTENANCE.md lists the switch-over steps. Tests: 88.
+
+**The switch (2026-12-14):** grading, the Den and the Dex now run Neroli's Lab's team simulator with a team of one. Their single-Pokémon simulator is gone, with the 18 files only it needed (61 remain in `vendor/nerolis-lab-sim`).
+- **Each run draws its own random numbers** (`src/engine/random.ts`). Neroli's Lab's are one shared list that every run starts at the top of, so thousands of random catches shared their luck, and they're rounded to steps of 1/256, so a 2.5% skill chance acted like 2.7%. That caused most of the gap first measured between the two simulators: with it fixed, they agree on a copy of your Den within 1.8 points (median; 6.4 at most).
+- **Settings**, measured against runs ten times as long: 1,000 random catches of 56 days each, and 5,600 days for the catch itself and its explanations. A grade lands within about 2 points of endless runs, and is the same every time. Explanations under 1% aren't shown.
+- **On your Den (58 Pokémon):** no crown changes, 6 grades change tier (all by a few points across a boundary), and Togepi's explanation is sensible again. A grade takes 1.9 s on average (2.6 s before); Metronome and Ingredient Magnet ones take 5 to 10 s.
+- `RATING_VERSION` 4: the Den re-grades once after the update. Tests: 70 (the comparison with the old simulator is gone with it).
 
 **Next:** step 4, bear polish.

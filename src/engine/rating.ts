@@ -1,9 +1,10 @@
-// Grades a catch against every way its species could have rolled: thousands of random catches
+// Grades a catch against every way its species could have rolled: a thousand random catches
 // (nature, subskills, ingredient picks) at the same target level, simulated the same way.
 // Eureka Seed species (Mew, Darkrai…) are graded against fully seeded ones instead.
-import { BerryBurstDisguise, Metronome, nature as natures, subskill as subskills, type Subskill } from 'sleepapi-common';
+import { nature as natures, subskill as subskills, type Subskill } from 'sleepapi-common';
 import { gradeFor, type Grade } from '@/data/grades';
 import { getSpecies, ingredientOptions, isEureka, project, simulate, skillLevelAt, unlockedSubskillSlots } from './production';
+import { seededRandom, seedFrom } from './random';
 import { DEFAULT_CONTEXT, metricValue, type Metric, type PokemonBuild, type Production, type ProductionContext } from './types';
 
 /**
@@ -63,18 +64,6 @@ export function focusFor(specialty: string): Metric[] {
   return METRICS; // 'all': Darkrai, Mew…
 }
 
-/** Small, fast, seedable random numbers (mulberry32), so a grade never flickers between runs. */
-export function seededRandom(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 /**
  * What a Eureka Seed can give in a subskill slot. No source lists the pool yet, so it's every
  * subskill, each equally likely (Pokébip: the draw is "équiprobable"). The game shows the real
@@ -132,22 +121,20 @@ export interface RatingBasis {
   sorted: Record<Metric, number[]>;
   samples: number;
   distinctBuilds: number;
-  /** Monte Carlo iterations a projection of this species needs. */
-  iterations: number;
 }
+
+/**
+ * Random catches a grade compares against. Each is simulated for QUICK_DAYS with its own random
+ * numbers, so their luck averages out; see engines/team-of-one.ts for how both were measured.
+ */
+export const RATING_SAMPLES = 1000;
 
 export function ratingBasis(build: PokemonBuild, options: RatingOptions = {}): RatingBasis {
   const context = options.context ?? DEFAULT_CONTEXT;
   const targetLevel = Math.max(build.level, options.targetLevel ?? 60);
   const species = getSpecies(build.species);
   const eureka = isEureka(species);
-  // Energy skills, Metronome and Disguise are simulated by Monte Carlo (their triggers change the
-  // day itself), which is ~7× slower: fewer random catches, fewer iterations each.
-  const slowSkill = species.skill.hasUnit('energy') || species.skill.is(Metronome) || species.skill.is(BerryBurstDisguise);
-  // Fully seeded Eureka Pokémon almost never repeat (every subskill equally likely, 8 ingredients a
-  // slot), so nothing is saved by the cache: 1,000 of them keep the grade within a point or two.
-  const samples = options.samples ?? (eureka ? 1000 : slowSkill ? 1500 : 3000);
-  const sampleIterations = slowSkill ? 12 : 30;
+  const samples = options.samples ?? RATING_SAMPLES;
   const opts = ingredientOptions(species);
   const random = seededRandom(options.seed ?? 20261211);
 
@@ -186,7 +173,8 @@ export function ratingBasis(build: PokemonBuild, options: RatingOptions = {}): R
     const key = `${nature.frequency}|${nature.ingredient}|${nature.skill}|${nature.energy}|${effective}|${ingredients}|${candidate.skillLevel}`;
     let result = cache.get(key);
     if (!result) {
-      const p = simulate(candidate, { context, monteCarloIterations: sampleIterations, quality: 'quick' });
+      // Seeded by the build: the same build always gets the same luck, and different builds don't share it.
+      const p = simulate(candidate, { context, quality: 'quick', seed: seedFrom(key) });
       result = { berry: metricValue(p, 'berry'), ingredient: metricValue(p, 'ingredient'), skill: metricValue(p, 'skill') };
       cache.set(key, result);
     }
@@ -202,7 +190,6 @@ export function ratingBasis(build: PokemonBuild, options: RatingOptions = {}): R
     sorted: values,
     samples,
     distinctBuilds: cache.size,
-    iterations: slowSkill ? 500 : 30,
   };
 }
 
@@ -212,7 +199,7 @@ export function scoreWith(basis: RatingBasis, production: Production): number {
 }
 
 export function rateWith(basis: RatingBasis, build: PokemonBuild): Rating {
-  const production = project(build, basis.targetLevel, { context: basis.context, monteCarloIterations: 500, quality: 'full' });
+  const production = project(build, basis.targetLevel, { context: basis.context, quality: 'full' });
   const metrics = {} as Record<Metric, MetricRating>;
   for (const m of METRICS) {
     const sorted = basis.sorted[m];

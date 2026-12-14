@@ -1,7 +1,6 @@
 // A Pokémon's average day, and the game rules around it (slots, unlock levels, skill levels).
-// The day itself comes from one of two Neroli's Lab simulators, chosen by PRODUCTION_ENGINE below:
-// engines/single.ts or engines/team-of-one.ts. Both only translate: our PokemonBuild in, a flat
-// Production out.
+// The day itself comes from Neroli's Lab's team simulator with a team of one
+// (engines/team-of-one.ts), which only translates: our PokemonBuild in, a flat Production out.
 import {
   COMPLETE_POKEDEX,
   ingredient as ingredientData,
@@ -10,8 +9,7 @@ import {
   type IngredientSet,
   type Pokemon,
 } from 'sleepapi-common';
-import { simulateSingle } from './engines/single';
-import { simulateTeamOfOne } from './engines/team-of-one';
+import { FULL_DAYS, QUICK_DAYS, simulateTeamOfOne } from './engines/team-of-one';
 import type { IngredientOutput, PokemonBuild, Production, ProductionContext } from './types';
 
 export const SUBSKILL_UNLOCK_LEVELS = [10, 25, 50, 70, 80] as const;
@@ -75,38 +73,20 @@ export function skillLevelAt(build: PokemonBuild, level: number): number {
 
 export interface SimulationOptions {
   context?: ProductionContext;
-  /** The single-Pokémon simulator: Monte Carlo runs, for energy skills, Metronome and Disguise only. */
-  monteCarloIterations?: number;
   /**
-   * The team-of-one engine: how long to simulate. 'quick' for the thousands of random catches a
-   * grade compares against, 'full' for what's shown. (The single-Pokémon simulator ignores it.)
+   * How long to simulate: 'quick' for the random catches a grade compares against, 'full' (the
+   * default) for what's shown. See QUICK_DAYS and FULL_DAYS in engines/team-of-one.ts.
    */
   quality?: 'quick' | 'full';
-  /** The team-of-one engine: days to simulate, overriding `quality`. */
+  /** Days to simulate, overriding `quality`. */
   days?: number;
+  /** Which random numbers the run uses (see randomStream). */
+  seed?: number;
 }
-
-/**
- * THE SWITCH. Which simulator works out a Pokémon's day for grading, the Den and the Dex:
- *   'single': Neroli's Lab's single-Pokémon simulator (engines/single.ts), used since step 1.
- *   'team':   their team simulator with a team of one (engines/team-of-one.ts), kept ready for the
- *             day the single-Pokémon one is removed upstream. tests/engines.test.ts compares the
- *             two every time the tests run, the weekly data sync included.
- * Switching over is described in MAINTENANCE.md ("If the single-Pokémon simulator disappears").
- */
-export const PRODUCTION_ENGINE: ProductionEngine = 'single';
-export type ProductionEngine = 'single' | 'team';
-
-let engine: ProductionEngine = PRODUCTION_ENGINE;
-/** For tests that compare the two engines. The app always runs PRODUCTION_ENGINE. */
-export function useProductionEngine(e: ProductionEngine) {
-  engine = e;
-}
-export const currentProductionEngine = () => engine;
 
 /** One average day at the build's own level. Every ingredient slot unlocked at that level must be known. */
 export function simulate(build: PokemonBuild, options: SimulationOptions = {}): Production {
-  return engine === 'team' ? simulateTeamOfOne(build, options) : simulateSingle(build, options);
+  return simulateTeamOfOne(build, options);
 }
 
 /** Averages several days (used when ingredient picks are still unknown). */
@@ -156,5 +136,11 @@ export function project(build: PokemonBuild, targetLevel: number, options: Simul
   for (const a of choices[0]!) for (const b of choices[1]!) for (const c of choices[2]!) {
     builds.push({ ...build, level, skillLevel: skillLevelAt(build, level), ingredients: [a, b, c] });
   }
-  return averageProductions(builds.map((b) => simulate(b, options)));
+  // Several unknown slots: the runs share one run's length (their luck averages out together), each
+  // with its own random numbers, so a young catch takes no longer than one at Lv 60.
+  const days = options.days ?? (options.quality === 'quick' ? QUICK_DAYS : FULL_DAYS);
+  if (builds.length === 1) return simulate(builds[0]!, { ...options, days });
+  const each = Math.max(QUICK_DAYS, Math.round(days / builds.length));
+  const seed = options.seed ?? 1;
+  return averageProductions(builds.map((b, i) => simulate(b, { ...options, days: each, seed: seed + i })));
 }

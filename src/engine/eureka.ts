@@ -49,7 +49,7 @@ export function seedAdvice(build: PokemonBuild, basis: RatingBasis): SeedAdvice 
   const species = getSpecies(build.species);
   const opts = ingredientOptions(species);
   const scoreOf = (b: PokemonBuild) =>
-    scoreWith(basis, project(b, basis.targetLevel, { context: basis.context, monteCarloIterations: basis.iterations, quality: 'quick' }));
+    scoreWith(basis, project(b, basis.targetLevel, { context: basis.context, quality: 'quick' }));
   const score = scoreOf(build);
   const options: SeedOption[] = [];
 

@@ -1,12 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { explain, seededRandom, type GradeSnapshot, type PokemonBuild } from '../src/engine';
+import { describe, expect, it } from 'vitest';
+import { explain, type GradeSnapshot, type PokemonBuild } from '../src/engine';
 import { isValidBuild } from '../src/engine/validate';
 import { lineHonours, verdictFor, type Comparable } from '../src/engine/verdict';
-
-beforeEach(() => {
-  vi.spyOn(Math, 'random').mockImplementation(seededRandom(42));
-});
-afterEach(() => vi.restoreAllMocks());
 
 const snap = (percentile: number, metrics: Partial<Record<'berry' | 'ingredient' | 'skill', number>> = {}): GradeSnapshot => ({
   key: 'k',

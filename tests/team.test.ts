@@ -64,11 +64,12 @@ describe('a team week', () => {
     expect(a.members).toHaveLength(5);
   });
 
-  it('agrees with the single-Pokémon simulator for one helper alone', () => {
+  it('gives one helper alone about the same day as grading does', () => {
     const alone = simulateTeam([den[1]!], week({ island: 'taupe', favorites: [] }), { days: 140 });
     const solo = simulate(den[1]!.build);
     const perDay = alone.members[0]!.berryStrength / 7;
-    // Two simulators, built years apart: within a few percent.
+    // The same simulator, but different luck (the planner runs every team on Neroli's Lab's shared
+    // random numbers, grading gives each run its own) and different lengths: within a few percent.
     expect(Math.abs(perDay - solo.berry.strengthPerDay) / solo.berry.strengthPerDay).toBeLessThan(0.06);
   });
 
