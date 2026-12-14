@@ -24,7 +24,8 @@
     "app": "npm run build && electron .",
     "pack": "npm run build && electron-builder --win --dir --publish never",
     "dist": "npm run build && electron-builder --win --publish never",
-    "test": "npm run build:vendor && vitest run"
+    "test": "npm run build:vendor && vitest run",
+    "tune": "npm run build:vendor && vitest run tests/tune.test.ts --mode tune"
   },
   "devDependencies": {
     "@fontsource-variable/nunito": "^5.3.1",

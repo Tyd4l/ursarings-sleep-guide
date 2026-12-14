@@ -7,11 +7,20 @@
 // - 'quick' runs (those random catches) are kept short; 'full' runs (the catch itself and its
 //   explanations) are long, so what's shown carries almost none.
 import { calculateHelpSpeedBeforeEnergy, TeamSimulator } from 'nerolis-lab-sim';
-import { berryPowerForLevel, ingredientSetToFloatFlat, ISLANDS, type IslandInstance, type TeamSettings } from 'sleepapi-common';
+import '../speedups'; // faster runs, same results
+import {
+  berryPowerForLevel,
+  ingredientSetToFloatFlat,
+  ISLANDS,
+  type IslandInstance,
+  type MemberProduction,
+  type TeamMember,
+  type TeamSettings,
+} from 'sleepapi-common';
 import { getSpecies, type SimulationOptions } from '../production';
 import { randomStream } from '../random';
 import { teamMember } from '../team';
-import { DEFAULT_CONTEXT, type IngredientOutput, type PokemonBuild, type Production } from '../types';
+import { DEFAULT_CONTEXT, type IngredientOutput, type PokemonBuild, type Production, type ProductionContext } from '../types';
 
 /**
  * Days per run, measured on 2026-12-14 on a real Den of 58 against runs ten times as long:
@@ -33,10 +42,19 @@ const parseTime = (hhmm: string) => {
 const NEUTRAL_ISLAND: IslandInstance = { ...ISLANDS.find((i) => i.shortName === 'greengrass')!, areaBonus: 0, berries: [] };
 
 export function simulateTeamOfOne(build: PokemonBuild, options: SimulationOptions = {}): Production {
-  const ctx = options.context ?? DEFAULT_CONTEXT;
   const days = Math.max(1, Math.round(options.days ?? (options.quality === 'quick' ? QUICK_DAYS : FULL_DAYS)));
+  return simulateTeamOfOneAt(build, options, [days])[0]!;
+}
+
+/**
+ * One run, read at several lengths (days simulated so far, in increasing order): the first reading
+ * is exactly a run of that length. Reading collects the night's stored skill triggers early, so
+ * later readings only behave like runs of their length, luck aside. For checking run lengths
+ * (tests/support/precision.ts); the app reads each run once.
+ */
+export function simulateTeamOfOneAt(build: PokemonBuild, options: SimulationOptions, checkpoints: number[]): Production[] {
+  const ctx = options.context ?? DEFAULT_CONTEXT;
   const level = Math.max(1, Math.round(build.level));
-  const pokemon = getSpecies(build.species);
   // Team bonuses from other members (ctx.helpingBonus, ctx.erb) would need team-mates: the app
   // always grades without them, so they're left out here.
   const settings: TeamSettings = {
@@ -50,9 +68,24 @@ export function simulateTeamOfOne(build: PokemonBuild, options: SimulationOption
   };
   const member = teamMember({ id: 'solo', build: { ...build, level } }, ctx.camp);
   const rng = randomStream(options.seed ?? 1);
-  const simulator = new TeamSimulator({ settings, members: [member], iterations: days, rng });
-  for (let i = 0; i < days; i++) simulator.simulate();
-  const m = simulator.results().members[0]!;
+  const last = checkpoints[checkpoints.length - 1]!;
+  const simulator = new TeamSimulator({ settings, members: [member], iterations: last, rng });
+  const readings: Production[] = [];
+  for (let day = 1; day <= last; day++) {
+    simulator.simulate();
+    if (checkpoints.includes(day)) readings.push(toProduction(simulator.results().members[0]!, build, member, level, ctx));
+  }
+  return readings;
+}
+
+function toProduction(
+  m: MemberProduction,
+  build: PokemonBuild,
+  member: TeamMember,
+  level: number,
+  ctx: ProductionContext,
+): Production {
+  const pokemon = getSpecies(build.species);
   const a = m.advanced;
 
   // Berries of the Pokémon's own kind, skill berries included.

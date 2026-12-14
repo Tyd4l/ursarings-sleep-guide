@@ -338,4 +338,13 @@ You tested the update from 0.1.1 to 0.2.0: it worked, so the desktop setup is fu
 - **On your Den (58 Pokémon):** no crown changes, 6 grades change tier (all by a few points across a boundary), and Togepi's explanation is sensible again. A grade takes 1.9 s on average (2.6 s before); Metronome and Ingredient Magnet ones take 5 to 10 s.
 - `RATING_VERSION` 4: the Den re-grades once after the update. Tests: 70 (the comparison with the old simulator is gone with it).
 
+**Release 0.6.0:** grading on the team simulator.
+
+**Safeguards for simulator updates (2026-12-14):** how a Neroli's Lab update meets the new grading, in MAINTENANCE.md ("How the app simulates a Pokémon").
+- **Random-source check** (`tests/random-source.test.ts`): fails if their code draws random numbers outside the stream we hand it, which would bring back shared luck and rounded chances without any other test noticing.
+- **Precision check** (`tests/precision.test.ts`): seven reference Pokémon and a middling catch of each, graded with today's run lengths and with runs four times as long (0.9 points apart typically, 1.8 at most). The sync pull request shows its table, with each Pokémon's simulation speed.
+- **`npm run tune`** measures run lengths again when needed.
+- **Found by the speed column:** Metronome rebuilt its list of skills on every trigger, so a Togekiss took about 43 s to grade in 0.6.0. `src/engine/speedups.ts` remembers the list: same results, and under 3 s per grade now.
+- **Guide:** how to tell reshuffled luck (small moves across all reference days) from a real change. Tests: 75, plus `npm run tune`, which `npm test` skips.
+
 **Next:** step 4, bear polish.

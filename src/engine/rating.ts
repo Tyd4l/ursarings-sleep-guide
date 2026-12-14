@@ -109,7 +109,7 @@ const percentileOf = (value: number, sorted: number[]) => {
 };
 
 /**
- * What a catch is measured against: the sorted values of thousands of random catches of its
+ * What a catch is measured against: the sorted values of a thousand random catches of its
  * species at the target level. Kept apart from rate() so Eureka Seed advice can score many
  * what-ifs against the same distribution.
  */
@@ -129,8 +129,15 @@ export interface RatingBasis {
  */
 export const RATING_SAMPLES = 1000;
 
-export function ratingBasis(build: PokemonBuild, options: RatingOptions = {}): RatingBasis {
-  const context = options.context ?? DEFAULT_CONTEXT;
+/** One of the random catches a grade compares against, and the key it's simulated under. */
+export interface RandomCatch {
+  build: PokemonBuild;
+  /** What makes it behave differently: equal keys simulate alike, so they're simulated once. */
+  key: string;
+}
+
+/** The random catches a grade compares against, in the order they're rolled (repeats included). */
+export function randomCatches(build: PokemonBuild, options: RatingOptions = {}): RandomCatch[] {
   const targetLevel = Math.max(build.level, options.targetLevel ?? 60);
   const species = getSpecies(build.species);
   const eureka = isEureka(species);
@@ -141,11 +148,9 @@ export function ratingBasis(build: PokemonBuild, options: RatingOptions = {}): R
   // The catch's skill level before any Skill Level Up (at Lv 1 no subskill is unlocked):
   // random catches start from the same place and add their own Skill Level Ups.
   const baseSkillLevel = skillLevelAt(build, 1);
-
-  const cache = new Map<string, Record<Metric, number>>();
-  const values: Record<Metric, number[]> = { berry: [], ingredient: [], skill: [] };
   const slots = unlockedSubskillSlots(targetLevel);
 
+  const catches: RandomCatch[] = [];
   for (let i = 0; i < samples; i++) {
     const nature = natures.NATURES[Math.floor(random() * natures.NATURES.length)]!;
     const rolled = eureka ? rollEurekaSubskills(random) : rollSubskills(random);
@@ -171,12 +176,34 @@ export function ratingBasis(build: PokemonBuild, options: RatingOptions = {}): R
       .sort()
       .join(',');
     const key = `${nature.frequency}|${nature.ingredient}|${nature.skill}|${nature.energy}|${effective}|${ingredients}|${candidate.skillLevel}`;
-    let result = cache.get(key);
+    catches.push({ build: candidate, key });
+  }
+  return catches;
+}
+
+export const metricsOf = (p: Production): Record<Metric, number> => ({
+  berry: metricValue(p, 'berry'),
+  ingredient: metricValue(p, 'ingredient'),
+  skill: metricValue(p, 'skill'),
+});
+
+/**
+ * A rating basis from any way of measuring the random catches, each distinct one measured once.
+ * The app measures each with a QUICK_DAYS run; tests/support/precision.ts compares run lengths.
+ */
+export function basisFrom(
+  build: PokemonBuild,
+  options: RatingOptions,
+  measure: (c: RandomCatch) => Record<Metric, number>,
+): RatingBasis {
+  const catches = randomCatches(build, options);
+  const cache = new Map<string, Record<Metric, number>>();
+  const values: Record<Metric, number[]> = { berry: [], ingredient: [], skill: [] };
+  for (const c of catches) {
+    let result = cache.get(c.key);
     if (!result) {
-      // Seeded by the build: the same build always gets the same luck, and different builds don't share it.
-      const p = simulate(candidate, { context, quality: 'quick', seed: seedFrom(key) });
-      result = { berry: metricValue(p, 'berry'), ingredient: metricValue(p, 'ingredient'), skill: metricValue(p, 'skill') };
-      cache.set(key, result);
+      result = measure(c);
+      cache.set(c.key, result);
     }
     for (const m of METRICS) values[m].push(result[m]);
   }
@@ -184,18 +211,28 @@ export function ratingBasis(build: PokemonBuild, options: RatingOptions = {}): R
 
   return {
     species: build.species,
-    targetLevel,
-    context,
-    focus: focusFor(species.specialty),
+    targetLevel: Math.max(build.level, options.targetLevel ?? 60),
+    context: options.context ?? DEFAULT_CONTEXT,
+    focus: focusFor(getSpecies(build.species).specialty),
     sorted: values,
-    samples,
+    samples: catches.length,
     distinctBuilds: cache.size,
   };
 }
 
+export function ratingBasis(build: PokemonBuild, options: RatingOptions = {}): RatingBasis {
+  const context = options.context ?? DEFAULT_CONTEXT;
+  // Seeded by the build: the same build always gets the same luck, and different builds don't share it.
+  return basisFrom(build, options, (c) => metricsOf(simulate(c.build, { context, quality: 'quick', seed: seedFrom(c.key) })));
+}
+
 /** A day's production as the grade sees it: the average percentile over the focus metrics. */
 export function scoreWith(basis: RatingBasis, production: Production): number {
-  return basis.focus.reduce((s, m) => s + percentileOf(metricValue(production, m), basis.sorted[m]), 0) / basis.focus.length;
+  return scoreMetrics(basis, metricsOf(production));
+}
+
+export function scoreMetrics(basis: RatingBasis, metrics: Record<Metric, number>): number {
+  return basis.focus.reduce((s, m) => s + percentileOf(metrics[m], basis.sorted[m]), 0) / basis.focus.length;
 }
 
 export function rateWith(basis: RatingBasis, build: PokemonBuild): Rating {

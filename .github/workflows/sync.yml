@@ -65,6 +65,9 @@ jobs:
 
       - name: Test and type-check
         if: steps.changed.outputs.any == 'true'
+        env:
+          # tests/precision.test.ts writes its table here: grading's precision and speed.
+          PRECISION_REPORT: ${{ runner.temp }}/precision.md
         run: |
           npx vitest run > "$RUNNER_TEMP/test.log" 2>&1 && echo "TESTS=0" >> "$GITHUB_ENV" || echo "TESTS=1" >> "$GITHUB_ENV"
           npm run typecheck > "$RUNNER_TEMP/typecheck.log" 2>&1 && echo "TYPECHECK=0" >> "$GITHUB_ENV" || echo "TYPECHECK=1" >> "$GITHUB_ENV"
@@ -78,8 +81,9 @@ jobs:
             echo "Automatic weekly sync of [Neroli's Lab](https://github.com/nerolis-lab/nerolis-lab). Review it as described in [MAINTENANCE.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/main/MAINTENANCE.md); nothing is released until it's merged and tagged."
             echo
             cat "$RUNNER_TEMP/report.md"
+            [ -f "$RUNNER_TEMP/precision.md" ] && cat "$RUNNER_TEMP/precision.md" && echo
             echo "## Checks"
-            echo "- $(status "$TESTS" 'Tests') (a changed snapshot means grades or days moved: review, then update with \`npx vitest run -u\`)"
+            echo "- $(status "$TESTS" 'Tests') (a changed snapshot means grades or days moved, and a failed precision or random-source check needs a look: see MAINTENANCE.md)"
             echo "- $(status "$TYPECHECK" 'Type check')"
             echo "- $(status "$SPRITES" 'Sprites')"
             for log in test typecheck sprites; do
@@ -93,6 +97,7 @@ jobs:
             done
           } | head -c 60000 > "$RUNNER_TEMP/body.md" # GitHub caps a pull request's text at 65,536 characters
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          [ -f "$RUNNER_TEMP/precision.md" ] && cat "$RUNNER_TEMP/precision.md" >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Open or update the pull request
         if: steps.changed.outputs.any == 'true'

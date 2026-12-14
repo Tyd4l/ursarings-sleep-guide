@@ -40,11 +40,27 @@ The pull request's text has the change report (`scripts/data-report.mjs`), and t
    - A berry or ingredient icon: it has to come from Tydal (the Pokémon Sleep icons go in
      `Handpicked Artworks/`). Leave the pull request open and ask for it in a comment.
 4. **Tests.**
-   - A changed **snapshot** in `tests/engine.test.ts` means a reference Pokémon's day moved. If the
-     report explains it (a skill or a Pokémon changed), accept it with `npx vitest run -u`. If it
-     moved and nothing in the report explains it, find out why before accepting.
+   - A changed **snapshot** in `tests/engine.test.ts` means a reference Pokémon's day moved.
+     - **Small moves across most references** (under about 1%, skill triggers and helps alike) with
+       nothing in the report to explain them: their simulator now draws its random numbers in a
+       different order, so every run's luck is reshuffled. That's harmless: accept them with
+       `npx vitest run -u`. Grades in the Den will move by about a point when it re-grades.
+     - **Bigger moves, or moves on one skill, Pokémon or number only**: a real change. If the
+       report explains it (a skill or a Pokémon changed), accept it; if not, find out why first.
    - A failure in **"gives the same day as running Neroli's Lab's team simulator directly"**: our
      translation (`src/engine/engines/team-of-one.ts`) no longer matches their simulator. Fix it.
+   - A failure in **`tests/random-source.test.ts`**: their simulator now draws random numbers
+     somewhere other than the stream we hand it (`Math.random`, or their own shared list). Runs
+     would share their luck again. The failure lists the lines: if it's a new fallback of the same
+     kind as theirs (`rng || createPreGeneratedRandom()`), allow it in the test; otherwise don't
+     merge, and say so in the summary for Tydal.
+   - A failure in **`tests/precision.test.ts`** (or "❌" in the pull request's Grading precision
+     table): days got noisier, and grading's run lengths are no longer long enough. Run
+     `npm run tune`, set `QUICK_DAYS` and `FULL_DAYS` from its report, bump `RATING_VERSION`, and
+     note the new grading speed in the summary. If the table's **µs per day** jumped for a Pokémon
+     since the last sync, grading it got slower: mention it even when the check passes.
+   - A failure in **`tests/speedups.test.ts`**: a value `src/engine/speedups.ts` remembers no
+     longer matches their code. Follow the test's message (update the speed-up, or remove it).
    - Any other failure, or a **type error**: Neroli's Lab changed something our translation layer
      (`src/engine/engines/`, `production.ts`, `team.ts`) relies on. Fix our side.
    - A new kind of skill or a big change to how days are simulated: see "How the app simulates a
@@ -124,8 +140,27 @@ measured on 2026-12-14 against runs ten times as long on a real Den of 58:
   (`MIN_EFFECT` in `src/engine/explain.ts`) aren't shown.
 
 Together, a grade lands within about 2 points of what endless runs would give, and is the same
-every time. If a sync changes how days are simulated (a new kind of skill, say), check a few grades
-by hand; if grades start to look jumpy, measure again before changing these numbers.
+every time.
+
+**What keeps it that way when their simulator changes:**
+
+- **Repeatable, but only for the same code.** Any change in how many random numbers their code
+  draws, or in what order, reshuffles every run's luck: reference days move a little and the Den's
+  grades by about a point (see the review checklist above).
+- **`tests/random-source.test.ts`** fails if their code starts drawing random numbers outside the
+  stream we hand it. `randomStream` has no type cast, so a new method on their random-number type
+  stops the build instead of being missed.
+- **`tests/precision.test.ts`** grades seven reference Pokémon, and a middling catch of each, with
+  today's run lengths and with runs four times as long (0.9 points apart typically on 2026-12-14,
+  1.8 at most). It fails past 3 typically or 6 at most, and the sync pull request shows its table,
+  with each Pokémon's simulation speed.
+- **`npm run tune`** (`tests/tune.test.ts`) measures run lengths again on all 11 reference
+  Pokémon and writes `.cache/tune-report.md`: points off the longest runs for each length, and the
+  seconds a grade would take.
+- **`src/engine/speedups.ts`** remembers what their code would recompute, without changing any
+  result. Today: Metronome's list of skills, which their code rebuilt on every trigger (a
+  Togekiss took about 43 s to grade in 0.6.0, under 3 s since).
+  `tests/speedups.test.ts` checks it still matches theirs.
 
 ## Commands
 
@@ -134,6 +169,7 @@ by hand; if grades start to look jumpy, measure again before changing these numb
 | `npm run sync:data -- --latest` | Copy Neroli's Lab's newest code into `vendor/` (without `--latest`: re-copy the pinned commit) |
 | `npm run build:vendor` | Build the copied code (tests and builds do this themselves) |
 | `npm run digest` | Rewrite `vendor/data-digest.json` from the built data (a test checks it's current) |
+| `npm run tune` | Measure which run lengths grading needs (several minutes; writes `.cache/tune-report.md`) |
 | `node scripts/data-report.mjs old.json new.json` | Report the differences between two digests |
 | `npm run sprites` | Build missing sprites and icons |
 | `npm test` / `npm run build` | Tests / type-checked build |

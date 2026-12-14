@@ -1,6 +1,6 @@
 // Reference Pokémon across specialties and skill types (energy, Metronome-like, Disguise, Bad
-// Dreams, costumes, sizes). tests/engine.test.ts pins their days; tests/engines.test.ts checks
-// that the two production engines agree on them.
+// Dreams, costumes, sizes). tests/engine.test.ts pins their days; tests/precision.test.ts checks
+// that grading's run lengths are still long enough for them.
 import type { PokemonBuild } from '@/engine';
 
 export const REFERENCE_BUILDS: PokemonBuild[] = [

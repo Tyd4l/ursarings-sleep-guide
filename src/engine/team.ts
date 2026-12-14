@@ -3,6 +3,7 @@
 // Expert mode and cooking. This file only translates our builds and week settings into theirs,
 // the way their backend does (controllers/calculator/production.controller.ts).
 import { CookingState, createPreGeneratedRandom, TeamSimulator, type UserRecipes } from 'nerolis-lab-sim';
+import './speedups'; // faster runs, same results
 import {
   berry as berries,
   CarrySizeUtils,

@@ -33,18 +33,20 @@ export function seedFrom(text: string): number {
 export function randomStream(seed: number): PreGeneratedRandom {
   const next = seededRandom(seed);
   let index = 0;
-  const stream = () => {
+  const draw = () => {
     index++;
     return next();
   };
-  stream.getUint8 = () => {
-    index++;
-    return Math.floor(next() * 255);
-  };
-  stream.getIndex = () => index;
-  stream.randomElement = <T>(array: T[]): T => {
-    if (array.length === 0) throw new Error('Cannot get random element from empty array');
-    return array[Math.floor(stream() * array.length)]!;
-  };
-  return stream as PreGeneratedRandom;
+  // No type cast: if their PreGeneratedRandom gains a method, this stops compiling.
+  return Object.assign(draw, {
+    getUint8: () => {
+      index++;
+      return Math.floor(next() * 255);
+    },
+    getIndex: () => index,
+    randomElement: <T>(array: T[]): T => {
+      if (array.length === 0) throw new Error('Cannot get random element from empty array');
+      return array[Math.floor(draw() * array.length)]!;
+    },
+  });
 }
